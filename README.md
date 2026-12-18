@@ -44,3 +44,27 @@ Any Node.js host supporting persistent WebSocket connections works (e.g. Railway
 - Server checks host-only actions, turn ownership, card availability and phase transitions. Unselected player identities are hidden from the client response, though underlying public statistical attributes are visible by design.
 - No account system, moderation, timeout, kick function or recovery for a lost host token is included.
 - The original Big Five player dataset was preserved as supplied, **not independently re-verified** against official 2025/26 season records. Its ratings and metrics may differ by source; the client bars represent relative values among the six shown options, not authoritative league-wide percentiles.
+
+## Version 1.1 update (18 Dec 2026)
+
+- Redesigned private lobby, invite-code presentation, manager readiness cards.
+- Server-controlled 120-second timer per pick; a random available card is automatically chosen when the deadline expires. Deadline is shared with all clients and persisted with room state.
+- When every manager has picked, ALL SIX cards reveal their names, clubs and leagues, including undrafted players. Host then advances to the next round.
+- Larger labels and improved metric spacing on stat cards; the bars are within-round comparisons, not global percentiles.
+- Player headshots are deliberately not included: accurate player-photo licensing, matching and a robust image source need separate work.
+
+### Updating an existing GitHub/Render deployment
+
+Upload/replace `server.js`, `public/client.js`, `public/style.css`, `public/index.html` and `README.md` in their existing paths. Do not place the public files in the repository root. Render should redeploy on the new commit, or use Manual Deploy > Deploy latest commit.
+
+### Limitations
+
+Server restarts on Render's free instance can lose active rooms if `DATA_DIR` is not on persistent storage. Reconnect resumes the same player when the room is still present. Timers are authoritative on the server, but on a sleeping server they resume only when the service wakes. This version does not include production-rate limiting or account authentication.
+
+
+## Footy Rumble v1.2
+Platform name is Footy Rumble; Mystery XI is Game 01. Mobile draft cards scroll horizontally and snap into view. Server-authoritative 80/15/5 scoring is calculated only after the draft and exposed with a detailed breakdown. Existing private rooms, two-minute auto-picks, and end-of-round six-card reveals are preserved.
+
+**Deployment:** Replace the existing GitHub repository files with the contents of this folder, preserving the `public/` directory. Render should auto-deploy the `main` branch, or choose Manual Deploy → Deploy latest commit. Do not upload the ZIP as a single file.
+
+**Note:** Rating and balance scoring are game mechanics; they do not imply an official analytics model. The 2025/26 data is inherited from the prior project, not independently revalidated in this release. Render Free's ephemeral filesystem may lose rooms after restart; use persistent external storage for production.
