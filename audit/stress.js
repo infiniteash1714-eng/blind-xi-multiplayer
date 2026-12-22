@@ -107,7 +107,7 @@ async function main() {
     { ...host.session, key: "mode", value: "who" },
     false,
   );
-  await call(host, "start");
+  await call(host, "start", { override: true });
   let r = await wait(host, (r) => r.status === "draft");
   await call(host, "pick", { card: null, deadline: r.deadline }, false);
   await tick(121000);
@@ -118,7 +118,7 @@ async function main() {
   await close(list);
   list = await room(3);
   await call(list[0], "settings", { key: "mode", value: "higher" });
-  await call(list[0], "start");
+  await call(list[0], "start", { override: true });
   r = await wait(list[0], (r) => r.game);
   const nonce = r.game.nonce;
   await call(list[0], "answer", { nonce, value: 0 });
@@ -136,7 +136,7 @@ async function main() {
   await call(list[0], "kick", { playerId: r.players[1].id }, false);
   await call(list[0], "hub");
   await call(list[0], "settings", { key: "mode", value: "who" });
-  await call(list[0], "start");
+  await call(list[0], "start", { override: true });
   r = await wait(list[0], (r) => r.game?.tier === 1);
   await call(list[0], "answer", { nonce: r.game.nonce, value: "miss" });
   await tick(8100);
@@ -166,7 +166,7 @@ async function main() {
       ][i % 6],
     }))
       await call(host, "settings", { key, value });
-    await call(host, "start");
+    await call(host, "start", { override: true });
     let last = 0;
     while (true) {
       r = await wait(

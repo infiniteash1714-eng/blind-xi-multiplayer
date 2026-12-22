@@ -51,7 +51,10 @@ test("full quiz matrix and clue visibility", () => {
             assert(
               q.answer(g, String(t - 1), name, g.deadline - interval * 1000),
             );
-            assert.equal(g.board[t - 1].total, i * (650 - 100 * t));
+            assert.equal(
+              g.board[t - 1].total,
+              i * (t === 5 ? 100 : 650 - 100 * t),
+            );
             q.advance(g, g.deadline);
           }
           assert.equal(g.phase, "reveal");

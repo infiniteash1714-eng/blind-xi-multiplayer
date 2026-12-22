@@ -1,0 +1,348 @@
+body {
+  background: #091417;
+  color: #f1f6f3;
+  font-family: Inter, system-ui, sans-serif;
+}
+.rail,
+#matchbar,
+.guide,
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  flex-wrap: wrap;
+}
+.rail {
+  padding: 8px max(12px, 3vw);
+  font-size: 12px;
+  background: #112329;
+  border-bottom: 1px solid #29434a;
+}
+.rail > b {
+  letter-spacing: 2px;
+  color: #ffcf58;
+}
+#matchbar {
+  margin-left: auto;
+  color: #ffdf86;
+}
+#connection,
+.steps .open {
+  color: #7ae4bd;
+}
+button,
+input,
+select,
+summary {
+  min-height: 42px;
+  font: inherit;
+}
+button {
+  border: 1px solid #416069;
+  background: #193039;
+  color: #f5f9f6;
+  border-radius: 9px;
+  padding: 9px 13px;
+  transition:
+    background 0.16s,
+    border-color 0.16s;
+}
+button:disabled {
+  cursor: default;
+}
+button:hover:enabled,
+#suggest .highlight {
+  border-color: #ffcf58;
+  background: #25444a;
+  color: white;
+}
+:focus-visible {
+  outline: 3px solid #ffe48d !important;
+  outline-offset: 3px;
+}
+.landing {
+  max-width: 970px;
+  margin: 4vh auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+.landing > :not(.entry) {
+  grid-column: 1/-1;
+}
+.landing h1 {
+  letter-spacing: -0.055em;
+  line-height: 0.95;
+  margin: 8px 0;
+  font-size: clamp(44px, 8vw, 94px);
+}
+.landing p,
+.landing .game-subtitle,
+.landing .entry {
+  margin: 0;
+}
+.landing .entry {
+  align-self: stretch;
+}
+.entry input,
+.entry button {
+  width: 100%;
+  display: block;
+  min-height: 48px;
+}
+.games-hub {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 6px 0;
+}
+.game-tile {
+  border-radius: 12px;
+  background: #11232b;
+  border: 1px solid #29414b;
+  border-top: 3px solid currentColor;
+  font-size: 20px;
+  padding: 18px;
+}
+.game-tile:nth-child(2) {
+  color: #7ae4bd;
+}
+.game-tile:nth-child(3) {
+  color: #aabaff;
+}
+.game-tile small {
+  font-size: 12px;
+  color: #d2e2df;
+}
+.guide {
+  margin-top: 16px;
+  padding: 16px 0;
+  border-top: 1px solid #416069;
+  font-size: 14px;
+}
+.guide p {
+  width: 100%;
+  margin: 5px 0;
+  line-height: 1.55;
+  color: #cfdfdd;
+}
+summary {
+  cursor: pointer;
+  padding: 9px 0;
+  font-weight: 700;
+}
+.manager-meta,
+.identity,
+.clue > *,
+.manager-entry,
+.manager-status,
+.versus {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.manager-status {
+  font-size: 12px;
+}
+.ready,
+.start-v2 {
+  width: 100%;
+  margin: 12px 0;
+  font-weight: 800;
+}
+.timer-pill {
+  position: relative;
+  padding-bottom: 12px;
+  flex-wrap: wrap;
+  font-variant-numeric: tabular-nums;
+}
+.timer-pill:has(#pick-clock:not(:empty)):after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: #6adeb8;
+  width: var(--remain);
+  border-radius: 5px;
+}
+.timer-pill.last-five:before {
+  content: "Final seconds";
+  font-weight: bold;
+  color: #ffcd88;
+}
+.timer-pill.last-five:after {
+  background: #ffad66 !important;
+}
+.pitch-main .slot {
+  width: 21%;
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
+}
+.pitch-main .slot-name {
+  width: 100%;
+  font-size: 11px;
+  padding: 4px 2px;
+}
+.pitch-main {
+  background: repeating-linear-gradient(#153e36 0 12%, #183931 12% 24%);
+}
+.stat-card {
+  border-radius: 14px;
+  padding: 14px;
+  text-align: left;
+}
+.stat-card .identity small {
+  line-height: 1.4;
+}
+.stat-card.used,
+.versus.winner,
+.final-team,
+.numbers,
+.arena h1 {
+  animation: arrive 0.24s ease-out;
+}
+.versus.chosen {
+  outline: 2px solid #f9d46b;
+  outline-offset: 3px;
+}
+.versus:disabled {
+  opacity: 0.88;
+}
+.versus.winner {
+  background: #164536;
+  border-color: #70e4b2;
+}
+.steps {
+  margin: 16px 0;
+  gap: 4px;
+}
+.steps span {
+  flex: 1;
+  padding: 9px 1px;
+  border-top: 3px solid currentColor;
+  color: #a2b3bd;
+  font-size: 13px;
+}
+.arena .clue {
+  gap: 10px;
+  line-height: 1.5;
+  text-align: left;
+}
+.arena .manager-box .clue span {
+  text-align: right;
+}
+#suggest button {
+  text-align: left;
+  min-height: 44px;
+}
+#guess {
+  min-width: 0;
+  font-size: 16px;
+}
+@keyframes arrive {
+  from {
+    opacity: 0.6;
+    transform: translateY(4px);
+  }
+}
+@media (max-width: 680px) {
+  .landing {
+    margin: 0 auto;
+    padding: 16px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .games-hub {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  .game-tile {
+    padding: 10px;
+    font-size: 16px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+  .game-tile small:last-child {
+    grid-column: 2;
+  }
+  .rail {
+    gap: 5px;
+  }
+  .rail button {
+    padding: 7px;
+  }
+  #matchbar:not(:empty) {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+  }
+  .arena .manager-box .clue {
+    display: grid;
+  }
+  .arena .manager-box .clue span {
+    text-align: left;
+  }
+  .topbar,
+  .pick-order {
+    flex-wrap: wrap;
+  }
+  .lobby-intro,
+  .lobby-side,
+  .manager-box,
+  .guide,
+  .draft-panel,
+  .team-panel {
+    min-width: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+.lobby-top {
+  height: auto;
+  min-height: 80px;
+}
+.stat-card .stats-head {
+  gap: 12px;
+  width: 100%;
+}
+.landing .entry input {
+  box-sizing: border-box;
+}
+.rail #matchbar b {
+  font-variant-numeric: tabular-nums;
+}
+.manager-meta b,
+.team-header h2,
+.pick-order span,
+.topbar,
+.final-team h2 {
+  overflow-wrap: anywhere;
+}
+.arena .loss {
+  color: #ffb2a0;
+  font-weight: bold;
+}
+.versus.winner {
+  box-shadow: inset 0 0 0 1px #7ae4bd;
+}
+.guide button[aria-pressed="true"] {
+  border-color: #ffcf58;
+  color: #ffcf58;
+}
+@media (max-width: 680px) {
+  .lobby-top {
+    height: auto !important;
+  }
+  .lobby-live {
+    margin: 0 !important;
+  }
+  .landing h1 {
+    font-size: clamp(38px, 11vw, 64px);
+  }
+}

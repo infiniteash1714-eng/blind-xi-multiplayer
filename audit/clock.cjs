@@ -8,6 +8,7 @@ require("crypto").randomInt = (n) =>
     ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32) * n,
   );
 process.on("message", (ms) => {
+  if (typeof ms !== "number") return;
   offset += ms;
   process.send("ok");
 });

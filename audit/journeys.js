@@ -19,8 +19,13 @@ const rand = (n) =>
     ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32) * n,
   );
 async function boot() {
-  server = fork("server.js", [], {
-    execArgv: ["-r", "./audit/clock.cjs"],
+  server = fork("audit/probe.js", [], {
+    execArgv: [
+      "--expose-gc",
+      "--max-old-space-size=256",
+      "-r",
+      "./audit/clock.cjs",
+    ],
     silent: true,
     env: { ...process.env, FAST_AUDIT: "1", PORT: String(port), DATA_DIR: dir },
   });
@@ -113,12 +118,16 @@ async function journey(i) {
     const lives = j === 3 ? 2 : 1;
     for (const [key, value] of Object.entries({
       mode,
+      pickSeconds: [20, 30, 45, 60, 90, 120][i % 6],
       lives,
       min: i % 2 ? 270 : 900,
       rounds: 5,
       interval: [6, 8, 10][i % 3],
     }))
       await call(host, "settings", { key, value });
+    await Promise.all(
+      list.slice(1).map((s) => call(s, "ready", { value: true })),
+    );
     await call(host, "start");
     await sync((r) => r.status === "draft" || r.status === "playing");
     if (rand(4) === 0) {
@@ -222,16 +231,13 @@ async function journey(i) {
     count++;
   }
   await close(list);
-  if (i % 10 === 9)
-    console.log(
-      i + 1,
-      count,
-      requests,
-      resumes,
-      fs
-        .readFileSync("/proc/" + server.pid + "/status", "utf8")
-        .match(/VmRSS:.*/)[0],
-    );
+  if (i % 10 === 9) {
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    server.send("sample");
+    const [sample] = await once(server, "message");
+    console.log(i + 1, count, requests, resumes, JSON.stringify(sample));
+    assert.equal(sample.rooms + sample.sockets + sample.games, 0);
+  }
 }
 function verify(picks, s) {
   const mean = (a) => a.reduce((x, y) => x + y, 0) / a.length;
@@ -296,7 +302,7 @@ async function load() {
   await Promise.all(
     rooms.map(async ([s]) => {
       await call(s, "settings", { key: "mode", value: "higher" });
-      await call(s, "start");
+      await call(s, "start", { override: true });
     }),
   );
   await Promise.all(
@@ -336,7 +342,7 @@ async function edges() {
   }))
     await call(a, "settings", { key, value }, false);
   await call(a, "settings", { key: "mode", value: "higher" });
-  await call(a, "start");
+  await call(a, "start", { override: true });
   const g = (await wait(a, (r) => r.game)).game;
   const twin = await connect(a.session);
   const ans = { nonce: g.nonce, value: 0 };
@@ -365,7 +371,7 @@ async function edges() {
   await call(b, "answer", ans, false);
   const list = await room(2);
   await call(list[0], "settings", { key: "mode", value: "who" });
-  await call(list[0], "start");
+  await call(list[0], "start", { override: true });
   const q = (await wait(list[0], (r) => r.game)).game;
   for (const value of ["", null, [], {}, "x".repeat(10000)])
     await call(list[0], "answer", { nonce: q.nonce, value }, false);
@@ -373,11 +379,58 @@ async function edges() {
   assert.equal(stderr, "");
   console.log("extra checks passed", requests);
 }
+async function controlJourney() {
+  let [a, b] = await room(2);
+  await call(a, "settings", { key: "mode", value: "higher" });
+  await call(a, "start", {}, false);
+  await call(b, "ready", { value: true });
+  await call(a, "settings", { key: "seconds", value: 20 });
+  await call(a, "start", {}, false);
+  await call(b, "ready", { value: true });
+  await call(a, "start");
+  const { nonce } = (await wait(a, (r) => r.game)).game;
+  await call(a, "answer", { nonce, value: 0 });
+  await call(b, "pause", {}, false);
+  await call(a, "pause");
+  await call(b, "answer", { nonce, value: 1 }, false);
+  [a, b] = await restart([a, b]);
+  const frozen = await wait(a, (r) => r.pause && r.game?.locked);
+  assert.equal(frozen.game.nonce, nonce);
+  await tick(5000);
+  await call(a, "resumeClock");
+  await wait(a, (r) => !r.pause && r.deadline >= frozen.deadline + 5000);
+  await call(a, "answer", { nonce, value: 1 }, false);
+  await call(b, "answer", { nonce, value: 1 });
+  await wait(a, (r) => r.game.phase === "reveal");
+  await call(a, "pause", {}, false);
+  await tick(4600);
+  await wait(a, (r) => r.finished);
+  await call(b, "again", { override: true }, false);
+  await call(a, "again", { override: true });
+  const next = await wait(a, (r) => r.game.nonce !== nonce);
+  assert.equal(next.options.seconds, 20);
+  assert(!next.game.locked);
+  await call(a, "answer", { nonce, value: 0 }, false);
+  await call(a, "pause");
+  await tick(30100);
+  await wait(a, (r) => !r.pause);
+  a.close();
+  await wait(b, (r) => r.hostAway);
+  await tick(61000);
+  await wait(b, (r) => r.hostId === r.me);
+  a = await connect(a.session);
+  await call(a, "endRoom", {}, false);
+  await close([b, a]);
+  console.log("ready, restart, pause, auto-resume, replay, transfer", requests);
+}
+
 async function main() {
   await boot();
+  if (process.argv.includes("--controls")) return controlJourney();
   if (process.argv.includes("--edges")) return edges();
   if (process.argv.includes("--load")) return load();
-  for (let i = 0; i < 100; i++) await journey(i);
+  for (let i = 0; i < (process.argv.includes("--extended") ? 150 : 100); i++)
+    await journey(i);
   assert.equal(stderr, "");
 }
 main()
