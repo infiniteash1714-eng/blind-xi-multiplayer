@@ -59,6 +59,7 @@ function request(event, payload = {}) {
     }
     if (event === "create" || event === "join") {
       session = { code: res.code, secret: res.secret };
+      sessionStorage.setItem("blindxi.session", JSON.stringify(session));
       localStorage.setItem("blindxi.session", JSON.stringify(session));
       history.replaceState(null, "", "/?room=" + res.code);
     }
@@ -252,15 +253,24 @@ socket.on("room", (r) => {
   countdown();
 });
 socket.on("connect", () => {
-  if (!session)
-    try {
-      session = JSON.parse(localStorage.getItem("blindxi.session") || "null");
-    } catch {}
-  const invite = new URLSearchParams(location.search).get("room");
-  if (invite && invite.toUpperCase() !== session?.code) session = null;
+  const invite = new URLSearchParams(location.search).get("room")?.toUpperCase();
+  if (!session) {
+    for (const storage of [sessionStorage, localStorage]) {
+      try {
+        const saved = JSON.parse(storage.getItem("blindxi.session"));
+        if (saved?.code && saved.secret && (!invite || invite === saved.code)) {
+          session = saved;
+          break;
+        }
+      } catch {}
+    }
+  }
   if (session)
     socket.emit("resume", session, (res) => {
-      if (!res?.ok) {
+      if (res?.ok) {
+        sessionStorage.setItem("blindxi.session", JSON.stringify(session));
+      } else {
+        sessionStorage.removeItem("blindxi.session");
         if (localStorage.getItem("blindxi.session") === JSON.stringify(session))
           localStorage.removeItem("blindxi.session");
         session = null;
@@ -274,6 +284,7 @@ socket.on("disconnect", () => warn("Connection lost. Reconnecting…"));
 
 socket.on("removed", (data) => {
   room = null;
+  sessionStorage.removeItem("blindxi.session");
   if (localStorage.getItem("blindxi.session") === JSON.stringify(session))
     localStorage.removeItem("blindxi.session");
   session = null;
@@ -384,7 +395,8 @@ const fold = (x) =>
     .replaceAll("đ", "d")
     .replaceAll("ł", "l")
     .replaceAll("ı", "i")
-    .replaceAll("ß", "ss");
+    .replaceAll("ß", "ss")
+    .replace(/\s+/g, " ");
 let names = [];
 fetch("/names")
   .then((r) => r.json())

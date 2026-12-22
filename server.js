@@ -115,7 +115,7 @@ function publish(r, cb) {
 }
 
 const clean = (s) =>
-  (typeof s === "string" ? s : "").trim().slice(0, 28).replace(/[<>]/g, "");
+  (typeof s === "string" ? s : "").trim().slice(0, 28).replace(/[<>]/g, "").trim();
 const save = () => {
   const tmp = dbfile + ".tmp";
   fs.writeFileSync(tmp, JSON.stringify(rooms), { mode: 0o600 });

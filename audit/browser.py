@@ -1,12 +1,14 @@
 import json,os,pathlib,tempfile,subprocess,time
 from playwright.sync_api import sync_playwright
 errors=[]
+mobile=os.getenv('MOBILE')=='1'
+sizes=[(360,740),(768,1024),(390,844)] if mobile else [(390,844),(1440,900),(1280,800)]
 with tempfile.TemporaryDirectory() as store,sync_playwright() as w:
  proc=subprocess.Popen(['node','server.js'],env=dict(os.environ,PORT='3256',DATA_DIR=store),stderr=subprocess.PIPE,stdout=subprocess.PIPE)
  assert b'listening' in proc.stdout.readline()
  try:
   b=w.chromium.launch(executable_path=os.environ.get('CHROME','/tmp/chromium'),args=['--no-sandbox'])
-  pages=[b.new_page(viewport={'width':width,'height':height}) for width,height in [(390,844),(1440,900),(1280,800)]]
+  pages=[b.new_page(has_touch=mobile,viewport={'width':width,'height':height}) for width,height in sizes]
   a,c,d=pages
   for p in pages:
    p.set_default_timeout(8000)
@@ -32,7 +34,10 @@ with tempfile.TemporaryDirectory() as store,sync_playwright() as w:
   a.wait_for_selector('.final-team');assert a.locator('.final-team .filled').count()==33;check('XI 33 picks')
   a.click('text=Back to hub')
   a.locator('.mode').nth(1).click();a.wait_for_selector('.chosen-mode:has-text("Higher")');a.click('.start-v2');a.wait_for_selector('.versus');a.keyboard.press('1');a.wait_for_selector('.versus:disabled');a.reload();a.wait_for_selector('.versus:disabled');check('Higher lock')
-  c.locator('.versus').last.click();d.locator('.versus').last.click()
+  choice=c.locator('.versus').last
+  if mobile: choice.tap()
+  else: choice.click()
+  d.locator('.versus').last.click()
   a.wait_for_selector('progress');a.reload();a.wait_for_selector('progress');check('Reveal refresh')
   if a.evaluate('room.game.board.filter(x=>x.lives).length')==2:
    c.wait_for_selector('.versus:enabled');c.locator('.versus').first.click();d.locator('.versus').last.click()

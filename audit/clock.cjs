@@ -11,3 +11,9 @@ process.on("message", (ms) => {
   offset += ms;
   process.send("ok");
 });
+// Speed up polling in the isolated long journey run only.
+if (process.env.FAST_AUDIT === "1") {
+  const interval = global.setInterval;
+  global.setInterval = (fn, delay, ...args) =>
+    interval(fn, delay === 100 ? 5 : delay, ...args);
+}

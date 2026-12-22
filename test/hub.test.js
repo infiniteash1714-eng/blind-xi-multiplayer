@@ -131,6 +131,7 @@ test(
       return [n, await send(n, "resume")];
     }
     for (const [event, data] of [
+      ["create", { name: "<  >" }],
       ["create", { name: { toString: 1 } }],
       ["resume", { code: { toString: 1 } }],
       ["join", null],
