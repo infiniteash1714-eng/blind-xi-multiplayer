@@ -200,7 +200,15 @@ function results() {
     }))
     .sort((a, b) => b.score.total - a.score.total);
   document.querySelector("#app").innerHTML =
-    `<div class="topbar"><b>FOOTY RUMBLE · MYSTERY XI RESULTS</b><span>ROOM ${esc(room.code)}</span>${room.hostId === room.me ? '<button class="end-room-btn" onclick="endRoom()">End room</button>' : ""}</div><div class="finished"><div class="kicker">FULL TIME · BIG FIVE</div><h1>${esc(nameOf(ranks[0].id))} WINS THE DRAFT</h1><p>Transparent XI Score / 100 · 80% quality · 15% positional fit · 5% team balance</p><details class="score-explain"><summary>How is the score calculated?</summary><p><b>Player quality (80 points):</b> Source rating scaled from 5.0–8.5, with low-minute performances gently regressed toward 6.5. <b>Positional fit (15 points):</b> Full credit for players selected from their drafted role's position pool. <b>Balance (5 points):</b> Small, capped bonus for defensive actions, midfield contribution and attacking output. No club or nationality chemistry bonuses. These are game scoring rules, not official football ratings.</p></details><div class="final-teams">${join(ranks, (t, i) => `<div class="final-team"><h2>${i + 1}. ${esc(nameOf(t.id))}</h2><strong>${t.score.total.toFixed(2)} / 100</strong><div class="score-parts"><div><span>Player quality</span><b>${t.score.quality.toFixed(2)} / 80</b></div><div><span>Positional fit</span><b>${t.score.fit.toFixed(2)} / 15</b></div><div><span>Team balance</span><b>${t.score.balance.toFixed(2)} / 5</b></div></div>${pitch(t.id)}${join(t.picks, (b) => `<div class="list-entry"><span>${roles[b.slot]} · ${esc(b.player.name)} <small>${esc(b.player.club)} · ${esc(b.player.league)}</small></span><b>${Number(b.player.r || 0).toFixed(2)}</b></div>`)}</div>`)}</div></div>`;
+    `<div class="topbar"><b>FOOTY RUMBLE · MYSTERY XI RESULTS</b><span>ROOM ${esc(room.code)}</span>${room.hostId === room.me ? '<button class="end-room-btn" onclick="endRoom()">End room</button>' : ""}</div><div class="finished"><div class="kicker">FULL TIME · BIG FIVE</div><h1>${
+      ranks[1]?.score.total === ranks[0].score.total
+        ? "JOINT WINNERS · " +
+          join(
+            ranks.filter((x) => x.score.total === ranks[0].score.total),
+            (x) => esc(nameOf(x.id)) + " ",
+          )
+        : esc(nameOf(ranks[0].id)) + " WINS THE DRAFT"
+    }</h1><p>Transparent XI Score / 100 · 80% quality · 15% positional fit · 5% team balance</p><details class="score-explain"><summary>How is the score calculated?</summary><p><b>Player quality (80 points):</b> Source rating scaled from 5.0–8.5, with low-minute performances gently regressed toward 6.5. <b>Positional fit (15 points):</b> Full credit for players selected from their drafted role's position pool. <b>Balance (5 points):</b> Small, capped bonus for defensive actions, midfield contribution and attacking output. No club or nationality chemistry bonuses. These are game scoring rules, not official football ratings.</p></details><div class="final-teams">${join(ranks, (t, i) => `<div class="final-team"><h2>${1 + ranks.findIndex((x) => x.score.total === t.score.total)}. ${esc(nameOf(t.id))}</h2><strong>${t.score.total.toFixed(2)} / 100</strong><div class="score-parts"><div><span>Player quality</span><b>${t.score.quality.toFixed(2)} / 80</b></div><div><span>Positional fit</span><b>${t.score.fit.toFixed(2)} / 15</b></div><div><span>Team balance</span><b>${t.score.balance.toFixed(2)} / 5</b></div></div>${pitch(t.id)}${join(t.picks, (b) => `<div class="list-entry"><span>${roles[b.slot]} · ${esc(b.player.name)} <small>${esc(b.player.club)} · ${esc(b.player.league)}</small></span><b>${Number(b.player.r || 0).toFixed(2)}</b></div>`)}</div>`)}</div></div>`;
 }
 
 function toggleHostTools() {
@@ -235,22 +243,27 @@ function copyInvite() {
   else prompt("Copy invite link", url);
 }
 socket.on("room", (r) => {
+  const managing = document.querySelector(".topbar details[open]");
   room = r;
   offset = r.now - Date.now();
   render();
+  if (managing)
+    document.querySelector(".topbar details")?.setAttribute("open", "");
   countdown();
 });
 socket.on("connect", () => {
-  try {
-    session = JSON.parse(localStorage.getItem("blindxi.session") || "null");
-  } catch {}
+  if (!session)
+    try {
+      session = JSON.parse(localStorage.getItem("blindxi.session") || "null");
+    } catch {}
   const invite = new URLSearchParams(location.search).get("room");
   if (invite && invite.toUpperCase() !== session?.code) session = null;
   if (session)
     socket.emit("resume", session, (res) => {
       if (!res?.ok) {
+        if (localStorage.getItem("blindxi.session") === JSON.stringify(session))
+          localStorage.removeItem("blindxi.session");
         session = null;
-        localStorage.removeItem("blindxi.session");
         room = null;
         landing();
       }
@@ -260,9 +273,10 @@ socket.on("connect", () => {
 socket.on("disconnect", () => warn("Connection lost. Reconnecting…"));
 
 socket.on("removed", (data) => {
-  session = null;
   room = null;
-  localStorage.removeItem("blindxi.session");
+  if (localStorage.getItem("blindxi.session") === JSON.stringify(session))
+    localStorage.removeItem("blindxi.session");
+  session = null;
   history.replaceState(null, "", "/");
   landing();
   warn(data?.reason || "Room closed");
@@ -310,7 +324,7 @@ function selector(host) {
       ([k, v], i) =>
         `<button class="mode ${o.mode === k ? "chosen-mode" : ""}" ${host ? "" : "disabled"} onclick="request('settings',{key:'mode',value:'${k}'})"><small>0${i + 1}</small> ${v}</button>`,
     ) +
-    `<p>${{ xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Solve early for up to 550 points." }[o.mode]}</p>` +
+    `<p>${{ xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Each correct guess adds 0–50 speed points based on time left in that clue." }[o.mode]}</p>` +
     join(fields[o.mode], (k) => {
       const [label, ...values] = inputs[k];
       return `<label class="host-settings">${label}<select ${host ? "" : "disabled"} onchange="request('settings',{key:'${k}',value:${typeof values[0] === "number" ? "Number(this.value)" : "this.value"}})">${join(values, (v) => `<option value="${v}" ${v === o[k] ? "selected" : ""}>${labels[v] || v}${["seconds", "interval", "pickSeconds"].includes(k) ? "s" : ""}</option>`)}</select></label>`;
@@ -345,7 +359,7 @@ function submitAnswer(value) {
 }
 function comparison(g, me) {
   const disabled = g.locked || !me.lives || g.phase !== "play";
-  return `<div class="kicker">OCT 2025 SNAPSHOT · ${g.unit}</div><h1>Who has the <span class="you">${g.direction}</span> value?</h1><h2>${metric(g.key)}</h2><div class="duel">${join(g.pair, (p, i) => `<button class="versus ${g.correct === i ? "winner" : ""}" onclick="submitAnswer(${i})" ${disabled ? "disabled" : ""}><small>${i + 1} · ${esc(p.pos)} · ${fmt(p.min)} min</small><strong>${esc(p.name)}</strong>${esc(p.club)} · ${esc(p.league)}${g.values ? `<strong>${g.values[i]}</strong><progress max="${Math.max(...g.values)}" value="${g.values[i]}"></progress>Top ${g.top[i]}% · Big Five ${g.correct === i ? "✓" : ""}` : ""}</button>`)}</div><p>${!me.lives ? "Spectating" : g.locked ? "✓ Locked in" : "Tap a player or use 1 / 2 or arrow keys"}</p>`;
+  return `<div class="kicker">OCT 2025 SNAPSHOT · ${g.unit}</div><h1>Who has the <span class="you">${g.direction}</span> value?</h1><h2>${metric(g.key)}</h2><div class="duel">${join(g.pair, (p, i) => `<button class="versus ${g.correct === i ? "winner" : ""}" onclick="submitAnswer(${i})" ${disabled ? "disabled" : ""}><small>${i + 1} · ${esc(p.pos)} · ${fmt(p.min)} min</small><strong>${esc(p.name)}</strong>${esc(p.club)} · ${esc(p.league)}${g.values ? `<strong>${g.values[i]}</strong><progress max="${Math.max(...g.values)}" value="${g.values[i]}"></progress>Top ${g.top[i]}% · Big Five ${g.correct === i ? "✓" : ""}` : ""}</button>`)}</div><p>${g.outcome ? g.outcome : !me.lives ? "Spectating" : g.locked ? "✓ Locked in" : "Tap a player or use 1 / 2 or arrow keys"}</p>`;
 }
 document.addEventListener("keydown", (e) => {
   if (
@@ -403,7 +417,7 @@ ${
     ? `<p>${esc([p.nation, p.league, p.club, p.age, p.pos].join(" · "))}</p><b class="you">You earned ${me.base} + ${me.bonus} speed points</b>${detailed(p)}${g.snapshot ? `<h2>October 2025 snapshot · ${esc(g.snapshot.club)}</h2>${detailed(g.snapshot)}` : ""}`
     : g.locked
       ? `<p>${me.solved ? "✓ Solved" : "Guess used · wait for the next clue"}</p>`
-      : `<form onsubmit="event.preventDefault();submitAnswer(this.elements.guess.value)"><input required maxlength="100" id="guess" autocomplete="off" placeholder="Enter a player name" oninput="suggest(this)"><button class="action">Guess · ${600 - 100 * g.tier} + speed bonus</button><div id="suggest"></div></form>`
+      : `<form onsubmit="event.preventDefault();submitAnswer(this.elements.guess.value)"><input required maxlength="100" id="guess" autocomplete="off" placeholder="Enter a player name" oninput="suggest(this)"><button class="action">Guess · ${600 - 100 * g.tier} + 0–50 speed</button><div id="suggest"></div></form>`
 }
 ${join(
   g.board.filter((x) => x.solved),
@@ -426,14 +440,14 @@ function arena() {
     `<div class="topbar"><b>FOOTY RUMBLE · ${modes[room.options.mode]}</b> Room ${room.code}${end ? back() : ""}${
       host
         ? `<details><summary>Manage room</summary>${join(
-            room.players.filter((x) => x.id !== room.me),
+            room.players.filter((x) => !end && x.id !== room.me),
             (x) =>
               `<button onclick="kickManager('${x.id}')">Kick ${esc(x.name)}</button>`,
           )}<button onclick="endRoom()">End room</button></details>`
         : ""
     }</div>
 <main class="arena"><div class="timer-pill">Round ${g.round}${higher ? "" : " / " + room.options.rounds} · ${end ? "Full time" : g.phase === "reveal" ? "Reveal" : higher ? "Make your pick" : "Clue " + g.tier + " / 5"} <b id="pick-clock"></b></div>
-${end ? `<h1>${leaders.length === 1 ? esc(nameOf(leaders[0].id)) + " wins!" : "Draw"}</h1>` : higher ? comparison(g, me) : quiz(g, me)}
+${end ? `<h1>${leaders.length === 1 ? esc(nameOf(leaders[0].id)) + " wins!" : higher ? "Draw · last survivors eliminated together" : "Draw · equal points"}</h1>` : higher ? comparison(g, me) : quiz(g, me)}
 <section class="manager-box"><h2>${end ? "Final rankings" : "Live standings"}</h2>${join(
       g.board,
       (x, i) => {
@@ -441,7 +455,7 @@ ${end ? `<h1>${leaders.length === 1 ? esc(nameOf(leaders[0].id)) + " wins!" : "D
           g.board.findIndex((y) =>
             higher ? y.out === x.out : y.total === x.total,
           ) + 1;
-        return `<div class="clue"><b>${rank}. ${esc(nameOf(x.id))}</b><span>${higher ? `${x.lives ? "♥".repeat(x.lives) : "Out R" + x.out} ${x.locked && !end ? "✓ Locked" : ""} · Best streak ${x.best}` : `${x.total} pts · ${end ? "Avg clue " + (x.hits ? (x.tiers / x.hits).toFixed(1) : "—") + " · Accuracy " + (x.guesses ? Math.round((100 * x.hits) / x.guesses) + "%" : "—") : g.player ? x.base + " + " + x.bonus + " speed" : ""}`} · Fastest ${x.fastest == null ? "—" : (x.fastest / 1000).toFixed(2) + "s"}</span></div>`;
+        return `<div class="clue"><b>${rank}. ${esc(nameOf(x.id))}</b><span>${higher ? `${x.lives ? "♥".repeat(x.lives) : "Out R" + x.out} ${x.locked && g.phase === "play" ? "✓ Locked" : ""} · Best streak ${x.best}` : `${x.total} pts · ${end ? "Avg clue " + (x.hits ? (x.tiers / x.hits).toFixed(1) : "—") + " · Accuracy " + (x.guesses ? Math.round((100 * x.hits) / x.guesses) + "%" : "—") : g.player ? x.base + " + " + x.bonus + " speed" : ""}`} · Fastest ${x.fastest == null ? "—" : (x.fastest / 1000).toFixed(2) + "s"}</span></div>`;
       },
     )}</section></main>`;
   const next = document.querySelector("#guess");

@@ -10,25 +10,39 @@ function next(g, now) {
   const { pool, league, seconds } = g.options;
   const list = getEligiblePlayers({ league, source: "CSV" });
   const candidates = [];
-  for (
-    let i = 0;
-    i < 120 && candidates.length < Math.min(10, g.round + 1);
-    i++
-  ) {
+  // Keep the opening draw random. Increase selection pressure every two rounds.
+  const count = Math.min(5, 1 + Math.floor(g.round / 2));
+  const recent = new Set(g.pair?.map((p) => p.normalizedName));
+  const previousKey = g.key;
+  for (let i = 0; i < 120 && candidates.length < count; i++) {
     const keeper = pool === "keeper" || (pool === "all" && randomInt(6) === 0);
     const bucket = list.filter((p) => (p.primaryRole === "GK") === keeper);
     if (bucket.length < 2) continue;
     const a = pick(bucket),
       b = pick(bucket);
     if (a.normalizedName === b.normalizedName) continue;
+    if (
+      i < 70 &&
+      (recent.has(a.normalizedName) || recent.has(b.normalizedName))
+    )
+      continue;
     const allowed = getAvailableStatKeys(a, b).filter(
-      (k) => pool === "all" || groups[pool].includes(k),
+      (k) =>
+        (i >= 70 || k !== previousKey) &&
+        (pool === "all" || groups[pool].includes(k)),
     );
     if (!allowed.length) continue;
     const key = pick(allowed),
       rate = !/Pct$|Dist$/.test(key) && !!randomInt(2);
     const values = [a, b].map((p) => value(p, key, rate));
     if (values[0] === values[1]) continue;
+    // Downweight near ties without excluding them.
+    if (
+      i < 70 &&
+      Math.abs(values[0] - values[1]) <= 0.05 * Math.max(...values) &&
+      randomInt(2)
+    )
+      continue;
     candidates.push({
       pair: [a, b],
       key,
@@ -38,6 +52,7 @@ function next(g, now) {
     });
   }
   if (!candidates.length) throw Error("No comparison available");
+  delete g.correct;
   const best = candidates.sort((a, b) => a.gap - b.gap)[0];
   Object.assign(g, best, {
     round: g.round + 1,
@@ -66,6 +81,8 @@ function start(options, players, now) {
 }
 function answer(g, id, x, now) {
   if (
+    g.phase !== "play" ||
+    now >= g.deadline ||
     ![0, 1].includes(x) ||
     !g.board.some((p) => p.id === id && p.lives) ||
     g.answers[id]
@@ -75,6 +92,7 @@ function answer(g, id, x, now) {
   return true;
 }
 function advance(g, now) {
+  if (g.phase === "finished") return false;
   const alive = g.board.filter((p) => p.lives);
   if (g.phase === "reveal") {
     if (now < g.deadline) return false;
@@ -110,6 +128,16 @@ function view(g, id) {
   const result = {
     round,
     phase,
+    outcome:
+      phase === "play"
+        ? undefined
+        : !g.answers[id]
+          ? g.board.find((p) => p.id === id)?.out < round
+            ? "Spectating"
+            : "No pick"
+          : g.answers[id].x === g.correct
+            ? "Correct"
+            : "Incorrect",
     nonce,
     key,
     direction,

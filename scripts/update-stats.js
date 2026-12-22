@@ -61,7 +61,7 @@ const players = [];
 function add(p) {
   p.normalizedName = normalize(p.name);
   p.id = [p.source, p.normalizedName, p.born, p.club, p.league].join("|");
-  p.nineties = +(p.min / 90).toFixed(3);
+  p.nineties = p.min == null ? null : +(p.min / 90).toFixed(3);
   for (const k of keys) p[k] ??= null;
   for (const k of ["goals", "xG"])
     p[k + "Per90"] =
@@ -88,6 +88,8 @@ for (const row of rows) {
     min: num(r.Min),
   };
   keys.forEach((k, i) => (p[k] = num(r[headers[i]])));
+  for (const key of keys)
+    if (p[key] < 0 || (key.endsWith("Pct") && p[key] > 100)) p[key] = null;
   add(p);
 }
 const csv = players.slice();
@@ -167,6 +169,9 @@ for (const [id, list] of buckets) {
   }
 }
 if (
+  ["Premier League", "Serie A", "La Liga", "Ligue 1", "Bundesliga"].some(
+    (league) => !csv.some((p) => p.league === league && p.min >= 270),
+  ) ||
   new Set(csv.map((p) => p.league)).size !== 5 ||
   new Set(players.map((p) => p.id)).size !== players.length
 )

@@ -18,7 +18,9 @@ const dbfile = path.join(store, "rooms.json");
 let rooms = {};
 try {
   rooms = JSON.parse(fs.readFileSync(dbfile, "utf8"));
-} catch {}
+} catch (e) {
+  if (e.code !== "ENOENT") throw e;
+}
 for (const r of Object.values(rooms))
   for (const p of r.players) {
     p.online = false;
@@ -113,13 +115,10 @@ function publish(r, cb) {
 }
 
 const clean = (s) =>
-  String(s || "")
-    .trim()
-    .slice(0, 28)
-    .replace(/[<>]/g, "");
+  (typeof s === "string" ? s : "").trim().slice(0, 28).replace(/[<>]/g, "");
 const save = () => {
   const tmp = dbfile + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(rooms));
+  fs.writeFileSync(tmp, JSON.stringify(rooms), { mode: 0o600 });
   fs.renameSync(tmp, dbfile);
 };
 const error = (cb, msg) =>
@@ -368,10 +367,15 @@ function broadcast(room) {
 function getPlayer(room, auth) {
   return room.players.find((p) => p.secret === auth);
 }
-function identity(socket, data, cb) {
-  let room = rooms[String(data?.code || "").toUpperCase()],
+function identity(socket, data, cb, resuming = false) {
+  let room =
+      rooms[typeof data?.code === "string" ? data.code.toUpperCase() : ""],
     p = room && getPlayer(room, data?.secret);
-  if (!p) {
+  if (
+    !p ||
+    (socket.data.pid && socket.data.pid !== p.id) ||
+    (!socket.data.pid && !resuming)
+  ) {
     error(cb, "Room or player session not found");
     return null;
   }
@@ -386,7 +390,21 @@ function joinSocket(socket, room, p) {
   socket.data.pid = p.id;
 }
 io.on("connection", (socket) => {
+  socket.use(([event, data, cb, ...extra], next) => {
+    if (
+      !data ||
+      typeof data !== "object" ||
+      Array.isArray(data) ||
+      extra.length ||
+      (cb !== undefined && typeof cb !== "function")
+    ) {
+      error(typeof data === "function" ? data : cb, "Malformed request");
+      return;
+    }
+    next();
+  });
   socket.on("create", (data, cb) => {
+    if (socket.data.pid) return error(cb, "Already in a room");
     const name = clean(data?.name);
     if (!name) return error(cb, "Enter a manager name");
     let code = newCode(),
@@ -412,7 +430,8 @@ io.on("connection", (socket) => {
     broadcast(room);
   });
   socket.on("join", (data, cb) => {
-    let code = String(data?.code || "")
+    if (socket.data.pid) return error(cb, "Already in a room");
+    let code = (typeof data?.code === "string" ? data.code : "")
         .trim()
         .toUpperCase(),
       room = rooms[code],
@@ -441,7 +460,7 @@ io.on("connection", (socket) => {
     broadcast(room);
   });
   socket.on("resume", (data, cb) => {
-    let found = identity(socket, data, cb);
+    let found = identity(socket, data, cb, true);
     if (!found) return;
     joinSocket(socket, found.room, found.p);
     reply(cb, { code: found.room.code, secret: found.p.secret });
@@ -472,15 +491,30 @@ io.on("connection", (socket) => {
         hub(r);
       } else if (event === "kick" || event === "endRoom") {
         const end = event === "endRoom";
+        if (
+          !end &&
+          (r.status === "finished" ||
+            (r.options?.mode === "higher" &&
+              r.game?.phase === "reveal" &&
+              r.game.board.filter((x) => x.lives).length <= 1))
+        )
+          return error(cb, "Results locked. Return to the hub to kick.");
         const targets = end
           ? r.players
           : r.players.filter((x) => x.id === data.playerId && x !== p);
         if (!targets.length) return error(cb, "Invalid manager");
         for (const x of targets)
-          for (const sid of x.sockets)
+          for (const sid of x.sockets) {
+            const client = io.sockets.sockets.get(sid);
+            if (client) {
+              client.leave(r.code);
+              delete client.data.room;
+              delete client.data.pid;
+            }
             io.to(sid).emit("removed", {
               reason: end ? "Room closed" : "Removed by host",
             });
+          }
         if (end) {
           delete rooms[r.code];
           save();
@@ -500,6 +534,17 @@ io.on("connection", (socket) => {
             resetClock(r);
         } else if (r.game) {
           r.game.board = r.game.board.filter((x) => x.id !== id);
+          if (r.options.mode === "higher") {
+            delete r.game.answers[id];
+            if (r.game.board.filter((x) => x.lives).length <= 1) {
+              if (!r.game.board.some((x) => x.lives)) hub(r);
+              else {
+                r.status = "finished";
+                r.game.phase = "finished";
+                r.deadline = r.game.deadline = null;
+              }
+            }
+          }
           step(r, now);
         }
       } else {
@@ -558,7 +603,7 @@ io.on("connection", (socket) => {
     if (r.order[r.picks.length] !== p.id) return error(cb, "Not your turn");
     if (Date.now() >= room.deadline || data.deadline !== room.deadline)
       return error(cb, "Pick expired");
-    let card = Number(data?.card);
+    let card = data?.card;
     if (!Number.isInteger(card) || card < 0 || card >= r.cards.length)
       return error(cb, "Invalid card");
     if (r.picks.some((x) => x.card === card))

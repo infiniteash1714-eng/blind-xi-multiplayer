@@ -60,6 +60,7 @@ function start(options, players, now) {
   return g;
 }
 function answer(g, id, x, now) {
+  if (g.phase !== "play" || now >= g.deadline) return false;
   const p = g.board.find((p) => p.id === id);
   if (
     !p ||
@@ -90,6 +91,7 @@ function answer(g, id, x, now) {
   return true;
 }
 function advance(g, now) {
+  if (g.phase === "finished") return false;
   if (g.phase === "reveal") {
     if (now < g.deadline) return false;
     if (g.round === g.options.rounds) {
