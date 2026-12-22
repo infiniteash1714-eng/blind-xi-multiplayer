@@ -1,0 +1,13 @@
+// Only loaded in isolated audit child processes. No production test routes.
+let offset = 0,
+  seed = 1714;
+const now = Date.now;
+Date.now = () => now() + offset;
+require("crypto").randomInt = (n) =>
+  Math.floor(
+    ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2 ** 32) * n,
+  );
+process.on("message", (ms) => {
+  offset += ms;
+  process.send("ok");
+});

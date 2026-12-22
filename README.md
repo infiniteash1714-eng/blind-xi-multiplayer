@@ -35,3 +35,9 @@ The offline importer validates headers and identifiers and replaces data/players
 ## Render and reconnects
 
 Keep public/index.html, public/client.js and public/style.css together. render.yaml runs npm install and npm start with /health. Use one server instance. Rooms are stored in DATA_DIR/rooms.json (default data/rooms.json). Keep this file private outside public/. A persistent volume is required for reliable recovery across redeploys. The browser retains blindxi.session for the most recent room. Refresh on the same browser to resume. Timers continue during disconnections. An expired window advances on the next server tick.
+
+## Pre-production audit
+
+See [audit notes and reproduction commands](audit/README.md). Higher / Lower now draws from one to five candidates, increasing every two rounds. Immediate player and metric repeats are avoided when possible. Results lock before a host can remove the winner. Managers eliminated on the same round share rank. The final survivors all losing their last life together is a draw. Kicks are administrative removals and do not cost the remaining managers a life.
+
+The speed bonus remains 0–50 on every clue, including the club. The importer treats out-of-range percentages and unknown playing time as missing. Render Free has ephemeral storage and cannot guarantee room recovery after a restart.

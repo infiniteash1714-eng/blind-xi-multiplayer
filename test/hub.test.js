@@ -130,6 +130,13 @@ test(
       n.authData = auth;
       return [n, await send(n, "resume")];
     }
+    for (const [event, data] of [
+      ["create", { name: { toString: 1 } }],
+      ["resume", { code: { toString: 1 } }],
+      ["join", null],
+    ]) {
+      assert.equal((await a.timeout(2500).emitWithAck(event, data)).ok, false);
+    }
     let r = await send(a, "create", { name: "Alpha" });
     await send(b, "join", { name: "Beta", code: r.code });
     assert.equal(
@@ -196,3 +203,75 @@ test(
     await removed;
   },
 );
+test("source boundaries, missing minutes, impossible percentages and role-specific coverage", () => {
+  const db = require("../players"),
+    { keys } = require("../metrics");
+  assert.equal(Object.keys(db).length, 10);
+  for (const p of db.players) {
+    if (p.min == null) assert.equal(p.nineties, null);
+    for (const k of keys) {
+      assert(p[k] === null || (Number.isFinite(p[k]) && p[k] >= 0));
+      if (k.endsWith("Pct")) assert(p[k] <= 100);
+    }
+  }
+  for (const min of [270, 900])
+    for (const p of who.pool(min)) {
+      assert.equal(p.source, min === 270 ? "CSV" : "Draft");
+      assert(
+        p.min >= min &&
+          p.nation &&
+          p.league &&
+          p.age &&
+          p.club &&
+          p.primaryRole,
+      );
+      assert(db.getTopStandoutStat(p).length >= 2);
+    }
+  assert.deepEqual(
+    db.getAvailableStatKeys(db.players[0], db.players.at(-1)),
+    [],
+  );
+});
+test("deadline boundary, invalid picks, shared elimination ranks and immutable result", () => {
+  const g = higher.start(
+    { league: "All", pool: "keeper", seconds: 8, lives: 1 },
+    players,
+    100,
+  );
+  assert(g.pair.every((p) => p.primaryRole === "GK" && p.min >= 270));
+  assert(!higher.answer(g, "a", null, 101));
+  assert(!higher.answer(g, "a", 0, g.deadline));
+  const win = Number((g.direction === "HIGHER") === g.values[1] > g.values[0]);
+  assert(higher.answer(g, "c", win, 150));
+  assert(!higher.answer(g, "c", 1 - win, 151));
+  assert(!higher.advance(g, 8099));
+  assert(higher.advance(g, 8100));
+  assert.equal(higher.view(g, "a").outcome, "No pick");
+  assert.equal(higher.view(g, "c").outcome, "Correct");
+  assert(!higher.answer(g, "c", 0, 8101));
+  higher.advance(g, g.deadline);
+  const v = higher.view(g, "a");
+  assert.equal(v.board[0].id, "c");
+  assert.equal(v.board[1].out, v.board[2].out);
+  assert(!higher.advance(g, 99999));
+});
+test("every clue retains base plus speed including club, with early reveal and no hidden profile", () => {
+  for (const interval of [6, 8, 10])
+    for (let tier = 1; tier <= 5; tier++) {
+      const g = who.start({ rounds: 5, min: 900, interval }, players, 0);
+      for (let i = 1; i < tier; i++) {
+        assert(!who.advance(g, g.deadline - 1));
+        who.advance(g, g.deadline);
+      }
+      const v = who.view(g, "a");
+      assert.equal(v.clues.length, tier);
+      assert(!v.snapshot && !v.player && !v.used);
+      assert(!who.answer(g, "a", g.player.name, g.deadline));
+      for (const p of players)
+        assert(who.answer(g, p.id, g.player.name, g.deadline - interval * 500));
+      assert(who.advance(g, g.deadline - interval * 500));
+      assert.equal(g.phase, "reveal");
+      assert.equal(g.board[0].total, 625 - 100 * tier);
+      assert.equal(who.view(g, "a").snapshot.source, "CSV");
+    }
+});
