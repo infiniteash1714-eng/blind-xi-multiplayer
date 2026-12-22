@@ -1,216 +1,37 @@
+# v2.0 — Footy Rumble Hub
 
-# Footy Rumble
+Private football rooms for 2–6 managers on Node.js 20+. Run `npm ci`, then `npm start` and visit http://localhost:3000. Run `npm test` for game and live Socket.IO regression tests. Only Express and Socket.IO are runtime dependencies.
 
-Footy Rumble is a browser-based multiplayer gaming platform built for playing competitive games with friends.
+Create a room, share the six-character code or invitation link and select a game. Hosts can change lobby settings, kick a manager or end the room. Kicking below two managers returns play to the lobby. Use Back to hub after results to keep the room and switch games.
 
-The first game is **Mystery XI**, a football drafting game where managers build their teams by choosing players based on anonymous statistics.
+## Games
 
-No downloads or accounts needed. Create a room, share the code and start playing.
+* **Mystery XI** uses eleven shuffled positions including two centre backs. Each new pair of rounds shuffles the managers then reverses their order. Pick one of six anonymous cards per position. The host advances after all picks. Each turn lasts 20, 30, 45, 60, 90 or 120 seconds and an expired turn gets a random available card. Compare totals or per 90. Bars compare the six cards. Scores retain 80 points for minute-adjusted rating, 15 for positional fit and 5 for capped defensive, progression and attacking balance. See scoreTeam in server.js for the exact calculation.
+* **Higher / Lower** gives everyone the same prompt. Use 1/2, arrow keys or tap a player. Choose 8/12/15/20 seconds, 1–3 lives, a league or all five, and all stats, attack, passing, defence/possession or goalkeepers. Counts can switch to per 90, rounded to two decimals before comparison. Percentages and distances stay in their original units. Later rounds sample more choices to favour smaller relative differences. Wrong and expired picks cost a life. A 4.5-second reveal shows values and the share of eligible Big Five peers at or above each value. Eliminated managers spectate. Simultaneous final eliminations draw.
+* **Who Am I?** offers 5/8/10 rounds with 6/8/10 seconds per clue. Guess once per tier using full names, ignoring accents and case. Nation, league, age and position, standout stats and club unlock in order. Correct guesses earn 500/400/300/200/100 plus up to 50 based on remaining clue time. Reveal lasts five seconds. Accuracy is solves divided by submitted guesses. Fastest solve measures time from round start. Tied scores share rank.
 
-## Mystery XI
+The server validates sessions, settings, turn deadlines and answer windows. Only unlocked clues and public prompt fields go over the wire before reveal. The names endpoint provides suggestions only. The public repository contains the underlying dataset, so outside lookup remains possible.
 
-A real-time football draft for 2–6 managers, using player data from Europe's Big Five leagues.
+## Refresh the 2025/26 data
 
-### How it works
+Source: [Hubert Sidorowicz's Big Five archive](https://www.kaggle.com/datasets/hubertsidorowicz/football-players-stats-2025-2026), supplied as archive.zip. No API key, login or startup download is used. From the repository root in PowerShell, with the archive in Downloads, run
 
-1. Create a private room and invite your friends using the six-character room code or invite link.
-2. The host chooses the pick timer and starts the game.
-3. Managers draft players across 11 positions in a randomized snake draft.
-4. Each position has six anonymous player cards showing their statistics.
-5. Once a player is selected, their identity is revealed.
-6. After everyone has picked, all six cards are revealed, including the unpicked players.
-7. The host advances to the next position.
-8. After all 11 positions are completed, the final teams are scored and ranked.
-
-### Features
-
-- Private multiplayer rooms for 2–6 managers.
-- Six-character invite codes and shareable links.
-- Live snake draft with randomized position order.
-- Six anonymous player options per position.
-- Player reveals after each pick and full reveals after each round.
-- Live team pitches and manager progress.
-- Mobile-friendly interface with horizontally scrollable draft cards.
-- Automatic reconnection after refreshing or disconnecting.
-- Server-controlled pick timers and automatic picks.
-- Final leaderboard with individual team scores and breakdowns.
-
-## Host Controls
-
-The room host manages the game.
-
-### Kick Managers
-
-Hosts can remove players who joined accidentally, are inactive or are disrupting the game.
-
-- Kick buttons are available in the lobby.
-- The host can also manage players during an active draft.
-- Kicked players lose access to their previous room session.
-- If someone is kicked during a draft, the remaining turn order is adjusted.
-- If fewer than two managers remain, the draft returns to the lobby.
-
-### End Room
-
-The host can close the room at any time.
-
-- Requires confirmation before closing.
-- Disconnects all managers from the room.
-- Invalidates existing room sessions.
-- Players can create or join another room afterwards.
-
-### Custom Pick Timer
-
-The host chooses the time allowed for each pick before starting the draft.
-
-Available options:
-
-| Timer | Duration |
-|---|---|
-| 20s | 20 seconds |
-| 30s | 30 seconds |
-| 45s | 45 seconds |
-| 1m | 60 seconds |
-| 1m 30s | 90 seconds |
-| 2m | 120 seconds (default) |
-
-The timer is controlled by the server, so everyone sees the same deadline.
-
-If a manager doesn't pick before time runs out, the game automatically selects an available card for them.
-
-## Scoring System
-
-Mystery XI uses a weighted scoring system to rank the final teams.
-
-| Category | Weight |
-|---|---|
-| Player Quality | 80% |
-| Positional Fit | 15% |
-| Team Balance | 5% |
-
-**Player Quality (80%)**
-
-Based on the player's available performance statistics, adjusted for their position and playing time.
-
-**Positional Fit (15%)**
-
-Rewards selecting players who suit the position they're drafted into.
-
-**Team Balance (5%)**
-
-Looks at how well the completed XI covers defensive, midfield and attacking responsibilities.
-
-The final results show the overall team score along with the individual scoring components.
-
-These ratings are part of the game's scoring model, not official player ratings.
-
-## Project Structure
-
-```text
-footy-rumble/
-├── public/
-│   ├── index.html
-│   ├── client.js
-│   └── style.css
-├── server.js
-├── players.js
-├── package.json
-├── render.yaml
-└── README.md
+```powershell
+Expand-Archive "$HOME/Downloads/archive.zip" -DestinationPath data -Force
+Copy-Item data/players_data-2025_2026.csv data/raw_stats.csv -Force
+npm run update-stats
+npm test
+git add data/players.json
+git commit -m "Refresh 2025/26 Big Five statistics"
+git push origin feat/detailed-stats-multi-game-hub
 ```
 
-## Running Locally
+The CLI checks data/raw_stats.csv, the original full filename and then the light filename in data/. To explicitly test the light file use `npm run update-stats -- data/players_data_light-2025_2026.csv`. Re-run the full import afterwards. Review coverage and update snapshot labels if using a newer cutoff.
 
-You'll need Node.js 20 or newer.
+The supplied files are dated 6 October 2025. Their 2,176 rows reach only 720 minutes. Higher / Lower and Deep Cuts use the CSV snapshot with a 270-minute minimum. Standard uses the original draft records with at least 900 minutes and a unique matching CSV bio by normalized name and league. This gives 202 Standard and 1,140 Deep Cuts candidates. The 212 original records remain separate from the snapshot to avoid mixing minutes, transfers and statistical periods. Standard reveals show advanced CSV figures separately. Age is from the snapshot. Missing data stays null. FBref Err is not a goal-specific error count, so errorsLeadingToGoal remains null without an explicit column.
 
-Install dependencies:
+The offline importer validates headers and identifiers and replaces data/players.json atomically. Its fields and rows arrays store columns once. Percentile vectors follow metrics.js key order. players.js expands them to named fields and exposes players, getEligiblePlayers, getAvailableStatKeys and getTopStandoutStat as non-enumerable properties alongside the unchanged draft.js position pools. Percentiles use tied midranks among eligible same-source league peers with that metric, separating keepers from outfield players. Small draft samples can be sparse.
 
-```bash
-npm install
-```
+## Render and reconnects
 
-Start the server:
-
-```bash
-npm start
-```
-
-Open http://localhost:3000 in your browser.
-
-To test multiplayer, open another browser or private window and join using the room code.
-
-## Deployment
-
-Footy Rumble is hosted on Render and connected to GitHub.
-
-**Live website:** https://blind-xi-multiplayer.onrender.com
-
-**GitHub repository:** https://github.com/infiniteash1714-eng/blind-xi-multiplayer
-
-### Updating the Website
-
-1. Open the GitHub repository.
-2. Select the file you want to update.
-3. Click the pencil icon to edit.
-4. Replace the existing code with the updated version.
-5. Click **Commit changes**.
-6. Render should automatically deploy the latest commit.
-
-Keep `index.html`, `client.js` and `style.css` inside the `public` folder.
-
-### Render Settings
-
-- Runtime: Node.js 20+
-- Build command: `npm install`
-- Start command: `npm start`
-- Instance count: 1
-
-Render provides the `PORT` environment variable automatically.
-
-**Note:** Render's free hosting has an ephemeral filesystem. Active rooms may be lost when the server restarts or redeploys.
-
-For persistent room storage, use a persistent disk with `DATA_DIR` configured or move room data to an external database.
-
-## Security and Limitations
-
-- Rooms are private through invite codes, not passwords.
-- Manager sessions are stored locally in the browser for reconnection.
-- Clearing browser data can remove reconnect credentials.
-- Only the host can start games, kick managers, change lobby settings and end rooms.
-- Draft turns, timers and player selections are validated by the server.
-- Player statistics come from the existing 2025/26 Big Five dataset and have not been independently reverified.
-- Stat bars compare the six available options within a round, not the entire player database.
-- Player headshots are not included yet.
-- The game currently uses a single-server room system without account authentication or production-grade rate limiting.
-
-## Version History
-
-### v1.3 — Host Controls
-
-- Added host-only kick controls.
-- Added the option to end a room.
-- Added six selectable pick timers.
-- Added player management during active drafts.
-- Updated draft handling when managers are removed.
-
-### v1.2 — Footy Rumble
-
-- Rebranded the platform to Footy Rumble.
-- Introduced Mystery XI as the first game.
-- Improved the mobile drafting interface.
-- Added the 80/15/5 scoring system.
-- Added detailed scoring breakdowns to final results.
-
-### v1.1 — Draft Improvements
-
-- Redesigned the lobby and manager cards.
-- Added server-controlled pick timers.
-- Added automatic selections when timers expire.
-- Added full six-player reveals after each round.
-- Improved stat card readability.
-
-## Future Plans
-
-Footy Rumble will eventually support more multiplayer games alongside Mystery XI, with a shared lobby system and a central games hub.
-
-The focus is on simple, competitive games that friends can play together directly in their browsers.
-
+Keep public/index.html, public/client.js and public/style.css together. render.yaml runs npm install and npm start with /health. Use one server instance. Rooms are stored in DATA_DIR/rooms.json (default data/rooms.json). Keep this file private outside public/. A persistent volume is required for reliable recovery across redeploys. The browser retains blindxi.session for the most recent room. Refresh on the same browser to resume. Timers continue during disconnections. An expired window advances on the next server tick.

@@ -1,0 +1,154 @@
+const { randomInt, randomUUID } = require("crypto");
+const {
+  getEligiblePlayers,
+  groups,
+  getAvailableStatKeys,
+} = require("../players");
+const pick = (a) => a[randomInt(a.length)];
+const value = (p, k, rate) => (rate ? +((p[k] * 90) / p.min).toFixed(2) : p[k]);
+function next(g, now) {
+  const { pool, league, seconds } = g.options;
+  const list = getEligiblePlayers({ league, source: "CSV" });
+  const candidates = [];
+  for (
+    let i = 0;
+    i < 120 && candidates.length < Math.min(10, g.round + 1);
+    i++
+  ) {
+    const keeper = pool === "keeper" || (pool === "all" && randomInt(6) === 0);
+    const bucket = list.filter((p) => (p.primaryRole === "GK") === keeper);
+    if (bucket.length < 2) continue;
+    const a = pick(bucket),
+      b = pick(bucket);
+    if (a.normalizedName === b.normalizedName) continue;
+    const allowed = getAvailableStatKeys(a, b).filter(
+      (k) => pool === "all" || groups[pool].includes(k),
+    );
+    if (!allowed.length) continue;
+    const key = pick(allowed),
+      rate = !/Pct$|Dist$/.test(key) && !!randomInt(2);
+    const values = [a, b].map((p) => value(p, key, rate));
+    if (values[0] === values[1]) continue;
+    candidates.push({
+      pair: [a, b],
+      key,
+      rate,
+      values,
+      gap: Math.abs(values[0] - values[1]) / Math.max(...values),
+    });
+  }
+  if (!candidates.length) throw Error("No comparison available");
+  const best = candidates.sort((a, b) => a.gap - b.gap)[0];
+  Object.assign(g, best, {
+    round: g.round + 1,
+    phase: "play",
+    nonce: randomUUID(),
+    direction: randomInt(2) ? "HIGHER" : "LOWER",
+    start: now,
+    deadline: now + seconds * 1000,
+    answers: {},
+  });
+}
+function start(options, players, now) {
+  const g = {
+    options,
+    round: 0,
+    board: players.map(({ id }) => ({
+      id,
+      lives: options.lives,
+      best: 0,
+      streak: 0,
+      fastest: null,
+    })),
+  };
+  next(g, now);
+  return g;
+}
+function answer(g, id, x, now) {
+  if (
+    ![0, 1].includes(x) ||
+    !g.board.some((p) => p.id === id && p.lives) ||
+    g.answers[id]
+  )
+    return false;
+  g.answers[id] = { x, time: now - g.start };
+  return true;
+}
+function advance(g, now) {
+  const alive = g.board.filter((p) => p.lives);
+  if (g.phase === "reveal") {
+    if (now < g.deadline) return false;
+    if (alive.length <= 1) {
+      g.phase = "finished";
+      g.deadline = null;
+    } else next(g, now);
+    return true;
+  }
+  if (
+    now < g.deadline &&
+    alive.length > 1 &&
+    alive.some((p) => !g.answers[p.id])
+  )
+    return false;
+  g.correct = Number(g.values[1] > g.values[0] === (g.direction === "HIGHER"));
+  for (const p of alive) {
+    const a = g.answers[p.id];
+    if (a?.x === g.correct) {
+      p.best = Math.max(p.best, ++p.streak);
+      p.fastest = Math.min(p.fastest ?? Infinity, a.time);
+    } else if (alive.length > 1) {
+      p.streak = 0;
+      if (!--p.lives) p.out = g.round;
+    }
+  }
+  g.phase = "reveal";
+  g.deadline = now + 4500;
+  return true;
+}
+function view(g, id) {
+  const { round, phase, nonce, key, direction, rate } = g;
+  const result = {
+    round,
+    phase,
+    nonce,
+    key,
+    direction,
+    unit: rate
+      ? "Per 90"
+      : key.endsWith("Pct")
+        ? "Percentage"
+        : key.endsWith("Dist")
+          ? "Average distance"
+          : "Snapshot total",
+    locked: !!g.answers[id],
+    pair: g.pair.map(({ name, club, league, pos, min }) => ({
+      name,
+      club,
+      league,
+      pos,
+      min,
+    })),
+    board: g.board
+      .map((p) => ({ ...p, locked: !!g.answers[p.id] }))
+      .sort((a, b) => (b.out ?? Infinity) - (a.out ?? Infinity)),
+  };
+  if (phase !== "play") {
+    const pool = getEligiblePlayers({ source: "CSV" }).filter(
+      (p) =>
+        (p.primaryRole === "GK") === (g.pair[0].primaryRole === "GK") &&
+        p[key] != null,
+    );
+    Object.assign(result, {
+      values: g.values,
+      correct: g.correct,
+      top: g.values.map((v) =>
+        Math.ceil(
+          (100 * pool.filter((p) => value(p, key, rate) >= v).length) /
+            pool.length,
+        ),
+      ),
+    });
+  }
+  return result;
+}
+module.exports = { start, answer, advance, view };

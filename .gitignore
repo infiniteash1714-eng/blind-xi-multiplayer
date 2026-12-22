@@ -1,3 +1,6 @@
 node_modules/
 data/*.json
 .env
+!data/players.json
+data/*.csv
+data/*.tmp
