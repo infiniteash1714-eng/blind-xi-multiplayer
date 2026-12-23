@@ -1,4 +1,4 @@
-# v2.1 — Footy Rumble Hub
+# v2.2 — Footy Rumble Hub
 
 Private football rooms for 2–6 managers on Node.js 20+. Run `npm ci`, then `npm start` and visit http://localhost:3000. Run `npm test` for game and live Socket.IO regression tests. Only Express and Socket.IO are runtime dependencies.
 
@@ -30,7 +30,7 @@ The CLI checks data/raw_stats.csv, the original full filename and then the light
 
 The supplied files are dated 6 October 2025. Their 2,176 rows reach only 720 minutes. Higher / Lower and Deep Cuts use the CSV snapshot with a 270-minute minimum. Standard uses the original draft records with at least 900 minutes and a unique matching CSV bio by normalized name and league. This gives 202 Standard and 1,140 Deep Cuts candidates. The 212 original records remain separate from the snapshot to avoid mixing minutes, transfers and statistical periods. Standard reveals show advanced CSV figures separately. Age is from the snapshot. Missing data stays null. FBref Err is not a goal-specific error count, so errorsLeadingToGoal remains null without an explicit column.
 
-The offline importer validates headers and identifiers and replaces data/players.json atomically. Its fields and rows arrays store columns once. Percentile vectors follow metrics.js key order. players.js expands them to named fields and exposes players, getEligiblePlayers, getAvailableStatKeys and getTopStandoutStat as non-enumerable properties alongside the unchanged draft.js position pools. Percentiles use tied midranks among eligible same-source league peers with that metric, separating keepers from outfield players. Small draft samples can be sparse.
+The offline importer validates headers and identifiers and replaces data/players.json atomically. Its fields and rows arrays store columns once. Percentile vectors follow metrics.js key order. players.js expands them to named fields and exposes players, getEligiblePlayers, getAvailableStatKeys and getTopStandoutStat as non-enumerable properties alongside expanded pools built from draft.js and data/positions.json. Percentiles use tied midranks among eligible same-source league peers with that metric, separating keepers from outfield players. Small draft samples can be sparse.
 
 ## Render and reconnects
 
@@ -67,3 +67,17 @@ The JSON adapter in storage.js saves a private temporary file then renames it ov
 For durable hosting, first mount persistent storage at DATA_DIR or replace the adapter with a PostgreSQL repository. For PostgreSQL, drain games and back up the JSON privately. Use one row per code with a version, JSONB state and expiry timestamp. Import and validate each room, protect bearer secrets at rest, and make event handlers await transactions before acknowledgement. Serialize writes per room and use version checks. Rehearse restart, pause recovery, expiry and rollback on an isolated instance. Keep a single clock owner until distributed locking and broadcast routing have been tested. Switch only during a maintenance window. Retain the backup for rollback.
 
 See [v2.1 verification](audit/v2.1.md) for commands, environment and limitations. Earlier reports describe their original release rules.
+
+## v2.2 • From draft to matchday
+
+Finish all eleven positions and advance to draft results. The original XI result stands. The host can return to the hub, replay or choose **Simulate Our Teams**. Two managers can play a friendly or a knockout final. Three to six can play a seeded, shuffled knockout or a single round robin. Seeds randomize placement independently of draft scores. Byes go to the first shuffled entries. League rules are 3/1/0, points then goal difference, goals scored, head-to-head mini-table points and the initial random order. No bench, transfers, home advantage or manual tactics during a fixture.
+
+Live takes approximately four minutes per regulation match, Fast about a minute and Instant resolves the remaining schedule. Hosts can change pace mid-match. Extra time and penalties add time. Open a completed fixture to review the timeline, or select View Draft Results at any point. Finish a running tournament with Instant before replaying or changing games. Room closure and new games discard the current match reports. Room storage is private and ephemeral on the current hosting plan.
+
+The source draft records retain their ratings. Additional cards show statistical estimates from a separate October 2025 sample. Comparison across periods is imperfect. Rebuild the position mapping **after** importing a changed player snapshot using python scripts/positions.py /path/to/players.csv and the position source in the audit. Do not commit raw downloads. No external data service is required at runtime.
+
+- [Dataset and sampling](audit/v2.2-dataset.md)
+- [Match model](audit/v2.2-simulation-model.md)
+- [Commentary](audit/v2.2-commentary.md)
+- [Calibration](audit/v2.2-calibration.md)
+- [QA and reproduction](audit/v2.2-final-qa.md)

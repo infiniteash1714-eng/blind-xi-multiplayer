@@ -22,6 +22,8 @@ function jsonStore(dir) {
       Object.entries(data).some(
         ([code, r]) =>
           r?.code !== code ||
+          (r.cup != null &&
+            (r.status !== "finished" || !require("./sim/cup").valid(r.cup))) ||
           !Array.isArray(r.players) ||
           !r.players.length ||
           !r.players.some((p) => p.id === r.hostId) ||
