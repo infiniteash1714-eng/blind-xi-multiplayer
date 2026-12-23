@@ -1,0 +1,11 @@
+# Historical appearance data
+
+Credit [11footy](https://github.com/fm-devlab/11footy-dataset). The adapted JSON is distributed under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Retain attribution and link, identify changes, and obtain permission or replace the data before commercial use.
+
+Download [11footy.csv.zip](https://github.com/fm-devlab/11footy-dataset/releases/download/11footy-2026-11-10/11footy.csv.zip) and check SHA-256 `54977f54d2560f627e1bd1bdb2b66e2ea66ce37e02b2f0766567bcb6f813d815`. Extract teams.csv, players.csv and match_players.csv to one folder. From the repo root run `node scripts/build-ttt-data.js PATH_TO_FOLDER` and `npm test`. On later releases review team and merged player IDs, column ordering, licence, snapshot date, counts and aliases before replacing. Finish active games before changing the snapshot.
+
+The build filters 60 clubs and 29 senior national teams, joins source IDs, collapses repeated appearances, orders players by appearances in scope and adds selected aliases. A start, positive minutes or a recorded positive substitution minute counts. Loans count under the same rule. Contracts, unused bench seats, youth and reserve registrations do not qualify. International appearances can include friendlies. No citizenship inference. Managers and trophies both have zero criteria because no tenure or medal evidence was imported.
+
+The 474,129-byte JSON holds 10,287 searchable IDs with a club appearance. 4,468 have multiple selected teams, a ceiling on potential correct answers. Single-team players remain searchable to avoid filtering suggestions by eligibility. Tuples hold ID, name, birth year if supplied, team IDs and optional alias. IDs and paths in this file refer to the pinned snapshot. Normalization and search indexes are built at startup. No dataset download is needed in a match.
+
+Spot checks in the extract include Mbappé (PSG, France, Monaco, Real Madrid), Hakimi (Dortmund, PSG), Lucas Moura (Spurs, PSG), Henry (Arsenal, Barcelona, France) and Ronaldo (1976, Inter, Milan, Real Madrid, Brazil). Source coverage varies, especially before 2001 and outside the Big Five. Cantona is missing. Treat omissions, name variants, split identities and unknown birth years as possible data defects. This is an appearance extract, not an exhaustive career archive.

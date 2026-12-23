@@ -62,11 +62,14 @@ const rand = (n) => crypto.randomInt(n),
   };
 const token = () => crypto.randomBytes(24).toString("hex");
 const games = {
+  ttt: require("./games/ticTacToe"),
   higher: require("./games/higherLower"),
   who: require("./games/whoAmI"),
 };
 const choices = {
-  mode: ["xi", "higher", "who"],
+  mode: ["xi", "higher", "who", "ttt"],
+  turnTime: [25, 15, 40],
+  difficulty: ["Standard", "Casual", "Expert"],
   seconds: [12, 8, 15, 20],
   lives: [1, 2, 3],
   pool: ["all", "attack", "passing", "defense", "keeper"],
@@ -421,6 +424,27 @@ io.on("connection", (socket) => {
     }
     next();
   });
+  let searches = [];
+  socket.on("gridSearch", (data, cb) => {
+    const found = identity(socket, data, cb);
+    if (!found) return;
+    const r = found.room,
+      now = Date.now();
+    searches = searches.filter((t) => now - t < 1000);
+    if (
+      searches.length >= 8 ||
+      r.options?.mode !== "ttt" ||
+      r.status !== "playing" ||
+      r.pause ||
+      r.game.order[r.game.turn] !== found.p.id ||
+      typeof data.q !== "string" ||
+      data.q.length > 64 ||
+      now >= r.deadline
+    )
+      return error(cb, "Search unavailable");
+    searches.push(now);
+    reply(cb, { results: games.ttt.search(data.q) });
+  });
   socket.on("sync", (_, cb) => reply(cb, { now: Date.now() }));
   socket.on("create", (data, cb) => {
     if (socket.data.pid) return error(cb, "Already in a room");
@@ -566,7 +590,10 @@ io.on("connection", (socket) => {
         const id = targets[0].id;
         r.players = r.players.filter((x) => x.id !== id);
         if (r.players.length < 2) hub(r);
-        else if (r.rounds) {
+        else if (r.game && r.options.mode === "ttt") {
+          if (r.game.order.slice(0, 2).includes(id)) hub(r);
+          else r.game.order = r.game.order.filter((x) => x !== id);
+        } else if (r.rounds) {
           const current = r.rounds[r.index],
             turn = current?.order[current.picks.length];
           for (const round of r.rounds) {
@@ -632,6 +659,8 @@ io.on("connection", (socket) => {
             room.options,
             room.players,
             Date.now(),
+            room,
+            data.rotate === true,
           );
           hub(room);
           room.game = game;

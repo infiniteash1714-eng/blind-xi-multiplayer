@@ -67,3 +67,11 @@ The JSON adapter in storage.js saves a private temporary file then renames it ov
 For durable hosting, first mount persistent storage at DATA_DIR or replace the adapter with a PostgreSQL repository. For PostgreSQL, drain games and back up the JSON privately. Use one row per code with a version, JSONB state and expiry timestamp. Import and validate each room, protect bearer secrets at rest, and make event handlers await transactions before acknowledgement. Serialize writes per room and use version checks. Rehearse restart, pause recovery, expiry and rollback on an isolated instance. Keep a single clock owner until distributed locking and broadcast routing have been tested. Switch only during a maintenance window. Retain the backup for rollback.
 
 See [v2.1 verification](audit/v2.1.md) for commands, environment and limitations. Earlier reports describe their original release rules.
+
+## 04 — Footy Tic-Tac-Toe
+
+Choose this mode in a private room, choose Casual, Standard or Expert and pick Quick (15s), Standard (25s) or Relaxed (40s). Ready up and start. Two managers play X and O. Choose an empty square, search by name, pick a suggestion and confirm. Match both senior teams. A country means international representation. A wrong, repeated or late answer costs the turn. Three in line wins immediately. Otherwise most claims wins on a full grid or after 12 consecutive misses. Equal counts draw.
+
+With 3–6 managers the others watch. The winner stays up to three wins, then rotates out. Hosts can rotate both, start the next board or return to the hub. Disconnecting leaves the clock running. See [gameplay](audit/footy-tictactoe-gameplay.md).
+
+Historical data adapted from [11footy](https://github.com/fm-devlab/11footy-dataset) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Non-commercial use only. Coverage varies by league and season. To refresh, extract the documented CSVs and run `node scripts/build-ttt-data.js PATH_TO_CSV_FOLDER`, then `npm test`. See [source, changes and coverage](audit/footy-tictactoe-dataset.md) and [test evidence](audit/footy-tictactoe-qa.md).

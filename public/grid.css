@@ -1,0 +1,150 @@
+.gridgame,
+.gridpick {
+  width: min(94%, 550px);
+  margin: 18px auto;
+  color: #edf5f5;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.gridgame button,
+.gridpick button,
+.gridpick input,
+.duel div,
+.criterion {
+  font: inherit;
+  color: inherit;
+  background: #192c34;
+  border: 1px solid #36515a;
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+  white-space: normal;
+}
+.gridgame button:enabled:hover,
+.gridpick button:focus-visible,
+.gridgame .current {
+  border-color: currentColor;
+  background: #27404a;
+}
+.gridgame .action,
+.gridpick .action {
+  color: #102024;
+  background: #facf55;
+  font-weight: 800;
+}
+.gridrow,
+.duel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+}
+.duel {
+  margin: 14px 0;
+}
+.duel div {
+  flex: 1;
+  font-weight: bold;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 14px;
+}
+.matrix > * {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: clamp(68px, 20vw, 110px);
+}
+.matrix button,
+.matrix .criterion {
+  padding: 3px;
+  font-size: clamp(11px, 3vw, 15px);
+  font-weight: bold;
+  line-height: 1.2;
+}
+.matrix button {
+  font-size: 22px;
+  color: #9eb5bb;
+}
+.matrix .criterion {
+  background: #102027;
+  border: 0;
+  color: #c2d6dc;
+}
+.criterion small {
+  border-radius: 5px 5px 12px 12px;
+  background: #36515a;
+  padding: 5px 7px;
+  margin-bottom: 5px;
+  color: white;
+}
+.gridgame .X,
+.gridgame .O {
+  font-size: 14px;
+  color: #ffd363;
+  background: #392f1e;
+}
+.gridgame .O {
+  color: #62ecf7;
+  background: #13323a;
+}
+.matrix strong {
+  font-size: 26px;
+  animation: claim 0.27s ease-out;
+}
+.matrix .won {
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+.gridgame .miss {
+  color: #ffa898;
+  animation: claim 0.25s;
+}
+.gridpick {
+  margin: auto;
+  max-width: 410px;
+  background: #102027;
+  border: 1px solid #47616b;
+  border-radius: 18px;
+  padding: 18px;
+}
+.gridpick::backdrop {
+  background: #02090eb8;
+}
+.gridpick input,
+.gridpick section button,
+.gridpick .action {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.gridpick section {
+  max-height: 34dvh;
+  overflow: auto;
+}
+.gridpick section button {
+  text-align: left;
+}
+.gridpick button:disabled {
+  opacity: 0.5;
+}
+@keyframes claim {
+  from {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gridgame * {
+    animation: none !important;
+  }
+}
+@media (min-width: 761px) {
+  .games-hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
