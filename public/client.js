@@ -26,7 +26,11 @@ function countdown() {
   if (!e || !room?.deadline) return;
   const now = room.pause?.at ?? Date.now() + offset;
   const left = Math.min(
-    room.options.mode === "ttt" ? room.options.turnTime : Infinity,
+    room.options.mode === "ttt"
+      ? room.options.format === "Blitz"
+        ? 10
+        : room.options.turnTime
+      : Infinity,
     Math.max(0, Math.ceil((room.deadline - now) / 1000)),
   );
   e.textContent =
@@ -318,6 +322,7 @@ const labels = {
   270: "Deep Cuts · 270+ min",
 };
 const inputs = {
+  format: ["Format", "Classic", "Blitz", "Best of 3", "Best of 5"],
   turnTime: ["Turn timer", 15, 25, 40],
   difficulty: ["Grid", "Casual", "Standard", "Expert"],
   pickSeconds: ["Pick timer", 20, 30, 45, 60, 90, 120],
@@ -342,7 +347,10 @@ function selector(host) {
   const fields = {
     xi: ["pickSeconds"],
     higher: ["seconds", "lives", "pool", "league"],
-    ttt: ["turnTime", "difficulty"],
+    ttt:
+      o.format === "Blitz"
+        ? ["format", "difficulty"]
+        : ["format", "turnTime", "difficulty"],
     who: ["rounds", "interval", "min"],
   };
   return (

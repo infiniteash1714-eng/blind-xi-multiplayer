@@ -9,6 +9,18 @@ const app = express(),
   server = http.createServer(app),
   io = new Server(server, { cors: { origin: false } });
 app.disable("x-powered-by");
+app.use((_, res, next) => {
+  res.setHeader(
+    "Content-Security-Policy",
+    "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' ws: wss:",
+  );
+  res.setHeader("Referrer-Policy", "no-referrer");
+  next();
+});
+app.use(
+  "/portraits",
+  express.static(path.join(__dirname, "public/portraits"), { maxAge: "1d" }),
+);
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_, res) => res.json({ ok: true }));
 const store = process.env.DATA_DIR || path.join(__dirname, "data");
@@ -68,6 +80,7 @@ const games = {
 };
 const choices = {
   mode: ["xi", "higher", "who", "ttt"],
+  format: ["Classic", "Blitz", "Best of 3", "Best of 5"],
   turnTime: [25, 15, 40],
   difficulty: ["Standard", "Casual", "Expert"],
   seconds: [12, 8, 15, 20],
@@ -110,11 +123,28 @@ function step(r, now) {
   const g = r.game;
   if (games[r.options.mode].advance(g, now)) {
     r.deadline = g.deadline;
-    if (g.phase === "finished") r.status = "finished";
+    if (g.phase === "finished") {
+      r.status = "finished";
+      if (r.options.mode === "ttt") games.ttt.record(r);
+    }
   }
 }
+let pending;
+function flush() {
+  if (pending) {
+    clearTimeout(pending);
+    pending = null;
+    save();
+  }
+}
+for (const signal of ["SIGINT", "SIGTERM"])
+  process.once(signal, () => {
+    flush();
+    process.exit(0);
+  });
 function publish(r, cb) {
-  save();
+  if (r.options?.mode === "ttt") pending ??= setTimeout(flush, 40);
+  else save();
   reply(cb, {});
   broadcast(r);
 }
@@ -125,7 +155,16 @@ const clean = (s) =>
     .slice(0, 28)
     .replace(/[<>]/g, "")
     .trim();
-const save = () => storage.save(rooms);
+const save = () => {
+  const begin = performance.now();
+  storage.save(rooms);
+  if (process.send && process.env.GRID_BENCH)
+    process.send({
+      write: performance.now() - begin,
+      ...process.memoryUsage(),
+      cpu: process.cpuUsage(),
+    });
+};
 const error = (cb, msg) =>
   typeof cb === "function" && cb({ ok: false, error: msg });
 const reply = (cb, payload) =>
@@ -254,6 +293,7 @@ function view(room, viewer) {
   };
   return {
     ...shared,
+    gridStats: options.mode === "ttt" ? room.gridStats : undefined,
     pause: room.pause || null,
     pauses: room.pauses || 0,
     multiple: viewer.sockets.length > 1,
@@ -410,6 +450,19 @@ function joinSocket(socket, room, p) {
   socket.data.room = room.code;
   socket.data.pid = p.id;
 }
+// Counters belong to managers and the transport peer. Ignore spoofable forwarding headers.
+const searches = new Map();
+function limited(key, limit, now) {
+  const recent = (searches.get(key) || []).filter((t) => now - t < 1000);
+  if (recent.length >= limit) return true;
+  recent.push(now);
+  searches.set(key, recent);
+  return false;
+}
+setInterval(() => {
+  for (const [k, v] of searches)
+    if (Date.now() - v.at(-1) > 2000) searches.delete(k);
+}, 3000).unref();
 io.on("connection", (socket) => {
   socket.use(([event, data, cb, ...extra], next) => {
     if (
@@ -424,26 +477,27 @@ io.on("connection", (socket) => {
     }
     next();
   });
-  let searches = [];
+
   socket.on("gridSearch", (data, cb) => {
     const found = identity(socket, data, cb);
     if (!found) return;
     const r = found.room,
       now = Date.now();
-    searches = searches.filter((t) => now - t < 1000);
+
     if (
-      searches.length >= 8 ||
       r.options?.mode !== "ttt" ||
       r.status !== "playing" ||
       r.pause ||
       r.game.order[r.game.turn] !== found.p.id ||
       typeof data.q !== "string" ||
       data.q.length > 64 ||
-      now >= r.deadline
+      now >= r.deadline ||
+      limited("user:" + found.p.id, 8, now) ||
+      limited("peer:" + socket.handshake.address, 600, now)
     )
       return error(cb, "Search unavailable");
-    searches.push(now);
-    reply(cb, { results: games.ttt.search(data.q) });
+
+    reply(cb, { results: games.ttt.search(data.q, true) });
   });
   socket.on("sync", (_, cb) => reply(cb, { now: Date.now() }));
   socket.on("create", (data, cb) => {
@@ -541,6 +595,18 @@ io.on("connection", (socket) => {
       if (r.pause && event !== "endRoom") return error(cb, "Game paused");
       if (event === "answer") {
         const g = r.game;
+        if (r.options?.mode === "ttt" && r.status === "playing") {
+          if (now >= g.deadline || data.nonce !== g.nonce)
+            return error(cb, "Turn expired or already submitted");
+          if (
+            Number.isInteger(data.value?.cell) &&
+            data.value.cell >= 0 &&
+            data.value.cell < 9 &&
+            g.board[data.value.cell]
+          )
+            return error(cb, "Square already claimed");
+          if (g.order[g.turn] !== p.id) return error(cb, "Wait for your turn");
+        }
         if (
           r.status !== "playing" ||
           g.phase !== "play" ||
@@ -548,7 +614,12 @@ io.on("connection", (socket) => {
           data.nonce !== g.nonce ||
           !games[r.options.mode].answer(g, p.id, data.value, now)
         )
-          return error(cb, "Answer locked or expired");
+          return error(
+            cb,
+            r.options?.mode === "ttt"
+              ? "Invalid submission · no turn lost"
+              : "Answer locked or expired",
+          );
         step(r, now);
         return publish(r, cb);
       }
@@ -589,6 +660,10 @@ io.on("connection", (socket) => {
         }
         const id = targets[0].id;
         r.players = r.players.filter((x) => x.id !== id);
+        if (r.gridStats) delete r.gridStats[id];
+        if (r.starters)
+          for (const k in r.starters)
+            if (k.split(":").includes(id)) delete r.starters[k];
         if (r.players.length < 2) hub(r);
         else if (r.game && r.options.mode === "ttt") {
           if (r.game.order.slice(0, 2).includes(id)) hub(r);

@@ -5,3 +5,7 @@ data/*.json
 data/*.csv
 data/*.tmp
 !data/tictactoe.json
+.image-cache/
+!data/grid-assets.json
+!data/player-images.json
+!data/careers.json

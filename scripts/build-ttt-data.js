@@ -81,7 +81,7 @@ async function build() {
   }
   fs.writeFileSync(
     "data/tictactoe.json",
-    JSON.stringify({ source, criteria, players }),
+    JSON.stringify(require("./careers")({ source, criteria, players })),
   );
 }
 build();
