@@ -131,6 +131,7 @@ test(
       return [n, await send(n, "resume")];
     }
     for (const [event, data] of [
+      ["create", { name: "<  >" }],
       ["create", { name: { toString: 1 } }],
       ["resume", { code: { toString: 1 } }],
       ["join", null],
@@ -150,7 +151,7 @@ test(
       false,
     );
     await send(a, "timer", { seconds: 30 });
-    r = await send(a, "start");
+    r = await send(a, "start", { override: true });
     const deadline = r.deadline;
     [a, r] = await resume(a);
     assert.equal(r.deadline, deadline);
@@ -174,7 +175,7 @@ test(
     assert.equal(r.scores[0].fit, 15);
     await send(a, "hub");
     await send(a, "settings", { key: "mode", value: "higher" });
-    r = await send(a, "start");
+    r = await send(a, "start", { override: true });
     const nonce = r.game.nonce;
     r = await send(a, "answer", { nonce, value: 0 });
     const expires = r.deadline;
@@ -187,7 +188,7 @@ test(
     while (r.status !== "finished") r = (await once(a, "room"))[0];
     await send(a, "hub");
     await send(a, "settings", { key: "mode", value: "who" });
-    r = await send(a, "start");
+    r = await send(a, "start", { override: true });
     const answer = JSON.parse(fs.readFileSync(dir + "/rooms.json"))[r.code].game
       .player.name;
     r = await send(a, "answer", { nonce: r.game.nonce, value: answer });
@@ -255,7 +256,7 @@ test("deadline boundary, invalid picks, shared elimination ranks and immutable r
   assert.equal(v.board[1].out, v.board[2].out);
   assert(!higher.advance(g, 99999));
 });
-test("every clue retains base plus speed including club, with early reveal and no hidden profile", () => {
+test("club is flat, earlier clues include speed, with early reveal and no hidden profile", () => {
   for (const interval of [6, 8, 10])
     for (let tier = 1; tier <= 5; tier++) {
       const g = who.start({ rounds: 5, min: 900, interval }, players, 0);
@@ -271,7 +272,7 @@ test("every clue retains base plus speed including club, with early reveal and n
         assert(who.answer(g, p.id, g.player.name, g.deadline - interval * 500));
       assert(who.advance(g, g.deadline - interval * 500));
       assert.equal(g.phase, "reveal");
-      assert.equal(g.board[0].total, 625 - 100 * tier);
+      assert.equal(g.board[0].total, tier === 5 ? 100 : 625 - 100 * tier);
       assert.equal(who.view(g, "a").snapshot.source, "CSV");
     }
 });

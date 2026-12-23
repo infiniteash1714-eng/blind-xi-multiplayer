@@ -71,6 +71,9 @@ function start(options, players, now) {
     board: players.map(({ id }) => ({
       id,
       lives: options.lives,
+      hits: 0,
+      misses: 0,
+      timeouts: 0,
       best: 0,
       streak: 0,
       fastest: null,
@@ -112,9 +115,12 @@ function advance(g, now) {
   for (const p of alive) {
     const a = g.answers[p.id];
     if (a?.x === g.correct) {
+      p.hits = (p.hits || 0) + 1;
       p.best = Math.max(p.best, ++p.streak);
       p.fastest = Math.min(p.fastest ?? Infinity, a.time);
     } else if (alive.length > 1) {
+      p.misses = (p.misses || 0) + 1;
+      if (!a) p.timeouts = (p.timeouts || 0) + 1;
       p.streak = 0;
       if (!--p.lives) p.out = g.round;
     }
@@ -148,6 +154,7 @@ function view(g, id) {
         : key.endsWith("Dist")
           ? "Average distance"
           : "Snapshot total",
+    choice: g.answers[id]?.x,
     locked: !!g.answers[id],
     pair: g.pair.map(({ name, club, league, pos, min }) => ({
       name,
@@ -157,7 +164,18 @@ function view(g, id) {
       min,
     })),
     board: g.board
-      .map((p) => ({ ...p, locked: !!g.answers[p.id] }))
+      .map((p) => ({
+        ...p,
+        outcome:
+          phase === "play" || p.out < round
+            ? undefined
+            : !g.answers[p.id]
+              ? "Timeout"
+              : g.answers[p.id].x === g.correct
+                ? "Correct"
+                : "Miss",
+        locked: !!g.answers[p.id],
+      }))
       .sort((a, b) => (b.out ?? Infinity) - (a.out ?? Infinity)),
   };
   if (phase !== "play") {
@@ -167,6 +185,7 @@ function view(g, id) {
         p[key] != null,
     );
     Object.assign(result, {
+      gap: g.gap,
       values: g.values,
       correct: g.correct,
       top: g.values.map((v) =>

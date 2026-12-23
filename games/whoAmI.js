@@ -78,13 +78,18 @@ function answer(g, id, x, now) {
     p.hits++;
     p.tiers += g.tier;
     p.base = 600 - 100 * g.tier;
-    p.bonus = Math.max(
-      0,
-      Math.min(
-        50,
-        Math.round((50 * (g.deadline - now)) / (1000 * g.options.interval)),
-      ),
-    );
+    p.bonus =
+      g.tier === 5
+        ? 0
+        : Math.max(
+            0,
+            Math.min(
+              50,
+              Math.round(
+                (50 * (g.deadline - now)) / (1000 * g.options.interval),
+              ),
+            ),
+          );
     p.total += p.base + p.bonus;
     p.fastest = Math.min(p.fastest ?? Infinity, now - g.start);
   }

@@ -3,7 +3,6 @@ const express = require("express"),
   http = require("http"),
   { Server } = require("socket.io"),
   crypto = require("crypto"),
-  fs = require("fs"),
   path = require("path");
 const pools = require("./players");
 const app = express(),
@@ -13,19 +12,19 @@ app.disable("x-powered-by");
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_, res) => res.json({ ok: true }));
 const store = process.env.DATA_DIR || path.join(__dirname, "data");
-fs.mkdirSync(store, { recursive: true });
-const dbfile = path.join(store, "rooms.json");
-let rooms = {};
-try {
-  rooms = JSON.parse(fs.readFileSync(dbfile, "utf8"));
-} catch (e) {
-  if (e.code !== "ENOENT") throw e;
-}
-for (const r of Object.values(rooms))
+
+const controls = require("./controls");
+const storage = require("./storage").jsonStore(store);
+const rooms = storage.load();
+for (const r of Object.values(rooms)) {
+  r.emptySince ??= Date.now();
   for (const p of r.players) {
     p.online = false;
+    p.ready = false;
     p.sockets = [];
+    p.offlineSince = Date.now();
   }
+}
 const roles = [
   "GK",
   "RB",
@@ -92,6 +91,9 @@ app.get("/names", (_, res) =>
   res.json([...new Set(pools.players.map((p) => p.name))].sort()),
 );
 function hub(r) {
+  r.players.forEach((p) => (p.ready = false));
+  r.pause = null;
+  r.pauses = 0;
   Object.assign(r, {
     rounds: null,
     index: 0,
@@ -115,12 +117,12 @@ function publish(r, cb) {
 }
 
 const clean = (s) =>
-  (typeof s === "string" ? s : "").trim().slice(0, 28).replace(/[<>]/g, "");
-const save = () => {
-  const tmp = dbfile + ".tmp";
-  fs.writeFileSync(tmp, JSON.stringify(rooms), { mode: 0o600 });
-  fs.renameSync(tmp, dbfile);
-};
+  (typeof s === "string" ? s : "")
+    .trim()
+    .slice(0, 28)
+    .replace(/[<>]/g, "")
+    .trim();
+const save = () => storage.save(rooms);
 const error = (cb, msg) =>
   typeof cb === "function" && cb({ ok: false, error: msg });
 const reply = (cb, payload) =>
@@ -249,6 +251,11 @@ function view(room, viewer) {
   };
   return {
     ...shared,
+    pause: room.pause || null,
+    pauses: room.pauses || 0,
+    multiple: viewer.sockets.length > 1,
+    hostAway: !room.players.find((p) => p.id === room.hostId).online,
+
     code: room.code,
     status: room.status,
     hostId: room.hostId,
@@ -257,6 +264,7 @@ function view(room, viewer) {
       id: p.id,
       name: p.name,
       online: !!p.online,
+      ready: !!p.ready,
     })),
     index: room.index,
     deadline: room.deadline || null,
@@ -351,6 +359,14 @@ function autopick(room) {
 }
 setInterval(() => {
   for (const room of Object.values(rooms)) {
+    const change = controls.maintain(room, Date.now());
+    if (change === "expire") {
+      delete rooms[room.code];
+      save();
+      continue;
+    }
+    if (change) publish(room);
+    if (room.pause) continue;
     if (room.status === "draft" && room.deadline && Date.now() >= room.deadline)
       autopick(room);
     else if (room.status === "playing" && Date.now() >= room.deadline) {
@@ -385,6 +401,8 @@ function joinSocket(socket, room, p) {
   p.sockets = p.sockets || [];
   if (!p.sockets.includes(socket.id)) p.sockets.push(socket.id);
   p.online = true;
+  delete p.offlineSince;
+  delete room.emptySince;
   socket.join(room.code);
   socket.data.room = room.code;
   socket.data.pid = p.id;
@@ -403,6 +421,7 @@ io.on("connection", (socket) => {
     }
     next();
   });
+  socket.on("sync", (_, cb) => reply(cb, { now: Date.now() }));
   socket.on("create", (data, cb) => {
     if (socket.data.pid) return error(cb, "Already in a room");
     const name = clean(data?.name);
@@ -463,15 +482,39 @@ io.on("connection", (socket) => {
     let found = identity(socket, data, cb, true);
     if (!found) return;
     joinSocket(socket, found.room, found.p);
+    save();
     reply(cb, { code: found.room.code, secret: found.p.secret });
     broadcast(found.room);
   });
-  for (const event of ["settings", "timer", "kick", "endRoom", "hub", "answer"])
+  for (const event of [
+    "ready",
+    "pause",
+    "resumeClock",
+    "settings",
+    "timer",
+    "kick",
+    "endRoom",
+    "hub",
+    "answer",
+  ])
     socket.on(event, (data, cb) => {
       const found = identity(socket, data, cb);
       if (!found) return;
       const { room: r, p } = found,
         now = Date.now();
+      if (event === "ready") {
+        if (r.status !== "lobby" || typeof data.value !== "boolean")
+          return error(cb, "Ready in the lobby only");
+        p.ready = data.value;
+        return publish(r, cb);
+      }
+      if (event === "pause" || event === "resumeClock") {
+        if (p.id !== r.hostId) return error(cb, "Host only");
+        if (!(event === "pause" ? controls.pause : controls.resume)(r, now))
+          return error(cb, "Clock control unavailable");
+        return publish(r, cb);
+      }
+      if (r.pause && event !== "endRoom") return error(cb, "Game paused");
       if (event === "answer") {
         const g = r.game;
         if (
@@ -557,51 +600,69 @@ io.on("connection", (socket) => {
           !choices[k].includes(v)
         )
           return error(cb, "Invalid setting");
+        if (settings(r)[k] !== v) r.players.forEach((x) => (x.ready = false));
         r.options = { ...settings(r), [k]: v };
       }
       publish(r, cb);
     });
-  socket.on("start", (data, cb) => {
-    let found = identity(socket, data, cb);
-    if (!found) return;
-    let { room, p } = found;
-    if (room.hostId !== p.id) return error(cb, "Host only");
-    if (room.status !== "lobby") return error(cb, "Already started");
-    if (room.players.length < 2)
-      return error(cb, "At least two managers required");
-    room.options = settings(room);
-    if (room.options.mode !== "xi") {
-      try {
-        room.game = games[room.options.mode].start(
-          room.options,
-          room.players,
-          Date.now(),
-        );
-      } catch (e) {
-        return error(cb, e.message);
+  for (const action of ["start", "again"])
+    socket.on(action, (data, cb) => {
+      let found = identity(socket, data, cb);
+      if (!found) return;
+      let { room, p } = found;
+      if (room.hostId !== p.id) return error(cb, "Host only");
+      if (room.status !== (action === "again" ? "finished" : "lobby"))
+        return error(cb, "Wrong game phase");
+      if (room.players.filter((x) => x.online).length < 2)
+        return error(cb, "Two online managers required");
+      if (
+        data.override !== true &&
+        room.players.some(
+          (x) => x !== p && (!x.online || !x.ready || action === "again"),
+        )
+      )
+        return error(cb, "Waiting for managers");
+
+      if (room.players.length < 2)
+        return error(cb, "At least two managers required");
+      room.options = settings(room);
+      if (room.options.mode !== "xi") {
+        try {
+          const game = games[room.options.mode].start(
+            room.options,
+            room.players,
+            Date.now(),
+          );
+          hub(room);
+          room.game = game;
+        } catch (e) {
+          return error(cb, e.message);
+        }
+        room.status = "playing";
+        room.deadline = room.game.deadline;
+        return publish(room, cb);
       }
-      room.status = "playing";
-      room.deadline = room.game.deadline;
-      return publish(room, cb);
-    }
-    room.rounds = generate(room.players);
-    room.status = "draft";
-    room.index = 0;
-    resetClock(room);
-    save();
-    reply(cb, {});
-    broadcast(room);
-  });
+      const rounds = generate(room.players);
+      hub(room);
+      room.rounds = rounds;
+      room.status = "draft";
+      room.index = 0;
+      resetClock(room);
+      save();
+      reply(cb, {});
+      broadcast(room);
+    });
   socket.on("pick", (data, cb) => {
     let found = identity(socket, data, cb);
     if (!found) return;
     let { room, p } = found,
       r = room.rounds?.[room.index];
+    if (room.pause) return error(cb, "Game paused");
     if (room.status !== "draft" || !r) return error(cb, "Draft not active");
     if (r.picks.length >= room.players.length)
       return error(cb, "Round complete");
     if (r.order[r.picks.length] !== p.id) return error(cb, "Not your turn");
-    if (Date.now() >= room.deadline || data.deadline !== room.deadline)
+    if (!controls.canPick(room, data.deadline, Date.now()))
       return error(cb, "Pick expired");
     let card = data?.card;
     if (!Number.isInteger(card) || card < 0 || card >= r.cards.length)
@@ -635,6 +696,12 @@ io.on("connection", (socket) => {
     if (p) {
       p.sockets = (p.sockets || []).filter((x) => x !== socket.id);
       p.online = p.sockets.length > 0;
+      if (!p.online) {
+        p.ready = false;
+        p.offlineSince = Date.now();
+        if (!room.players.some((x) => x.online)) room.emptySince = Date.now();
+        save();
+      }
       broadcast(room);
     }
   });
@@ -643,3 +710,4 @@ for (const room of Object.values(rooms))
   if (room.status === "draft" && !room.deadline) resetClock(room);
 const port = Number(process.env.PORT || 3000);
 server.listen(port, () => console.log("Footy Rumble listening on " + port));
+module.exports = { io, rooms };
