@@ -4,6 +4,7 @@ const express = require("express"),
   { Server } = require("socket.io"),
   crypto = require("crypto"),
   path = require("path");
+const cup = require("./sim/cup");
 const pools = require("./players");
 const app = express(),
   server = http.createServer(app),
@@ -91,6 +92,7 @@ app.get("/names", (_, res) =>
   res.json([...new Set(pools.players.map((p) => p.name))].sort()),
 );
 function hub(r) {
+  delete r.cup;
   r.players.forEach((p) => (p.ready = false));
   r.pause = null;
   r.pauses = 0;
@@ -137,7 +139,8 @@ function newCode() {
   } while (rooms[code]);
   return code;
 }
-function generate(players) {
+function generate(players, recent = []) {
+  const history = recent.map((a) => new Set(a));
   let used = new Set(),
     base = [];
   return shuffle(
@@ -145,25 +148,15 @@ function generate(players) {
   ).map((slot, i) => {
     if (i % 2 === 0) base = shuffle(players.map((p) => p.id));
     else base = [...base].reverse();
-    let eligible = shuffle(
-      pools[slot.pos].filter((p) => !used.has(p.name.toLocaleLowerCase())),
+    const cards = shuffle(
+      require("./sim/pool").draw(
+        pools[slot.pos],
+        used,
+        history,
+        () => rand(1000000) / 1000000,
+      ),
     );
-    if (eligible.length < 6) throw Error("Insufficient pool for " + slot.pos);
-    let best = eligible.slice().sort((a, b) => b.r - a.r)[
-      rand(Math.min(5, eligible.length))
-    ];
-    let bait = eligible
-      .filter((p) => p !== best && p.r < best.r - 0.15)
-      .sort((a, b) => (b.MIN || 0) - (a.MIN || 0))[0];
-    let cards = shuffle([
-      best,
-      ...shuffle(
-        bait
-          ? [bait, ...eligible.filter((p) => p !== best && p !== bait)]
-          : eligible.filter((p) => p !== best),
-      ).slice(0, 5),
-    ]);
-    cards.forEach((p) => used.add(p.name.toLocaleLowerCase()));
+    cards.forEach((p) => used.add(pools.normalize(p.name)));
     return { ...slot, order: [...base], cards, picks: [] };
   });
 }
@@ -251,6 +244,7 @@ function view(room, viewer) {
   };
   return {
     ...shared,
+    cup: room.cup ? cup.view(room.cup, Date.now()) : null,
     pause: room.pause || null,
     pauses: room.pauses || 0,
     multiple: viewer.sockets.length > 1,
@@ -357,6 +351,7 @@ function autopick(room) {
   save();
   broadcast(room);
 }
+const sent = new WeakMap();
 setInterval(() => {
   for (const room of Object.values(rooms)) {
     const change = controls.maintain(room, Date.now());
@@ -366,6 +361,18 @@ setInterval(() => {
       continue;
     }
     if (change) publish(room);
+    if (room.cup && !room.cup.done) {
+      const now = Date.now();
+      if (cup.advance(room.cup, now)) publish(room);
+      else if (
+        now - (sent.get(room) || 0) >= 1000 &&
+        room.players.some((p) => p.online)
+      ) {
+        io.to(room.code).emit("cast", cup.view(room.cup, now));
+        sent.set(room, now);
+      }
+      continue;
+    }
     if (room.pause) continue;
     if (room.status === "draft" && room.deadline && Date.now() >= room.deadline)
       autopick(room);
@@ -422,6 +429,44 @@ io.on("connection", (socket) => {
     next();
   });
   socket.on("sync", (_, cb) => reply(cb, { now: Date.now() }));
+
+  for (const event of ["simulate", "speed", "report"])
+    socket.on(event, (data, cb) => {
+      const found = identity(socket, data, cb);
+      if (!found) return;
+      const { room: r, p } = found;
+      if (r.status !== "finished" || !r.rounds || r.index !== 11)
+        return error(cb, "Complete Mystery XI first");
+      if (event === "report") {
+        const report =
+          r.cup && data.id === r.cup.id && cup.report(r.cup, data.index);
+        return report ? reply(cb, { report }) : error(cb, "Report unavailable");
+      }
+      if (p.id !== r.hostId) return error(cb, "Host only");
+      if (event === "simulate") {
+        if (r.cup || !cup.settings(data, r.players.length))
+          return error(cb, "Invalid competition or already started");
+        const teams = view(r, p).teams.map((t) => ({
+          ...t,
+          name: r.players.find((x) => x.id === t.id).name,
+        }));
+        if (teams.some((t) => t.picks.length !== 11))
+          return error(cb, "Incomplete team");
+        r.cup = cup.create(
+          teams,
+          data,
+          crypto.randomUUID(),
+          crypto.randomBytes(4).readUInt32LE(),
+          Date.now(),
+        );
+      } else if (
+        !r.cup ||
+        r.cup.id !== data.id ||
+        !cup.speed(r.cup, data.speed, Date.now())
+      )
+        return error(cb, "Invalid speed or competition");
+      publish(r, cb);
+    });
   socket.on("create", (data, cb) => {
     if (socket.data.pid) return error(cb, "Already in a room");
     const name = clean(data?.name);
@@ -530,6 +575,8 @@ io.on("connection", (socket) => {
       }
       if (p.id !== r.hostId) return error(cb, "Host only");
       if (event === "hub") {
+        if (r.cup && !r.cup.done)
+          return error(cb, "Finish the competition first");
         if (r.status !== "finished") return error(cb, "Finish the game first");
         hub(r);
       } else if (event === "kick" || event === "endRoom") {
@@ -611,6 +658,8 @@ io.on("connection", (socket) => {
       if (!found) return;
       let { room, p } = found;
       if (room.hostId !== p.id) return error(cb, "Host only");
+      if (room.cup && !room.cup.done)
+        return error(cb, "Finish the competition first");
       if (room.status !== (action === "again" ? "finished" : "lobby"))
         return error(cb, "Wrong game phase");
       if (room.players.filter((x) => x.online).length < 2)
@@ -642,7 +691,11 @@ io.on("connection", (socket) => {
         room.deadline = room.game.deadline;
         return publish(room, cb);
       }
-      const rounds = generate(room.players);
+      const rounds = generate(room.players, room.recent);
+      room.recent = [
+        rounds.flatMap((r) => r.cards.map((p) => pools.normalize(p.name))),
+        ...(room.recent || []),
+      ].slice(0, 3);
       hub(room);
       room.rounds = rounds;
       room.status = "draft";

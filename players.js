@@ -1,4 +1,4 @@
-const pools = require("./draft");
+const original = require("./draft");
 const { keys, applicable, normalize, groups } = require("./metrics");
 const { fields, rows } = JSON.parse(
   require("fs").readFileSync(__dirname + "/data/players.json", "utf8"),
@@ -10,6 +10,7 @@ const players = rows.map((row) => {
   );
   return p;
 });
+const pools = require("./sim/pool").expand(original, players);
 function getEligiblePlayers({ league, min = 270, source, primaryRole } = {}) {
   return players.filter(
     (p) =>

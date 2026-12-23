@@ -4,3 +4,4 @@ data/*.json
 !data/players.json
 data/*.csv
 data/*.tmp
+!data/positions.json

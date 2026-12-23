@@ -424,8 +424,77 @@ async function controlJourney() {
   console.log("ready, restart, pause, auto-resume, replay, transfer", requests);
 }
 
+async function cupJourney() {
+  let list = await room(4);
+  let [host, guest] = list;
+  const options = { format: "cup", speed: "live" };
+  await call(host, "simulate", options, false);
+  await call(host, "start", { override: true });
+  for (let i = 0; i < 11; i++) {
+    for (let k = 0; k < 4; k++) {
+      const r = await wait(
+        host,
+        (r) => r.index === i && r.round?.picks.length === k,
+      );
+      const s = list.find((x) => x.r.me === r.round.order[k]);
+      await call(s, "pick", { card: k, deadline: r.deadline });
+    }
+    await call(host, "next");
+  }
+  const r = await wait(host, (r) => r.finished);
+  await call(guest, "simulate", options, false);
+  await call(host, "simulate", { format: "friendly", speed: "fast" }, false);
+  await call(host, "simulate", { format: "cup", speed: [] }, false);
+  const replies = await Promise.all(
+    [1, 2].map(() =>
+      host
+        .timeout(8000)
+        .emitWithAck("simulate", { ...host.session, ...options }),
+    ),
+  );
+  assert.equal(replies.filter((x) => x.ok).length, 1);
+  const view = await wait(host, (r) => r.cup);
+  const id = view.cup.id;
+  assert(!view.cup.match.seed && !view.cup.archives);
+  await call(guest, "speed", { speed: "instant", id }, false);
+  await call(host, "hub", {}, false);
+  await call(host, "again", { override: true }, false);
+  await call(guest, "report", { id, index: 0 }, false);
+  await tick(30000);
+  list = await restart(list);
+  [host, guest] = list;
+  const recovered = await wait(host, (r) => r.cup?.id === id);
+  assert.equal(recovered.cup.match.id, view.cup.match.id);
+  assert(recovered.cup.match.minute >= view.cup.match.minute);
+  const other = await room(2);
+  assert(!other[0].r.cup);
+  await call(other[0], "report", { id, index: 0 }, false);
+  await call(other[0], "endRoom");
+  host.close();
+  await wait(guest, (r) => r.hostAway);
+  await tick(61000);
+  await wait(guest, (r) => r.hostId === r.me);
+  await call(guest, "speed", { id, speed: "instant" });
+  const done = await wait(guest, (r) => r.cup.done);
+  assert.equal(done.cup.results.length, 3);
+  assert.deepEqual(done.scores, r.scores);
+  for (const s of list.slice(1))
+    assert.deepEqual(
+      (await wait(s, (r) => r.cup.done)).cup.results,
+      done.cup.results,
+    );
+  await call(guest, "speed", { id, speed: "instant" }, false);
+  await call(guest, "report", { id, index: 0 });
+  await call(guest, "report", { id, index: -1 }, false);
+  console.log("snapshot bytes", fs.statSync(dir + "/rooms.json").size);
+  await close(list.slice(1));
+  assert.equal(stderr, "");
+  console.log("Tournament socket checks", requests, "resumes", resumes);
+}
+
 async function main() {
   await boot();
+  if (process.argv.includes("--cup")) return cupJourney();
   if (process.argv.includes("--controls")) return controlJourney();
   if (process.argv.includes("--edges")) return edges();
   if (process.argv.includes("--load")) return load();
