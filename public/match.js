@@ -61,7 +61,11 @@ function clock(now, left) {
         ? o.pickSeconds
         : o.mode === "who"
           ? o.interval
-          : o.seconds;
+          : o.mode === "ttt"
+            ? o.format === "Blitz"
+              ? 10
+              : o.turnTime
+            : o.seconds;
   el.parentElement.style.setProperty(
     "--remain",
     Math.min(100, Math.max(0, (room.deadline - now) / (seconds * 10))) + "%",
@@ -118,6 +122,8 @@ function startNow(again) {
     request(again ? "again" : "start", { override: true });
 }
 function guide(host) {
+  if (room.options.mode === "ttt")
+    return `<section class="guide">Blitz 10s · Classic and series 15 / 25 / 40s<p>Use senior appearances, including loans. Countries mean national teams. Wrong, repeated or late answers pass the turn. Most squares wins on a full grid or after 12 consecutive misses. Series play to two or three wins. Draws replay. Rotate after each match or series, with a three-win cap.</p><small>Historical coverage varies · Data by <a href="https://github.com/fm-devlab/11footy-dataset">11footy</a> (adapted, CC BY-NC 4.0)</small></section>`;
   const o = room.options,
     xi = o.mode === "xi",
     who = o.mode === "who",

@@ -25,7 +25,14 @@ function countdown() {
   const e = document.querySelector("#pick-clock");
   if (!e || !room?.deadline) return;
   const now = room.pause?.at ?? Date.now() + offset;
-  const left = Math.max(0, Math.ceil((room.deadline - now) / 1000));
+  const left = Math.min(
+    room.options.mode === "ttt"
+      ? room.options.format === "Blitz"
+        ? 10
+        : room.options.turnTime
+      : Infinity,
+    Math.max(0, Math.ceil((room.deadline - now) / 1000)),
+  );
   e.textContent =
     String(Math.floor(left / 60)).padStart(2, "0") +
     ":" +
@@ -150,6 +157,7 @@ function render() {
     lobby();
     return;
   }
+  if (room.game && room.options.mode === "ttt") return gridArena();
   if (room.game) return arena();
   if (room.status === "finished") {
     results();
@@ -181,13 +189,13 @@ function landing() {
   controls();
   let pre = new URLSearchParams(location.search).get("room") || "";
   document.querySelector("#app").innerHTML =
-    `<div class="landing"><div class="kicker">PRIVATE ROOMS / 2–6 MANAGERS</div><h1>FOOTY RUMBLE</h1><div class="game-subtitle">GAMES HUB · V2.1</div><p>Draft a team, compare real stats or identify a player. Invite friends with one link.</p><div class="games-hub">${join(Object.values(modes), (v, i) => `<div class="game-tile"><small>GAME 0${i + 1}</small><b>${v}</b><small>${["Build your XI", "Last one standing", "Five clues, one name"][i]}</small></div>`)}</div><div class="entry"><h2>Create a room</h2><input id="hostName" maxlength="28" placeholder="Your manager name"><button onclick="request('create',{name:document.querySelector('#hostName').value})">Create private room →</button></div><div class="entry"><h2>Join friends</h2><input id="joinName" maxlength="28" placeholder="Your manager name"><input id="joinCode" maxlength="6" value="${esc(pre)}" placeholder="6-character room code"><button onclick="request('join',{name:document.querySelector('#joinName').value,code:document.querySelector('#joinCode').value})">Join room →</button></div></div>`;
+    `<div class="landing"><div class="kicker">PRIVATE ROOMS / 2–6 MANAGERS</div><h1>FOOTY RUMBLE</h1><div class="game-subtitle">GAMES HUB · V2.1</div><p>Draft a team, compare real stats or identify a player. Invite friends with one link.</p><div class="games-hub">${join(Object.values(modes), (v, i) => `<div class="game-tile"><small>GAME 0${i + 1}</small><b>${v}</b><small>${["Build your XI", "Last one standing", "Five clues, one name", "Connect three · 2–6"][i]}</small></div>`)}</div><div class="entry"><h2>Create a room</h2><input id="hostName" maxlength="28" placeholder="Your manager name"><button onclick="request('create',{name:document.querySelector('#hostName').value})">Create private room →</button></div><div class="entry"><h2>Join friends</h2><input id="joinName" maxlength="28" placeholder="Your manager name"><input id="joinCode" maxlength="6" value="${esc(pre)}" placeholder="6-character room code"><button onclick="request('join',{name:document.querySelector('#joinName').value,code:document.querySelector('#joinCode').value})">Join room →</button></div></div>`;
 }
 function lobby() {
   let host = room.hostId === room.me,
     n = room.players.length;
   document.querySelector("#app").innerHTML =
-    `<div class="lobby-v2"><div class="lobby-top"><div class="brand-mark">◈</div><div><b>FOOTY RUMBLE <span>GAMES HUB</span></b><small>THE BIG FIVE · 2025/26</small></div><div class="lobby-live"><i></i> PRIVATE ROOM</div></div><div class="lobby-body"><section class="lobby-intro"><div class="kicker">CHOOSE A GAME</div>${selector(host)}${guide(host)}</section><section class="lobby-side"><div class="invite-box"><div class="invite-caption">YOUR PRIVATE ROOM CODE</div><div class="invite-code">${esc(room.code)}</div><button class="action invite-button" onclick="copyInvite()">⧉ Copy invitation link</button><small>Share the link or room code with your friends</small></div><div class="manager-box"><div class="manager-head"><h2>MANAGERS <span>${n}/6</span></h2><span class="ready-indicator">● ${room.players.filter((p) => p.online).length} online</span></div><div class="manager-list">${join(room.players, (p, i) => `<div class="manager-entry ${p.online ? "" : "offline"}"><span class="manager-avatar">${esc(p.name.charAt(0).toUpperCase())}</span><div class="manager-meta"><b>${esc(p.name)}</b><small>${p.id === room.hostId ? "♛ HOST" : `MANAGER ${i + 1}`}${p.id === room.me ? " · YOU" : ""}</small></div><span class="manager-status">${!p.online ? "Offline" : p.id === room.hostId ? "Host" : p.ready ? "✓ Ready" : "Preparing"}</span>${host && p.id !== room.me ? `<button class="kick-btn" onclick="kickManager('${p.id}')" title="Remove manager">Kick</button>` : ""}</div>`)}</div><div class="waiting-spots">${join(Array.from({ length: Math.max(0, Math.min(3, 6 - n)) }), () => "<span>+ Waiting for manager</span>")}</div></div>${readyPanel(host)}${host ? '<button class="end-room-btn" onclick="endRoom()">End room for everyone</button>' : ""}<p class="lobby-note">Minimum 2 managers · Switch games after the final whistle</p></section></div></div>`;
+    `<div class="lobby-v2"><div class="lobby-top"><div class="brand-mark">◈</div><div><b>FOOTY RUMBLE <span>GAMES HUB</span></b><small>PRIVATE MULTIPLAYER</small></div><div class="lobby-live"><i></i> PRIVATE ROOM</div></div><div class="lobby-body"><section class="lobby-intro"><div class="kicker">CHOOSE A GAME</div>${selector(host)}${guide(host)}</section><section class="lobby-side"><div class="invite-box"><div class="invite-caption">YOUR PRIVATE ROOM CODE</div><div class="invite-code">${esc(room.code)}</div><button class="action invite-button" onclick="copyInvite()">⧉ Copy invitation link</button><small>Share the link or room code with your friends</small></div><div class="manager-box"><div class="manager-head"><h2>MANAGERS <span>${n}/6</span></h2><span class="ready-indicator">● ${room.players.filter((p) => p.online).length} online</span></div><div class="manager-list">${join(room.players, (p, i) => `<div class="manager-entry ${p.online ? "" : "offline"}"><span class="manager-avatar">${esc(p.name.charAt(0).toUpperCase())}</span><div class="manager-meta"><b>${esc(p.name)}</b><small>${p.id === room.hostId ? "♛ HOST" : `MANAGER ${i + 1}`}${p.id === room.me ? " · YOU" : ""}</small></div><span class="manager-status">${!p.online ? "Offline" : p.id === room.hostId ? "Host" : p.ready ? "✓ Ready" : "Preparing"}</span>${host && p.id !== room.me ? `<button class="kick-btn" onclick="kickManager('${p.id}')" title="Remove manager">Kick</button>` : ""}</div>`)}</div><div class="waiting-spots">${join(Array.from({ length: Math.max(0, Math.min(3, 6 - n)) }), () => "<span>+ Waiting for manager</span>")}</div></div>${readyPanel(host)}${host ? '<button class="end-room-btn" onclick="endRoom()">End room for everyone</button>' : ""}<p class="lobby-note">Minimum 2 managers · Switch games after the final whistle</p></section></div></div>`;
 }
 function results() {
   let ranks = room.teams
@@ -297,7 +305,12 @@ socket.on("removed", (data) => {
   warn(data?.reason || "Room closed");
 });
 let offset = 0;
-const modes = { xi: "Mystery XI", higher: "Higher / Lower", who: "Who Am I?" };
+const modes = {
+  xi: "Mystery XI",
+  higher: "Higher / Lower",
+  who: "Who Am I?",
+  ttt: "Footy Tic-Tac-Toe",
+};
 const labels = {
   all: "All detailed stats",
   attack: "Attacking & xG",
@@ -309,6 +322,9 @@ const labels = {
   270: "Deep Cuts · 270+ min",
 };
 const inputs = {
+  format: ["Format", "Classic", "Blitz", "Best of 3", "Best of 5"],
+  turnTime: ["Turn timer", 15, 25, 40],
+  difficulty: ["Grid", "Casual", "Standard", "Expert"],
   pickSeconds: ["Pick timer", 20, 30, 45, 60, 90, 120],
   seconds: ["Round timer", 8, 12, 15, 20],
   lives: ["Lives", 1, 2, 3],
@@ -331,6 +347,10 @@ function selector(host) {
   const fields = {
     xi: ["pickSeconds"],
     higher: ["seconds", "lives", "pool", "league"],
+    ttt:
+      o.format === "Blitz"
+        ? ["format", "difficulty"]
+        : ["format", "turnTime", "difficulty"],
     who: ["rounds", "interval", "min"],
   };
   return (
@@ -339,10 +359,10 @@ function selector(host) {
       ([k, v], i) =>
         `<button class="mode ${o.mode === k ? "chosen-mode" : ""}" ${host ? "" : "disabled"} onclick="request('settings',{key:'mode',value:'${k}'})"><small>0${i + 1}</small> ${v}</button>`,
     ) +
-    `<p>${{ xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Speed adds up to 50 on clues 1–4. Club is a flat 100." }[o.mode]}</p>` +
+    `<p>${{ ttt: "Two play, up to four queue. Match both headers with a footballer. Three in a row wins.", xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Speed adds up to 50 on clues 1–4. Club is a flat 100." }[o.mode]}</p>` +
     join(fields[o.mode], (k) => {
       const [label, ...values] = inputs[k];
-      return `<label class="host-settings">${label}<select ${host ? "" : "disabled"} onchange="request('settings',{key:'${k}',value:${typeof values[0] === "number" ? "Number(this.value)" : "this.value"}})">${join(values, (v) => `<option value="${v}" ${v === o[k] ? "selected" : ""}>${labels[v] || v}${["seconds", "interval", "pickSeconds"].includes(k) ? "s" : ""}</option>`)}</select></label>`;
+      return `<label class="host-settings">${label}<select ${host ? "" : "disabled"} onchange="request('settings',{key:'${k}',value:${typeof values[0] === "number" ? "Number(this.value)" : "this.value"}})">${join(values, (v) => `<option value="${v}" ${v === o[k] ? "selected" : ""}>${labels[v] || v}${["seconds", "interval", "pickSeconds", "turnTime"].includes(k) ? "s" : ""}</option>`)}</select></label>`;
     })
   );
 }

@@ -1,0 +1,363 @@
+.gridgame,
+.gridpick {
+  width: min(94%, 550px);
+  margin: 18px auto;
+  color: #edf5f5;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.gridgame button,
+.gridpick button,
+.gridpick input,
+.duel div,
+.criterion {
+  font: inherit;
+  color: inherit;
+  background: #192c34;
+  border: 1px solid #36515a;
+  border-radius: 10px;
+  padding: 10px;
+  min-width: 0;
+  white-space: normal;
+}
+.gridgame button:enabled:hover,
+.gridpick button:focus-visible,
+.gridgame .current {
+  border-color: currentColor;
+  background: #27404a;
+}
+.gridgame .action,
+.gridpick .action {
+  color: #102024;
+  background: #facf55;
+  font-weight: 800;
+}
+.gridrow,
+.duel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 13px;
+}
+.duel {
+  margin: 14px 0;
+}
+.duel div {
+  flex: 1;
+  font-weight: bold;
+}
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 14px;
+}
+.matrix > * {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  min-height: clamp(68px, 20vw, 110px);
+}
+.matrix button,
+.matrix .criterion {
+  padding: 3px;
+  font-size: clamp(11px, 3vw, 15px);
+  font-weight: bold;
+  line-height: 1.2;
+}
+.matrix button {
+  font-size: 22px;
+  color: #9eb5bb;
+}
+.matrix .criterion {
+  background: #102027;
+  border: 0;
+  color: #c2d6dc;
+}
+.criterion small {
+  border-radius: 5px 5px 12px 12px;
+  background: #36515a;
+  padding: 5px 7px;
+  margin-bottom: 5px;
+  color: white;
+}
+.gridgame .X,
+.gridgame .O {
+  font-size: 14px;
+  color: #ffd363;
+  background: #392f1e;
+}
+.gridgame .O {
+  color: #62ecf7;
+  background: #13323a;
+}
+.matrix strong {
+  font-size: 26px;
+  animation: claim 0.27s ease-out;
+}
+.matrix .won {
+  box-shadow: inset 0 0 0 3px currentColor;
+}
+.gridgame .miss {
+  color: #ffa898;
+  animation: claim 0.25s;
+}
+.gridpick {
+  margin: auto;
+  max-width: 410px;
+  background: #102027;
+  border: 1px solid #47616b;
+  border-radius: 18px;
+  padding: 18px;
+}
+.gridpick::backdrop {
+  background: #02090eb8;
+}
+.gridpick input,
+.gridpick section button,
+.gridpick .action {
+  width: 100%;
+  margin-top: 6px;
+  min-height: 44px;
+  font-size: 16px;
+}
+.gridpick section {
+  max-height: 34dvh;
+  overflow: auto;
+}
+.gridpick section button {
+  text-align: left;
+}
+.gridpick button:disabled {
+  opacity: 0.5;
+}
+@keyframes claim {
+  from {
+    transform: scale(0.8);
+    opacity: 0.4;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gridgame * {
+    animation: none !important;
+  }
+}
+@media (min-width: 761px) {
+  .games-hub {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.gridgame,
+.gridpick {
+  background: #0d1828;
+  border: 1px solid #283c51;
+  border-radius: 20px;
+  padding: clamp(8px, 2vw, 18px);
+  box-sizing: border-box;
+  font-family: system-ui, sans-serif;
+  line-height: 1.35;
+}
+.gridgame {
+  margin: 12px auto;
+  width: min(97%, 570px);
+}
+.gridrow b,
+.gridmeta,
+.corner {
+  letter-spacing: 0.07em;
+}
+.gridrow b {
+  color: #edf5ff;
+}
+.gridmeta {
+  font-size: 12px;
+  text-transform: uppercase;
+  color: #b0c6db;
+}
+.gridgame .duel {
+  margin: 10px 0;
+}
+.gridgame .duel b {
+  float: right;
+  font-variant-numeric: tabular-nums;
+}
+.gridgame .timer-pill {
+  font-size: 16px;
+  margin: auto;
+}
+.gridgame #pick-clock,
+.gridpick time {
+  font-variant-numeric: tabular-nums;
+  color: #ffd367;
+}
+.gridgame .matrix {
+  gap: clamp(4px, 1.4vw, 9px);
+  margin-top: 12px;
+}
+.matrix .criterion {
+  font-size: clamp(11px, 2.8vw, 14px);
+  background: #152437;
+  line-height: 1.18;
+}
+.criterion img,
+.criterion small {
+  width: 32px;
+  height: 24px;
+  margin-bottom: 5px;
+  border-radius: 4px;
+  object-fit: cover;
+}
+.criterion small {
+  font: 800 11px system-ui;
+  box-sizing: border-box;
+  letter-spacing: 0.05em;
+  background: #334f71;
+  clip-path: polygon(0 0, 100% 0, 95% 77%, 50% 100%, 5% 77%);
+  padding: 2px;
+}
+.matrix .corner {
+  background: none;
+  color: #9bb3cf;
+  text-transform: uppercase;
+  font-size: 10px;
+}
+.matrix button {
+  position: relative;
+  background: #142437;
+  border: 1px dashed #48647e;
+  min-height: clamp(74px, 21vw, 114px);
+}
+.matrix button:is(.X, .O) {
+  border: 1px solid currentColor;
+  font-size: clamp(11px, 2.8vw, 15px);
+  gap: 3px;
+}
+.matrix button strong {
+  position: absolute;
+  right: 4px;
+  top: 2px;
+  font-size: 14px;
+  animation: none;
+}
+.matrix button.selected,
+.matrix button:focus-visible,
+.gridpick button:focus-visible {
+  outline: 2px solid #facf55;
+}
+.face {
+  --size: clamp(37px, 11vw, 65px);
+  width: var(--size);
+  height: var(--size);
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  border-radius: 50%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 36%, #94aabd 0 20%, transparent 21%),
+    radial-gradient(ellipse at 50% 115%, #94aabd 0 42%, #283e53 43%);
+}
+.face img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+  position: absolute;
+  inset: 0;
+}
+.gridgame .newclaim .face {
+  animation: claim 0.34s ease-out;
+}
+.matrix .lit {
+  animation: lit 0.7s ease-out;
+}
+@keyframes lit {
+  from {
+    background: #40617f;
+  }
+}
+.matrix .future > * {
+  visibility: hidden;
+}
+.matrix .future {
+  background: #142437;
+  color: #54657a;
+}
+.standby,
+.recap,
+.gridgame summary,
+.credit {
+  font-size: 13px;
+  color: #b5cce1;
+}
+.standby,
+.recap {
+  border-top: 1px solid #314154;
+  padding: 12px 0;
+}
+.gridgame summary {
+  padding: 10px;
+  cursor: pointer;
+}
+.gridactions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-bottom: 12px;
+}
+.recap input {
+  width: 100%;
+  accent-color: #facf55;
+  display: block;
+  min-height: 36px;
+}
+.gridpick {
+  max-height: 90dvh;
+  overflow: auto;
+}
+.gridpick section button,
+.choice {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 7px;
+}
+.gridpick .face,
+.choice .face {
+  --size: 42px;
+}
+.gridpick small,
+.credit {
+  display: block;
+  font-size: 11px;
+  text-align: left;
+  color: #abc1d6;
+}
+.credit a,
+.guide a {
+  color: #7edffe;
+}
+.gridpick.profile .face {
+  --size: 130px;
+  display: block;
+  margin: auto;
+}
+.profile button {
+  float: right;
+}
+.gridgame button,
+.gridpick button {
+  min-height: 44px;
+}
+.matrix button {
+  min-height: clamp(74px, 21vw, 114px);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gridgame .newclaim .face,
+  .matrix .lit {
+    animation: none;
+  }
+}

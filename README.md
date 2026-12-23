@@ -62,8 +62,22 @@ Higher / Lower accuracy counts expired rounds as misses. A correct answer increa
 
 ## Storage and operations
 
-The JSON adapter in storage.js saves a private temporary file then renames it over the snapshot before acknowledging mutations. One process owns the store. A complete temporary snapshot is recoverable when the main file is absent. A corrupt main file stops startup. Preserve both files privately, restore a verified backup and restart. Never put room snapshots in source control or expose them under public. The current adapter uses synchronous full snapshots. It is intended for small private rooms. There is no managed database provisioned.
+The JSON adapter in storage.js saves a private temporary file then renames it over the snapshot. Game 04 coalesces publish writes for up to 40 ms and acknowledges before that flush. One process owns the store. A complete temporary snapshot is recoverable when the main file is absent. A corrupt main file stops startup. Preserve both files privately, restore a verified backup and restart. Never put room snapshots in source control or expose them under public. The current adapter uses synchronous full snapshots. It is intended for small private rooms. There is no managed database provisioned.
 
 For durable hosting, first mount persistent storage at DATA_DIR or replace the adapter with a PostgreSQL repository. For PostgreSQL, drain games and back up the JSON privately. Use one row per code with a version, JSONB state and expiry timestamp. Import and validate each room, protect bearer secrets at rest, and make event handlers await transactions before acknowledgement. Serialize writes per room and use version checks. Rehearse restart, pause recovery, expiry and rollback on an isolated instance. Keep a single clock owner until distributed locking and broadcast routing have been tested. Switch only during a maintenance window. Retain the backup for rollback.
 
 See [v2.1 verification](audit/v2.1.md) for commands, environment and limitations. Earlier reports describe their original release rules.
+
+## 04 — Footy Tic-Tac-Toe
+
+Choose this mode in a private room, choose Casual, Standard or Expert and pick Quick (15s), Standard (25s) or Relaxed (40s). Ready up and start. Two managers play X and O. Choose an empty square, search by name, pick a suggestion and confirm. Match both senior teams. A country means international representation. A wrong, repeated or late answer costs the turn. Three in line wins immediately. Otherwise most claims wins on a full grid or after 12 consecutive misses. Equal counts draw.
+
+With 3–6 managers the others watch. The winner stays up to three wins, then rotates out. Hosts can rotate both, start the next board or return to the hub. Disconnecting leaves the clock running. See [gameplay](audit/footy-tictactoe-gameplay.md).
+
+Historical data adapted from [11footy](https://github.com/fm-devlab/11footy-dataset) under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/). Non-commercial use only. Coverage varies by league and season. To refresh, extract the documented CSVs and run `node scripts/build-ttt-data.js PATH_TO_CSV_FOLDER`, then `npm test`. See [source, changes and coverage](audit/footy-tictactoe-dataset.md) and [test evidence](audit/footy-tictactoe-qa.md).
+
+### Game 04 phase 2
+
+Choose Classic, Blitz (10 seconds), Best of 3 or Best of 5. A series keeps its two managers until one wins two or three boards. Draws replay. Rematches alternate starters and queue rotation counts a series as one result. Open a claimed cell for its career link and photo credit. Use the result slider to review turns. The room leaderboard counts boards.
+
+The updated [verification report](audit/footy-tictactoe-final-qa.md) supersedes the initial Game 04 audits. See [historical corrections](audit/footy-tictactoe-dataset-v2.md) and [individual photo credits and refresh instructions](audit/footy-tictactoe-images.md). Non-commercial use only for the combined game data. Flag icons by Panayiotis Lipiridis and contributors, MIT, see public/flags/LICENSE. Keep the licence and credits with the assets.
