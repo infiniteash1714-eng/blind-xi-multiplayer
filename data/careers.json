@@ -1,0 +1,326 @@
+{
+  "cantona": {
+    "title": "Eric Cantona",
+    "qid": "Q170328",
+    "file": "Eric_Cantona_Cannes_2009.jpg",
+    "teams": [
+      "203",
+      "580",
+      "133",
+      "798"
+    ],
+    "revision": "1392676332",
+    "alternates": [
+      "CantonaCosmosAugust52011.jpg"
+    ]
+  },
+  "36141": {
+    "title": "Thierry Henry",
+    "qid": "Q45901",
+    "file": "Thierry_Henry_(51649035951)_(cropped).jpg",
+    "teams": [
+      "92",
+      "94",
+      "82",
+      "96",
+      "798"
+    ],
+    "revision": "1390752973"
+  },
+  "37052": {
+    "title": "Dennis Bergkamp",
+    "qid": "Q185389",
+    "file": "Dennis_Bergkamp_2014_(cropped).jpg",
+    "teams": [
+      "101",
+      "189",
+      "82",
+      "803"
+    ],
+    "revision": "1390165440"
+  },
+  "34571": {
+    "title": "Zinedine Zidane",
+    "qid": "Q1835",
+    "file": "Zinedine_Zidane_by_Tasnim_03.jpg",
+    "teams": [
+      "580",
+      "94",
+      "90",
+      "798"
+    ],
+    "revision": "1391051804"
+  },
+  "32232": {
+    "title": "Ronaldinho",
+    "qid": "Q39444",
+    "file": "2019_-_Press_conferences_-_Day_1_ENX_6950_(49019873887)_(cropped).jpg",
+    "teams": [
+      "102",
+      "96",
+      "204",
+      "819"
+    ],
+    "revision": "1392918199"
+  },
+  "35226": {
+    "title": "Ronaldo (Brazilian footballer)",
+    "qid": "Q529207",
+    "file": "12.12.2025_–_Cerimônia_de_lançamento_do_SBT_News_-_54980664160_(cropped2).jpg",
+    "teams": [
+      "136",
+      "96",
+      "189",
+      "90",
+      "204",
+      "819"
+    ],
+    "revision": "1391942797"
+  },
+  "34457": {
+    "title": "David Beckham",
+    "qid": "Q10520",
+    "file": "David_Beckham_UNICEF_(cropped2).jpg",
+    "teams": [
+      "133",
+      "90",
+      "204",
+      "102",
+      "787"
+    ],
+    "revision": "1390612623"
+  },
+  "34576": {
+    "title": "Luís Figo",
+    "qid": "Q483145",
+    "file": "Luis_Figo_2023.jpg",
+    "teams": [
+      "104",
+      "96",
+      "90",
+      "189",
+      "835"
+    ],
+    "revision": "1390279605",
+    "alternates": [
+      "Luis_Figo-2009.jpg"
+    ]
+  },
+  "36372": {
+    "title": "Kaká",
+    "qid": "Q531814",
+    "file": "Kaká_visited_Stadium_St._Petersburg.jpg",
+    "teams": [
+      "204",
+      "90",
+      "819"
+    ],
+    "revision": "1392465393"
+  },
+  "4171": {
+    "title": "Andrea Pirlo",
+    "qid": "Q43926",
+    "file": "20150616_-_Portugal_-_Italie_-_Genève_-_Andrea_Pirlo_(cropped).jpg",
+    "teams": [
+      "189",
+      "204",
+      "94",
+      "811"
+    ],
+    "revision": "1392867867"
+  },
+  "4060": {
+    "title": "Zlatan Ibrahimović",
+    "qid": "Q46896",
+    "file": "Zlatan_Ibrahimović_nyc.jpg",
+    "teams": [
+      "101",
+      "94",
+      "189",
+      "96",
+      "204",
+      "102",
+      "133",
+      "808"
+    ],
+    "revision": "1391208296"
+  },
+  "5012": {
+    "title": "Wayne Rooney",
+    "qid": "Q266613",
+    "file": "Wayne_Rooney_(50121495731)_(cropped).jpg",
+    "teams": [
+      "559",
+      "133",
+      "787"
+    ],
+    "revision": "1392194926"
+  },
+  "4007": {
+    "title": "Didier Drogba",
+    "qid": "Q48892",
+    "file": "Didier_Drogba_(2019)_(cropped2).jpg",
+    "teams": [
+      "203",
+      "99",
+      "943"
+    ],
+    "revision": "1390387671"
+  },
+  "24724": {
+    "title": "Samuel Eto'o",
+    "qid": "Q1255625",
+    "file": "Sammuel_Eto'o_Fils_02.jpg",
+    "teams": [
+      "90",
+      "96",
+      "189",
+      "99",
+      "559"
+    ],
+    "revision": "1390420003"
+  },
+  "2207": {
+    "title": "Arjen Robben",
+    "qid": "Q43913",
+    "file": "2019147183036_2019-05-27_Fussball_1.FC_Kaiserslautern_vs_FC_Bayern_München_-_Sven_-_1D_X_MK_II_-_0196_-_B70I8495_(cropped).jpg",
+    "teams": [
+      "136",
+      "99",
+      "90",
+      "8",
+      "803"
+    ],
+    "revision": "1391069961"
+  },
+  "1754": {
+    "title": "Franck Ribéry",
+    "qid": "Q1918",
+    "file": "Franck_Ribery_2019_(cropped).jpg",
+    "teams": [
+      "203",
+      "8",
+      "307",
+      "798"
+    ],
+    "revision": "1390493679"
+  },
+  "3815": {
+    "title": "Gareth Bale",
+    "qid": "Q184586",
+    "file": "2022_FIFA_World_Cup_United_States_1–1_Wales_-_(32)_(cropped).jpg",
+    "teams": [
+      "583",
+      "159",
+      "90",
+      "788"
+    ],
+    "revision": "1389192210"
+  },
+  "3812": {
+    "title": "Luka Modrić",
+    "qid": "Q483837",
+    "file": "Luka_Modric_Croatia_v_Portugal_2_July_2026-055.jpg",
+    "teams": [
+      "159",
+      "90",
+      "204",
+      "880"
+    ],
+    "revision": "1392415854",
+    "alternates": [
+      "Luka_Modrić_2010_2.jpg",
+      "Luka_Modrić_against_Sevilla.jpg"
+    ]
+  },
+  "3807": {
+    "title": "Sergio Ramos",
+    "qid": "Q483309",
+    "file": "Sergio_Ramos_Interview_2021_(cropped).jpg",
+    "teams": [
+      "135",
+      "90",
+      "102",
+      "826"
+    ],
+    "revision": "1390525861"
+  },
+  "5093": {
+    "title": "Ángel Di María",
+    "qid": "Q251683",
+    "file": "NIG-ARG_(5).jpg",
+    "teams": [
+      "95",
+      "90",
+      "133",
+      "102",
+      "94",
+      "793"
+    ],
+    "revision": "1391248973"
+  },
+  "3937": {
+    "title": "Neymar",
+    "qid": "Q142794",
+    "file": "Neymar_Junior_Brazil_V_Morocco_13_June_2026-40.jpg",
+    "teams": [
+      "96",
+      "102",
+      "819"
+    ],
+    "revision": "1392850107",
+    "alternates": [
+      "Neymar_ney_(cropped)_version_2.jpg",
+      "Neymar_Barcelona_presentation_1.jpg"
+    ]
+  },
+  "3936": {
+    "title": "Lionel Messi",
+    "qid": "Q615",
+    "file": "Leo_Messi_Argentina_v_Egypt_7_July_2026-1.jpg",
+    "teams": [
+      "96",
+      "102",
+      "793"
+    ],
+    "revision": "1391741001",
+    "alternates": [
+      "Lionel_Messi_vs_Valladolid.jpg",
+      "Leo_messi_barce_2005.jpg"
+    ]
+  },
+  "3814": {
+    "title": "Cristiano Ronaldo",
+    "qid": "Q11571",
+    "file": "Cristiano_Ronaldo_Croatia_v_Portugal_2_July_2026-075_(cropped).jpg",
+    "teams": [
+      "104",
+      "133",
+      "90",
+      "94",
+      "835"
+    ],
+    "revision": "1392979584",
+    "alternates": [
+      "Ronaldo_in_2018.jpg",
+      "Cristiano_Ajax.jpg",
+      "Ronaldo_-_Manchester_United_vs_Chelsea.jpg"
+    ]
+  },
+  "6071": {
+    "title": "Kylian Mbappé",
+    "qid": "Q21621995",
+    "file": "Kylian_Mbappe_France_v_Senegal_16_June_2026-391_(cropped).jpg",
+    "teams": [
+      "92",
+      "102",
+      "90",
+      "798"
+    ],
+    "revision": "1392806510",
+    "alternates": [
+      "Kylian_Mbappé_World_Cup_Trophy.jpg",
+      "2022_FIFA_World_Cup_France_4–1_Australia_-_(7)_(cropped).jpg"
+    ]
+  }
+}
