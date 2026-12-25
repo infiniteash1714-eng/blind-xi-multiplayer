@@ -53,20 +53,25 @@ test(
     let host = await login(),
       b = await login(null, host.creds.code),
       watch = await login(null, host.creds.code);
-    const update = async (s, e, p) => {
-      const wait = (async () => {
-        while (true) {
-          const [r] = await once(s, "room");
-          if (
-            e === "resumeClock"
-              ? !r.pause
-              : e === "again"
-                ? r.status === "playing"
-                : true
-          )
-            return [r];
+    // Presence and game updates can arrive in the same Socket.IO packet batch.
+    // Keep listening until the requested state is observed.
+    function untilRoom(s, matches) {
+      return new Promise((resolve) => {
+        function onRoom(r) {
+          if (!matches(r)) return;
+          s.off("room", onRoom);
+          resolve([r]);
         }
-      })();
+        s.on("room", onRoom);
+      });
+    }
+    const update = async (s, e, p) => {
+      const wait = untilRoom(s, (r) => {
+        if (e === "pause") return Boolean(r.pause);
+        if (e === "resumeClock") return !r.pause;
+        if (e === "again" || e === "start") return r.status === "playing";
+        return r.options[p.key] === p.value;
+      });
       assert((await s.call(e, p)).ok);
       return (await wait)[0];
     };
@@ -106,12 +111,7 @@ test(
         nonce: g.nonce,
         value: { board: g.id, cell, id: p[0], action: g.nonce },
       };
-      const change = (async () => {
-        while (true) {
-          const [r] = await once(s, "room");
-          if (r.game.board[cell]) return [r];
-        }
-      })();
+      const change = untilRoom(s, (r) => r.game.board[cell]);
       const answers = await Promise.all([
         s.call("answer", payload),
         s.call("answer", payload),
@@ -130,7 +130,11 @@ test(
     const winner = r.game.winner;
     // A newly resumed host gets a fresh snapshot before rotating.
     host = await login(host.creds);
-    r = await update(host, "again", { override: true });
+    assert.equal(
+      (await host.call("again", { override: true, board: "expired" })).ok,
+      false,
+    );
+    r = await update(host, "again", { override: true, board: r.game.id });
     assert.equal(r.game.order[0], winner);
     assert.equal(r.game.order[1], watch.r.me);
     const during = await login(watch.creds);

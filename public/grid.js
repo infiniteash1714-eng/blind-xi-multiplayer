@@ -1,15 +1,20 @@
 function portrait(p) {
   const url = p.photo?.url;
+  const packed = /^\/grid-photo\/([0-9]+|cantona)\/[a-f0-9]{16}$/.exec(
+    p.thumbnail,
+  );
   const src =
-    p.local && /^(cantona|[0-9]+)$/.test(p.id)
-      ? "/portraits/" + p.id + ".jpg"
-      : url;
-  return `<span class="face" aria-hidden="true">${/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\/thumb\//.test(url) ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(src)}" onerror="this.remove()">` : ""}</span>`;
+    packed && packed[1] === p.id
+      ? p.thumbnail
+      : p.local && /^(cantona|[0-9]+)$/.test(p.id)
+        ? "/portraits/" + p.id + ".jpg"
+        : url;
+  return `<span class="face" role="img" aria-label="${esc(p.name || "Player")}">${/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\/thumb\//.test(url) ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(src)}" data-remote="${esc(url)}" onerror="if(this.src!==this.dataset.remote && this.dataset.remote){const remote=this.dataset.remote;delete this.dataset.remote;this.src=remote}else this.remove()">` : ""}</span>`;
 }
 function credit(p) {
   const a = p.photo;
   return a
-    ? `<small class="credit">Photo · ${esc(a.author)} · <a target="_blank" rel="noopener" href="${esc(a.source)}">Commons</a> · <a target="_blank" rel="noopener" href="${esc(a.link)}">${esc(a.license)}</a></small>`
+    ? `<small class="credit">Photo${p.thumbnail ? " (resized WebP, same licence)" : ""} · ${esc(a.author)} · <a target="_blank" rel="noopener" href="${esc(a.source)}">Commons</a> · <a target="_blank" rel="noopener" href="${esc(a.link)}">${esc(a.license)}</a></small>`
     : "";
 }
 function profileCard(i) {
@@ -86,7 +91,11 @@ function gridArena() {
   const open = document.querySelector("dialog.gridpick[data-cell]");
   const restore =
     open && open.dataset.nonce === g.nonce && mine
-      ? { cell: +open.dataset.cell, text: open.querySelector("input").value }
+      ? {
+          cell: +open.dataset.cell,
+          text: open.querySelector("input").value,
+          selected: open.dataset.selected,
+        }
       : null;
   const manager = (id) =>
     esc(nameOf(id)) +
@@ -138,7 +147,7 @@ function gridArena() {
  <div class="standby">${next ? "Next challenger · " + manager(next) : "Queue · No challenger online"}${queue.length ? "<br>Watching · " + queue.map(manager).join(" → ") : ""}<br>Streak · ${(end && (!s || s.done) ? g.winner : g.lastWinner) ? manager(end && (!s || s.done) ? g.winner : g.lastWinner) + " " + (end ? g.streak : g.prior) : "0"} / 3</div>
  ${
    end
-     ? `<div class="gridactions">${host ? `<button class="action" onclick="request('again',{override:true})">${s && !s.done ? "Next board" : queue.length ? "Next opponent" : "Rematch"}</button> ${queue.length && (!s || s.done) ? '<button onclick="request(&quot;again&quot;,{override:true,rotate:true})">Rotate queue</button>' : ""} <button onclick="request('hub')">Return to hub</button>` : "Waiting for host"}</div>${gridResult(g, manager)}`
+     ? `<div class="gridactions">${host ? `<button class="action" onclick="request('again',{board:room.game.id,override:true})">${s && !s.done ? "Next board" : queue.length ? "Next opponent" : "Rematch"}</button> ${queue.length && (!s || s.done) ? '<button onclick="request(&quot;again&quot;,{board:room.game.id,override:true,rotate:true})">Rotate queue</button>' : ""} <button onclick="request('hub')">Return to hub</button>` : "Waiting for host"}</div>${gridResult(g, manager)}`
      : host
        ? `<details><summary>Manage room</summary>${join(
            room.players.filter((p) => p.id !== room.me),
@@ -150,13 +159,13 @@ function gridArena() {
  </main>`;
   countdown();
   if (restore) {
-    gridPick(restore.cell);
+    gridPick(restore.cell, restore.selected);
     const input = document.querySelector(".gridpick input");
     input.value = restore.text;
-    input.oninput();
+    if (!restore.selected) input.oninput();
   }
 }
-function gridPick(cell) {
+function gridPick(cell, restored) {
   const g = room.game,
     d = document.createElement("dialog");
   const square = document.querySelectorAll(".matrix button")[cell];
@@ -175,6 +184,12 @@ function gridPick(cell) {
   let seq = 0,
     timer,
     selected;
+  if (restored) {
+    selected = restored;
+    d.dataset.selected = selected;
+    send.disabled = false;
+    send.textContent = "Confirm selection";
+  }
   const tick = () => {
     if (!d.isConnected || !d.open) return;
     d.querySelector("time").textContent =
@@ -193,6 +208,7 @@ function gridPick(cell) {
       q = input.value.trim();
     send.disabled = true;
     selected = null;
+    delete d.dataset.selected;
     send.textContent = "Confirm player";
     list.replaceChildren();
     clearTimeout(timer);
@@ -221,6 +237,8 @@ function gridPick(cell) {
               "</small></span>";
             b.onclick = () => {
               selected = p.id;
+              d.dataset.selected = p.id;
+              send.textContent = "Confirm " + p.name;
               input.value = identity;
               list.replaceChildren();
               send.disabled = false;
@@ -240,7 +258,10 @@ function gridPick(cell) {
     if (e.key === "ArrowDown" || e.key === "ArrowUp") {
       e.preventDefault();
       items[
-        (i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length
+        ((i === -1 && e.key === "ArrowUp" ? 0 : i) +
+          (e.key === "ArrowDown" ? 1 : -1) +
+          items.length) %
+          items.length
       ].focus();
     } else if (e.key === "Enter" && e.target === input) {
       e.preventDefault();
@@ -249,6 +270,7 @@ function gridPick(cell) {
   };
   send.onclick = () => {
     if (!selected || send.disabled) return;
+    if (!socket.connected) return warn("Reconnecting…");
     send.disabled = true;
     request("answer", {
       nonce: g.nonce,

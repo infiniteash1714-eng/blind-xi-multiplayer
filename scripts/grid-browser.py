@@ -20,13 +20,15 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
    a.fill('#hostName','Axe')
    a.click('text=Create private room')
    a.click('button.mode:has-text("Tic")')
+   if engine=='chromium':
+    a.locator('select:has(option:text-is("Best of 3"))').select_option(label='Best of 3')
    b.fill('#joinName','Bee')
    b.fill('#joinCode',a.url.split('=')[-1])
    b.click('text=Join room')
    b.click('.ready')
    a.click('.start-v2')
    a.wait_for_selector('.matrix')
-   for w,h in [(360,740),(375,812),(390,844),(414,896),(768,1024),(1440,900)]:
+   for w,h in [(360,740),(375,812),(390,844),(414,896),(430,932),(768,1024),(1440,900)]:
     a.set_viewport_size(dict(width=w,height=h))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll(".criterion")].every(e=>e.scrollWidth<=e.clientWidth)'),w
    a.set_viewport_size(dict(width=390,height=844))
@@ -41,6 +43,24 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
    assert pic.evaluate('async img=>{await img.decode();return img.naturalWidth}')>0
    assert '/portraits/3936.jpg' in pic.get_attribute('src')
    active.keyboard.press('Escape')
+   if engine=='chromium':
+    g=active.evaluate("room.game")
+    row,col=labels[g["rows"][0]],labels[g["cols"][0]]
+    packed=json.load(open("data/grid-photos/index.json"))
+    wrong=next(x for x in data["players"] if x[0] in packed and (row not in x[3] or col not in x[3]))
+    active.locator('.matrix button').first.tap()
+    active.fill('dialog input',wrong[1])
+    choice=active.locator('dialog button[data-id="'+wrong[0]+'"]')
+    image=choice.locator('img')
+    expect(image).to_be_visible()
+    assert image.get_attribute('src').startswith('/grid-photo/'+wrong[0]+'/')
+    assert image.evaluate('async im=>{await im.decode();return im.naturalWidth}')>0
+    choice.click()
+    active.click('dialog .action')
+    for page in pages:
+     page.get_by_text("Incorrect",exact=False).first.wait_for()
+     assert page.evaluate("room.game.turn")!=g["turn"]
+     assert page.locator('.matrix strong').count()==0
    used=set()
    for i in [0,3,1,4,2]:
     expect(a.locator(".matrix strong")).to_have_count(len(used))
@@ -73,8 +93,14 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
    assert a.locator('.future').count()==9
    a.keyboard.press('End')
    assert a.locator('.won').count()==3
-   a.click('text=Return to hub')
-   b.wait_for_selector('.ready')
+   if engine=='chromium':
+    previous=a.evaluate('room.game.id')
+    a.click('text=Next board')
+    expect(a.locator('.matrix strong')).to_have_count(0)
+    assert a.evaluate('room.game.id')!=previous
+   else:
+    a.click('text=Return to hub')
+    b.wait_for_selector('.ready')
    print(engine,'PASS',flush=True)
    browser.close()
  finally:

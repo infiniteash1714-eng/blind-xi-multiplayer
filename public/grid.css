@@ -361,3 +361,29 @@
     animation: none;
   }
 }
+.gridpick .action,
+.gridpick .credit,
+.choice > div {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+.gridpick:not(.profile) section {
+  max-height: min(42dvh, 390px);
+  overscroll-behavior: contain;
+}
+.gridpick input {
+  font-size: 16px;
+}
+.gridpick :focus-visible {
+  outline: 2px solid #7edffe;
+  outline-offset: -2px;
+}
+@media (max-height: 500px) {
+  .gridpick:not(.profile) {
+    padding: 8px;
+    max-height: 96dvh;
+  }
+  .gridpick:not(.profile) section {
+    max-height: 32dvh;
+  }
+}
