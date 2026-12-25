@@ -1,0 +1,345 @@
+{
+  "seed": 24122026,
+  "thresholds": {
+    "casual": 84,
+    "regular": 70,
+    "enthusiast": 57,
+    "historian": 42
+  },
+  "Casual": {
+    "count": 25000,
+    "accepted": 25000,
+    "failed": 0,
+    "draws": 49158,
+    "candidates": 45650,
+    "matched": 25000,
+    "protected": 25000,
+    "strong": 225000,
+    "obscure": 0,
+    "bands": [
+      181642,
+      43358,
+      0
+    ],
+    "mean": 3.0905633761365956,
+    "patterns": {
+      "6,3,0": 6526,
+      "8,1,0": 6992,
+      "7,2,0": 8394,
+      "9,0,0": 3088
+    },
+    "profile": {
+      "casual": {
+        "open": 195634,
+        "solves": 192473,
+        "full": 6421
+      },
+      "regular": {
+        "open": 220523,
+        "solves": 220030,
+        "full": 20504
+      },
+      "enthusiast": {
+        "open": 224645,
+        "solves": 224614,
+        "full": 24619
+      },
+      "historian": {
+        "open": 224988,
+        "solves": 224988,
+        "full": 24988
+      }
+    },
+    "min": {
+      "index": 10364,
+      "rows": [
+        "England",
+        "Barcelona",
+        "Real Madrid"
+      ],
+      "cols": [
+        "Chelsea",
+        "Liverpool",
+        "Man United"
+      ],
+      "mean": 2.000068206632542,
+      "bands": [
+        9,
+        0,
+        0
+      ]
+    },
+    "max": {
+      "index": 11391,
+      "rows": [
+        "France",
+        "PSG",
+        "Lyon"
+      ],
+      "cols": [
+        "Lille",
+        "AS Roma",
+        "Rennes"
+      ],
+      "mean": 3.9498593468516514,
+      "bands": [
+        6,
+        3,
+        0
+      ]
+    },
+    "example": {
+      "index": 0,
+      "rows": [
+        "Barcelona",
+        "Spain",
+        "Spurs"
+      ],
+      "cols": [
+        "Milan",
+        "Man City",
+        "Liverpool"
+      ],
+      "mean": 3.201517664941891,
+      "bands": [
+        6,
+        3,
+        0
+      ]
+    },
+    "unique": 14471,
+    "timeMs": {
+      "mean": 0.0903851694799987,
+      "median": 0.06735699999990175,
+      "p95": 0.17885800000021845,
+      "p99": 0.4729539999998451
+    }
+  },
+  "Standard": {
+    "count": 50000,
+    "accepted": 50000,
+    "failed": 0,
+    "draws": 99177,
+    "candidates": 380977,
+    "matched": 50000,
+    "protected": 50000,
+    "strong": 445463,
+    "obscure": 0,
+    "bands": [
+      103423,
+      232410,
+      114167
+    ],
+    "mean": 5.8641252478878005,
+    "patterns": {
+      "3,4,2": 11103,
+      "1,5,3": 5580,
+      "1,6,2": 3263,
+      "2,6,1": 2885,
+      "2,5,2": 8579,
+      "3,5,1": 2361,
+      "2,4,3": 15031,
+      "1,7,1": 1198
+    },
+    "profile": {
+      "casual": {
+        "open": 257409,
+        "solves": 245248,
+        "full": 126
+      },
+      "regular": {
+        "open": 374389,
+        "solves": 366113,
+        "full": 6720
+      },
+      "enthusiast": {
+        "open": 430178,
+        "solves": 427759,
+        "full": 31316
+      },
+      "historian": {
+        "open": 447447,
+        "solves": 447221,
+        "full": 47282
+      }
+    },
+    "min": {
+      "index": 29004,
+      "rows": [
+        "Belgium",
+        "Ivory Coast",
+        "Valencia"
+      ],
+      "cols": [
+        "Arsenal",
+        "Lille",
+        "Man City"
+      ],
+      "mean": 5.250035309156797,
+      "bands": [
+        3,
+        4,
+        2
+      ]
+    },
+    "max": {
+      "index": 19415,
+      "rows": [
+        "Ajax",
+        "Belgium",
+        "Milan"
+      ],
+      "cols": [
+        "PSV",
+        "Napoli",
+        "AS Roma"
+      ],
+      "mean": 6.599947940373685,
+      "bands": [
+        1,
+        5,
+        3
+      ]
+    },
+    "example": {
+      "index": 4,
+      "rows": [
+        "Serbia",
+        "Bayern",
+        "Real Madrid"
+      ],
+      "cols": [
+        "Ajax",
+        "AS Roma",
+        "Stuttgart"
+      ],
+      "mean": 5.93643563093046,
+      "bands": [
+        2,
+        5,
+        2
+      ]
+    },
+    "unique": 40490,
+    "timeMs": {
+      "mean": 0.1186996101199937,
+      "median": 0.08327800000006391,
+      "p95": 0.2905059999993682,
+      "p99": 0.5911879999994198
+    }
+  },
+  "Expert": {
+    "count": 25000,
+    "accepted": 25000,
+    "failed": 0,
+    "draws": 30184,
+    "candidates": 74997,
+    "matched": 25000,
+    "protected": 25000,
+    "strong": 150517,
+    "obscure": 0,
+    "bands": [
+      3158,
+      41057,
+      180785
+    ],
+    "mean": 8.448401701928441,
+    "patterns": {
+      "0,3,6": 4669,
+      "0,1,8": 6467,
+      "0,2,7": 8760,
+      "0,0,9": 2014,
+      "1,2,6": 709,
+      "1,1,7": 1634,
+      "1,0,8": 679,
+      "2,0,7": 57,
+      "2,1,6": 11
+    },
+    "profile": {
+      "casual": {
+        "open": 49597,
+        "solves": 47940,
+        "full": 0
+      },
+      "regular": {
+        "open": 97969,
+        "solves": 95343,
+        "full": 2
+      },
+      "enthusiast": {
+        "open": 148701,
+        "solves": 146164,
+        "full": 349
+      },
+      "historian": {
+        "open": 196721,
+        "solves": 195616,
+        "full": 6889
+      }
+    },
+    "min": {
+      "index": 14499,
+      "rows": [
+        "Gladbach",
+        "Aston Villa",
+        "Monaco"
+      ],
+      "cols": [
+        "Inter",
+        "Benfica",
+        "Sevilla"
+      ],
+      "mean": 8.000012322636113,
+      "bands": [
+        0,
+        3,
+        6
+      ]
+    },
+    "max": {
+      "index": 1814,
+      "rows": [
+        "Newcastle",
+        "Man City",
+        "Valencia"
+      ],
+      "cols": [
+        "Nice",
+        "Torino",
+        "Rennes"
+      ],
+      "mean": 9.348763867234574,
+      "bands": [
+        0,
+        0,
+        9
+      ]
+    },
+    "example": {
+      "index": 2,
+      "rows": [
+        "Denmark",
+        "Lyon",
+        "Newcastle"
+      ],
+      "cols": [
+        "Inter",
+        "Sporting",
+        "Atlético"
+      ],
+      "mean": 8.509407062207806,
+      "bands": [
+        0,
+        1,
+        8
+      ]
+    },
+    "unique": 24903,
+    "timeMs": {
+      "mean": 0.08363420327999964,
+      "median": 0.06369000000086089,
+      "p95": 0.1828159999968193,
+      "p99": 0.3803299999999581
+    }
+  }
+}

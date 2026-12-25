@@ -31,6 +31,8 @@ async function stage(n) {
   });
   const sockets = [],
     writes = [],
+    starts = [],
+    resumes = [],
     search = [],
     action = [],
     delivery = [];
@@ -38,6 +40,7 @@ async function stage(n) {
     heap = 0,
     first,
     cpu,
+    errors = 0,
     foreign = 0;
   child.on("message", (m) => {
     writes.push(m.write);
@@ -56,6 +59,8 @@ async function stage(n) {
         transports: ["websocket"],
       });
       sockets.push(s);
+      s.on("connect_error", () => errors++);
+      s.on("error", () => errors++);
       s.on("room", (r) => {
         if (s.creds && s.creds.code !== r.code) foreign++;
         s.r = r;
@@ -80,8 +85,9 @@ async function stage(n) {
         const group = [
           host,
           ...(await Promise.all(
-            Array.from({ length: (i % 5) + 1 }, (_, k) =>
-              client(k + 1, host.creds.code),
+            Array.from(
+              { length: (i % 5) + 1 + Number(n === 63 && i === 0) },
+              (_, k) => client(k + 1, host.creds.code),
             ),
           )),
         ];
@@ -89,8 +95,10 @@ async function stage(n) {
         const ready = group.map(async (s) => {
           while (!s.r?.game) await once(s, "room");
         });
+        const start = ms();
         await host.call("start", { override: true });
         await Promise.all(ready);
+        starts.push(ms() - start);
         return group;
       }),
     );
@@ -126,6 +134,24 @@ async function stage(n) {
       );
     }
     for (const [s] of groups) assert.equal(s.r.status, "finished");
+    await Promise.all(
+      groups.map(async ([s]) => {
+        const before = s.r.game,
+          time = ms();
+        s.disconnect();
+        const connected = once(s, "connect");
+        s.connect();
+        await connected;
+        const update = once(s, "room");
+        await s.call("resume");
+        const [r] = await update;
+        assert.equal(r.game.id, before.id);
+        assert.deepEqual(r.game.board, before.board);
+        assert.equal(r.game.winner, before.winner);
+        resumes.push(ms() - time);
+      }),
+    );
+    assert.equal(errors, 0);
     assert.equal(foreign, 0);
     await new Promise((r) => setTimeout(r, 150));
     console.log(
@@ -133,6 +159,9 @@ async function stage(n) {
         rooms: n,
         sockets: sockets.length,
         startup,
+        errors,
+        starts: stats(starts),
+        resumes: stats(resumes),
         search: stats(search),
         action: stats(action),
         delivery: stats(delivery),
@@ -153,5 +182,5 @@ async function stage(n) {
   }
 }
 (async () => {
-  for (const n of [10, 25, 50, 100]) await stage(n);
+  for (const n of [25, 63, 100]) await stage(n);
 })();

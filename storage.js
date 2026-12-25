@@ -29,6 +29,8 @@ function jsonStore(dir) {
             (p) => typeof p.secret === "string" && p.secret.length,
           ) ||
           !["lobby", "draft", "playing", "finished"].includes(r.status) ||
+          (r.options?.mode === "ttt" &&
+            !require("./games/ticTacToe").validSnapshot(r)) ||
           (r.status === "playing" && !r.game?.board) ||
           (r.status === "draft" && !r.rounds?.[r.index]),
       )

@@ -9,3 +9,5 @@ data/*.tmp
 !data/grid-assets.json
 !data/player-images.json
 !data/careers.json
+!data/grid-evidence.json
+!data/grid-photos/index.json

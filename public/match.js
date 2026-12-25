@@ -123,7 +123,7 @@ function startNow(again) {
 }
 function guide(host) {
   if (room.options.mode === "ttt")
-    return `<section class="guide">Blitz 10s · Classic and series 15 / 25 / 40s<p>Use senior appearances, including loans. Countries mean national teams. Wrong, repeated or late answers pass the turn. Most squares wins on a full grid or after 12 consecutive misses. Series play to two or three wins. Draws replay. Rotate after each match or series, with a three-win cap.</p><small>Historical coverage varies · Data by <a href="https://github.com/fm-devlab/11footy-dataset">11footy</a> (adapted, CC BY-NC 4.0)</small></section>`;
+    return `<section class="guide"><p>Casual favours familiar players. Standard mixes everyday links with a couple of tougher squares. Expert rewards deeper career knowledge.</p>Blitz 10s · Classic and series 15 / 25 / 40s<p>Use senior appearances, including loans. Countries mean national teams. Wrong, repeated or late answers pass the turn. Most squares wins on a full grid or after 12 consecutive misses. Series play to two or three wins. Draws replay. Rotate after each match or series, with a three-win cap.</p><small>Historical coverage varies · Data by <a href="https://github.com/fm-devlab/11footy-dataset">11footy</a> (adapted, CC BY-NC 4.0)</small></section>`;
   const o = room.options,
     xi = o.mode === "xi",
     who = o.mode === "who",
