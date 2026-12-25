@@ -27,8 +27,32 @@ const store = process.env.DATA_DIR || path.join(__dirname, "data");
 
 const controls = require("./controls");
 const storage = require("./storage").jsonStore(store);
+const imageIndex = require("./data/auctionIndex.json");
+app.get("/auction/:id.webp", (req, res) => {
+  const entry = imageIndex[req.params.id];
+  if (!Array.isArray(entry)) return res.sendStatus(404);
+  const [start, length] = entry;
+  res.type("image/webp").set("Cache-Control", "public,max-age=86400");
+  require("node:fs")
+    .createReadStream(path.join(__dirname, "data/auction.bin"), {
+      start,
+      end: start + length - 1,
+    })
+    .on("error", () => res.destroy())
+    .pipe(res);
+});
+const auction = require("./games/auction");
 const rooms = storage.load();
 for (const r of Object.values(rooms)) {
+  if (r.options?.mode === "auction" && r.game) {
+    auction.validate(r.game, r.players);
+    if (
+      r.game.phase === "finished"
+        ? r.status !== "finished"
+        : r.status !== "playing" || r.deadline !== r.game.deadline
+    )
+      throw Error("Auction phase mismatch");
+  }
   r.emptySince ??= Date.now();
   for (const p of r.players) {
     p.online = false;
@@ -74,12 +98,17 @@ const rand = (n) => crypto.randomInt(n),
   };
 const token = () => crypto.randomBytes(24).toString("hex");
 const games = {
+  auction: {
+    ...auction,
+    start: (o, players, now) => auction.start(o, players, now),
+  },
   ttt: require("./games/ticTacToe"),
   higher: require("./games/higherLower"),
   who: require("./games/whoAmI"),
 };
 const choices = {
-  mode: ["xi", "higher", "who", "ttt"],
+  mode: ["xi", "higher", "who", "ttt", "auction"],
+  ...auction.choices,
   format: ["Classic", "Blitz", "Best of 3", "Best of 5"],
   turnTime: [25, 15, 40],
   difficulty: ["Standard", "Casual", "Expert"],
@@ -142,7 +171,24 @@ for (const signal of ["SIGINT", "SIGTERM"])
     flush();
     process.exit(0);
   });
+// Coalesce same-turn auction writes. A claim acknowledgement follows the atomic rename.
+let auctionQueue = [];
+function commitAuction(r, ack) {
+  auctionQueue.push([r, ack]);
+  if (auctionQueue.length === 1)
+    setImmediate(() => {
+      const batch = auctionQueue;
+      auctionQueue = [];
+      save();
+      for (const [room, done] of batch) {
+        done();
+        if (rooms[room.code] === room) broadcast(room);
+      }
+    });
+}
 function publish(r, cb) {
+  if (r.options?.mode === "auction" && r.game)
+    return commitAuction(r, () => reply(cb, {}));
   if (r.options?.mode === "ttt") pending ??= setTimeout(flush, 40);
   else save();
   reply(cb, {});
@@ -404,6 +450,7 @@ setInterval(() => {
   for (const room of Object.values(rooms)) {
     const change = controls.maintain(room, Date.now());
     if (change === "expire") {
+      notifyWatchers(room, true);
       delete rooms[room.code];
       save();
       continue;
@@ -418,7 +465,16 @@ setInterval(() => {
     }
   }
 }, 100).unref();
+function notifyWatchers(room, ended = false) {
+  const key = "watch:" + room.code;
+  if (!io.sockets.adapter.rooms.has(key)) return;
+  if (ended || room.options?.mode !== "auction" || !room.game) {
+    io.to(key).emit("watchEnded");
+    io.in(key).socketsLeave(key);
+  } else io.to(key).emit("room", view(room, { id: "spectator", sockets: [] }));
+}
 function broadcast(room) {
+  notifyWatchers(room);
   for (const p of room.players) {
     for (const sid of p.sockets || []) io.to(sid).emit("room", view(room, p));
   }
@@ -441,6 +497,10 @@ function identity(socket, data, cb, resuming = false) {
   return { room, p };
 }
 function joinSocket(socket, room, p) {
+  if (socket.data.watch) {
+    socket.leave("watch:" + socket.data.watch);
+    delete socket.data.watch;
+  }
   p.sockets = p.sockets || [];
   if (!p.sockets.includes(socket.id)) p.sockets.push(socket.id);
   p.online = true;
@@ -463,6 +523,7 @@ setInterval(() => {
   for (const [k, v] of searches)
     if (Date.now() - v.at(-1) > 2000) searches.delete(k);
 }, 3000).unref();
+const claimTimes = new WeakMap();
 io.on("connection", (socket) => {
   socket.use(([event, data, cb, ...extra], next) => {
     if (
@@ -498,6 +559,46 @@ io.on("connection", (socket) => {
       return error(cb, "Search unavailable");
 
     reply(cb, { results: games.ttt.search(data.q, true) });
+  });
+  socket.on("watchAuction", (data, cb) => {
+    const r =
+      rooms[typeof data.code === "string" ? data.code.toUpperCase() : ""];
+    if (socket.data.pid || r?.options?.mode !== "auction" || !r.game)
+      return error(cb, "Enter a live auction code");
+    if (socket.data.watch) socket.leave("watch:" + socket.data.watch);
+    socket.data.watch = r.code;
+    socket.join("watch:" + r.code);
+    reply(cb, { code: r.code });
+    socket.emit("room", view(r, { id: "spectator", sockets: [] }));
+  });
+  socket.on("claim", (data, cb) => {
+    const found = identity(socket, data, cb);
+    if (!found) return;
+    const { room: r, p } = found,
+      now = Date.now();
+    if (
+      !socket.connected ||
+      !p.online ||
+      !p.sockets.includes(socket.id) ||
+      r.status !== "playing" ||
+      r.options.mode !== "auction" ||
+      r.pause
+    )
+      return error(cb, "Auction unavailable");
+    if (
+      Object.keys(data).some(
+        (k) => !["code", "secret", "player", "nonce"].includes(k),
+      )
+    )
+      return error(cb, "Unexpected claim data");
+    const last = claimTimes.get(p) || 0;
+    if (now - last < 110) return error(cb, "Slow down");
+    claimTimes.set(p, now);
+    const reason = auction.claim(r.game, p.id, data, now);
+    if (reason) return error(cb, reason);
+    r.deadline = r.game.deadline;
+    const sale = r.game.sale;
+    commitAuction(r, () => reply(cb, { sale }));
   });
   socket.on("sync", (_, cb) => reply(cb, { now: Date.now() }));
   socket.on("create", (data, cb) => {
@@ -594,6 +695,7 @@ io.on("connection", (socket) => {
       }
       if (r.pause && event !== "endRoom") return error(cb, "Game paused");
       if (event === "answer") {
+        if (r.options?.mode === "auction") return error(cb, "Use Claim");
         const g = r.game;
         if (r.options?.mode === "ttt" && r.status === "playing") {
           if (now >= g.deadline || data.nonce !== g.nonce)
@@ -629,6 +731,8 @@ io.on("connection", (socket) => {
         hub(r);
       } else if (event === "kick" || event === "endRoom") {
         const end = event === "endRoom";
+        if (!end && r.options?.mode === "auction" && r.game)
+          return error(cb, "Auction seats locked until return to hub");
         if (
           !end &&
           (r.status === "finished" ||
@@ -654,6 +758,7 @@ io.on("connection", (socket) => {
             });
           }
         if (end) {
+          notifyWatchers(r, true);
           delete rooms[r.code];
           save();
           return reply(cb, {});

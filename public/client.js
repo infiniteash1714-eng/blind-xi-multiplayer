@@ -158,6 +158,7 @@ function render() {
     return;
   }
   if (room.game && room.options.mode === "ttt") return gridArena();
+  if (room.game && room.options.mode === "auction") return renderAuction();
   if (room.game) return arena();
   if (room.status === "finished") {
     results();
@@ -189,7 +190,7 @@ function landing() {
   controls();
   let pre = new URLSearchParams(location.search).get("room") || "";
   document.querySelector("#app").innerHTML =
-    `<div class="landing"><div class="kicker">PRIVATE ROOMS / 2–6 MANAGERS</div><h1>FOOTY RUMBLE</h1><div class="game-subtitle">GAMES HUB · V2.1</div><p>Draft a team, compare real stats or identify a player. Invite friends with one link.</p><div class="games-hub">${join(Object.values(modes), (v, i) => `<div class="game-tile"><small>GAME 0${i + 1}</small><b>${v}</b><small>${["Build your XI", "Last one standing", "Five clues, one name", "Connect three · 2–6"][i]}</small></div>`)}</div><div class="entry"><h2>Create a room</h2><input id="hostName" maxlength="28" placeholder="Your manager name"><button onclick="request('create',{name:document.querySelector('#hostName').value})">Create private room →</button></div><div class="entry"><h2>Join friends</h2><input id="joinName" maxlength="28" placeholder="Your manager name"><input id="joinCode" maxlength="6" value="${esc(pre)}" placeholder="6-character room code"><button onclick="request('join',{name:document.querySelector('#joinName').value,code:document.querySelector('#joinCode').value})">Join room →</button></div></div>`;
+    `<div class="landing"><div class="kicker">PRIVATE ROOMS / 2–6 MANAGERS</div><h1>FOOTY RUMBLE</h1><div class="game-subtitle">GAMES HUB · V2.1</div><p>Draft a team, compare real stats or identify a player. Invite friends with one link.</p><div class="games-hub">${join(Object.values(modes), (v, i) => `<div class="game-tile"><small>GAME 0${v === "Reverse Auction" ? 5 : i + 1}</small><b>${v}</b><small>${["Build your XI", "Last one standing", "Five clues, one name", "Connect three · 2–6", "Watch the price. Claim first."][i]}</small></div>`)}</div><div class="entry"><h2>Create a room</h2><input id="hostName" maxlength="28" placeholder="Your manager name"><button onclick="request('create',{name:document.querySelector('#hostName').value})">Create private room →</button></div><div class="entry"><h2>Join friends</h2><input id="joinName" maxlength="28" placeholder="Your manager name"><input id="joinCode" maxlength="6" value="${esc(pre)}" placeholder="6-character room code"><button onclick="request('join',{name:document.querySelector('#joinName').value,code:document.querySelector('#joinCode').value})">Join room →</button></div><div><button onclick="watchAuction(document.querySelector('#joinCode').value)">Watch live auction</button></div></div>`;
 }
 function lobby() {
   let host = room.hostId === room.me,
@@ -255,6 +256,12 @@ function copyInvite() {
 }
 socket.on("room", (r) => {
   const managing = document.querySelector(".topbar details[open]");
+  if (
+    r.options.mode === "auction" &&
+    r.game &&
+    (!room?.game || r.game.phase === "intro" || r.status !== room.status)
+  )
+    window.scrollTo(0, 0);
   room = r;
   if (!synced) offset = r.now - Date.now();
   render();
@@ -263,6 +270,8 @@ socket.on("room", (r) => {
   countdown();
 });
 socket.on("connect", () => {
+  const watch = new URLSearchParams(location.search).get("watch");
+  if (watch) return watchAuction(watch);
   const invite = new URLSearchParams(location.search)
     .get("room")
     ?.toUpperCase();
@@ -310,6 +319,7 @@ const modes = {
   higher: "Higher / Lower",
   who: "Who Am I?",
   ttt: "Footy Tic-Tac-Toe",
+  auction: "Reverse Auction",
 };
 const labels = {
   all: "All detailed stats",
@@ -322,6 +332,12 @@ const labels = {
   270: "Deep Cuts · 270+ min",
 };
 const inputs = {
+  era: ["Player era", "Current", "All-Time"],
+  budget: ["Budget ($M)", 500, 750, 1000, 1500],
+  squadFormat: ["Squad", "Full XI", "Quick 5"],
+  pace: ["Drop speed", "Relaxed", "Normal", "Rapid"],
+  style: ["Auction", "Competitive", "Casual"],
+  penalty: ["Penalty", "Enabled", "Disabled"],
   format: ["Format", "Classic", "Blitz", "Best of 3", "Best of 5"],
   turnTime: ["Turn timer", 15, 25, 40],
   difficulty: ["Grid", "Casual", "Standard", "Expert"],
@@ -345,6 +361,7 @@ const inputs = {
 function selector(host) {
   const o = room.options;
   const fields = {
+    auction: ["era", "squadFormat", "budget", "pace", "style", "penalty"],
     xi: ["pickSeconds"],
     higher: ["seconds", "lives", "pool", "league"],
     ttt:
@@ -357,12 +374,12 @@ function selector(host) {
     join(
       Object.entries(modes),
       ([k, v], i) =>
-        `<button class="mode ${o.mode === k ? "chosen-mode" : ""}" ${host ? "" : "disabled"} onclick="request('settings',{key:'mode',value:'${k}'})"><small>0${i + 1}</small> ${v}</button>`,
+        `<button class="mode ${o.mode === k ? "chosen-mode" : ""}" ${host ? "" : "disabled"} onclick="request('settings',{key:'mode',value:'${k}'})"><small>0${k === "auction" ? 5 : i + 1}</small> ${v}</button>`,
     ) +
-    `<p>${{ ttt: "Two play, up to four queue. Match both headers with a footballer. Three in a row wins.", xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Speed adds up to 50 on clues 1–4. Club is a flat 100." }[o.mode]}</p>` +
+    `<p>${{ auction: "Build the strongest team. First valid claim received by the server wins.", ttt: "Two play, up to four queue. Match both headers with a footballer. Three in a row wins.", xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Speed adds up to 50 on clues 1–4. Club is a flat 100." }[o.mode]}</p>` +
     join(fields[o.mode], (k) => {
       const [label, ...values] = inputs[k];
-      return `<label class="host-settings">${label}<select ${host ? "" : "disabled"} onchange="request('settings',{key:'${k}',value:${typeof values[0] === "number" ? "Number(this.value)" : "this.value"}})">${join(values, (v) => `<option value="${v}" ${v === o[k] ? "selected" : ""}>${labels[v] || v}${["seconds", "interval", "pickSeconds", "turnTime"].includes(k) ? "s" : ""}</option>`)}</select></label>`;
+      return `<label class="host-settings ${o.mode === "auction" ? "ra-select" : ""}">${label}<select ${host ? "" : "disabled"} onchange="request('settings',{key:'${k}',value:${typeof values[0] === "number" ? "Number(this.value)" : "this.value"}})">${join(values, (v) => `<option value="${v}" ${v === o[k] ? "selected" : ""}>${labels[v] || v}${["seconds", "interval", "pickSeconds", "turnTime"].includes(k) ? "s" : ""}</option>`)}</select></label>`;
     })
   );
 }
