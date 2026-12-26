@@ -1,0 +1,229 @@
+# GK
+Lev Yashin|URS|Dynamo Moscow|1960-63|98
+Manuel Neuer|GER|Bayern|2013-16|97
+Gianluigi Buffon|ITA|Juventus|2003-06|96
+Iker Casillas|ESP|Real Madrid|2008-12|94
+Peter Schmeichel|DEN|Man United|1996-99|93
+Dino Zoff|ITA|Juventus|1978-82|92
+Gordon Banks|ENG|Leicester|1966-67|91
+Edwin van der Sar|NED|Man United|2007-09|90
+Sepp Maier|GER|Bayern|1974-76|89
+Thibaut Courtois|BEL|Real Madrid|2021-22|93|W
+Alisson|BRA|Liverpool|2018-20|90|W
+Ederson|BRA|Man City|2022-24|86|W
+# RB
+Cafu|BRA|Roma|2000-02|96
+Philipp Lahm|GER|Bayern|2012-14|95|F|LB DM
+Carlos Alberto Torres|BRA|Santos|1968-70|94
+Dani Alves|BRA|Barcelona|2009-12|94|W
+Djalma Santos|BRA|Palmeiras|1959-62|92
+Lilian Thuram|FRA|Parma|1998-01|92|F|CB
+Berti Vogts|GER|Mönchengladbach|1974-77|89
+Giuseppe Bergomi|ITA|Inter|1988-90|89|F|CB
+Manfred Kaltz|GER|Hamburg|1980-83|86
+Wim Suurbier|NED|Ajax|1971-73|85
+Dani Carvajal|ESP|Real Madrid|2023-24|90|W
+Kyle Walker|ENG|Man City|2021-23|88|W
+# LB
+Paolo Maldini|ITA|Milan|1989-94|98|F|CB
+Roberto Carlos|BRA|Real Madrid|1998-02|95
+Giacinto Facchetti|ITA|Inter|1964-68|94
+Nílton Santos|BRA|Botafogo|1958-62|93
+Marcelo|BRA|Real Madrid|2016-18|92
+Andreas Brehme|GER|Inter|1989-90|90
+Ruud Krol|NED|Ajax|1972-74|91|F|CB
+Paul Breitner|GER|Bayern|1972-74|90|F|CM
+Antonio Cabrini|ITA|Juventus|1982-85|89
+Júnior|BRA|Flamengo|1981-83|87
+Alphonso Davies|CAN|Bayern|2019-20|86|W
+David Alaba|AUT|Bayern|2013-16|89|W|CB
+# CB
+Franz Beckenbauer|GER|Bayern|1972-76|98|F|DM
+Franco Baresi|ITA|Milan|1988-94|97
+Bobby Moore|ENG|West Ham|1966-70|95
+Sergio Ramos|ESP|Real Madrid|2014-18|94|F|RB
+Fabio Cannavaro|ITA|Juventus|2004-06|94
+Daniel Passarella|ARG|River Plate|1978-81|93
+Gaetano Scirea|ITA|Juventus|1982-85|94
+Matthias Sammer|GER|Dortmund|1995-97|91
+Marcel Desailly|FRA|Milan|1994-98|92|F|DM
+Ronald Koeman|NED|Barcelona|1991-94|91
+Virgil van Dijk|NED|Liverpool|2018-20|95|W
+John Terry|ENG|Chelsea|2004-06|92|W
+Carles Puyol|ESP|Barcelona|2008-11|91|W
+Rio Ferdinand|ENG|Man United|2007-09|92|W
+Nemanja Vidić|SRB|Man United|2008-11|91|W
+Gerard Piqué|ESP|Barcelona|2009-11|90|W
+Thiago Silva|BRA|PSG|2012-15|92|W
+Giorgio Chiellini|ITA|Juventus|2015-18|90|C
+Leonardo Bonucci|ITA|Juventus|2015-17|88|W
+Rúben Dias|POR|Man City|2020-23|88|W
+John Stones|ENG|Man City|2022-23|86|W
+Antonio Rüdiger|GER|Real Madrid|2023-24|87|W
+Alessandro Nesta|ITA|Milan|2003-07|94|W
+Claudio Gentile|ITA|Juventus|1980-82|89|F|RB
+# DM
+Lothar Matthäus|GER|Inter|1989-91|96|F|CM
+Frank Rijkaard|NED|Milan|1989-93|95|F|CB
+Sergio Busquets|ESP|Barcelona|2009-12|94
+Andrea Pirlo|ITA|Milan|2003-07|94|F|CM
+Fernando Redondo|ARG|Real Madrid|1998-00|92
+Xabi Alonso|ESP|Real Madrid|2010-14|91
+Pep Guardiola|ESP|Barcelona|1991-94|87
+Casemiro|BRA|Real Madrid|2016-18|90|W
+N’Golo Kanté|FRA|Chelsea|2016-21|92|W|CM
+Rodri|ESP|Man City|2022-24|93|W
+Jorginho|ITA|Chelsea|2020-21|85|W
+Joshua Kimmich|GER|Bayern|2019-21|88|W|RB
+# CM
+Xavi|ESP|Barcelona|2008-12|97
+Andrés Iniesta|ESP|Barcelona|2009-12|96|F|AM
+Luka Modrić|CRO|Real Madrid|2016-18|95|W
+Toni Kroos|GER|Real Madrid|2016-18|93|W
+Steven Gerrard|ENG|Liverpool|2005-09|92|F|AM
+Clarence Seedorf|NED|Milan|2003-07|90
+Didi|BRA|Botafogo|1957-59|94
+Johan Neeskens|NED|Ajax|1971-74|90
+Jean Tigana|FRA|Bordeaux|1984-85|87
+Marco Tardelli|ITA|Juventus|1980-82|88
+Pedri|ESP|Barcelona|2024-25|89|W
+Vitinha|POR|PSG|2024-25|88|W
+# AM
+Diego Maradona|ARG|Napoli|1986-90|99
+Pelé|BRA|Santos|1958-65|99|F|ST
+Zinedine Zidane|FRA|Juventus|1998-01|97
+Michel Platini|FRA|Juventus|1983-85|96
+Zico|BRA|Flamengo|1980-83|95
+Bobby Charlton|ENG|Man United|1966-68|93
+Kevin De Bruyne|BEL|Man City|2019-23|94|W|CM
+Francesco Totti|ITA|Roma|2000-04|91|F|ST
+Gheorghe Hagi|ROU|Galatasaray|1997-00|89
+Sócrates|BRA|Corinthians|1982-84|90
+Jude Bellingham|ENG|Real Madrid|2023-24|89|W|CM
+Cole Palmer|ENG|Chelsea|2023-25|85|W
+# RW
+Lionel Messi|ARG|Barcelona|2009-15|99|F|ST AM
+Garrincha|BRA|Botafogo|1958-62|97
+George Best|NIR|Man United|1967-71|95|F|LW
+Jairzinho|BRA|Botafogo|1969-72|92
+Luís Figo|POR|Barcelona|1998-00|93
+Stanley Matthews|ENG|Blackpool|1953-56|92
+Arjen Robben|NED|Bayern|2012-15|92
+David Beckham|ENG|Man United|1998-01|89
+Mohamed Salah|EGY|Liverpool|2017-22|94|R
+Gareth Bale|WAL|Real Madrid|2014-18|91|R|LW
+Lamine Yamal|ESP|Barcelona|2024-25|89|W
+Ousmane Dembélé|FRA|PSG|2024-25|90|W|ST
+# LW
+Cristiano Ronaldo|POR|Real Madrid|2011-17|99|F|ST
+Ronaldinho|BRA|Barcelona|2004-06|96|F|AM
+Thierry Henry|FRA|Arsenal|2002-06|95|F|ST
+Rivaldo|BRA|Barcelona|1998-01|93|F|AM
+Ryan Giggs|WAL|Man United|1996-99|89
+Hristo Stoichkov|BUL|Barcelona|1992-94|92
+Dragan Džajić|YUG|Red Star|1968-73|90
+Neymar|BRA|Barcelona|2014-17|94|W
+Eden Hazard|BEL|Chelsea|2017-19|91|W
+Franck Ribéry|FRA|Bayern|2012-13|91|W
+Vinícius Júnior|BRA|Real Madrid|2022-24|90|W
+Kylian Mbappé|FRA|PSG|2021-24|94|W|ST
+# ST
+Johan Cruyff|NED|Ajax|1971-73|98|F|AM
+Ronaldo Nazário|BRA|Inter|1997-98|98
+Marco van Basten|NED|Milan|1988-92|96
+Eusébio|POR|Benfica|1962-66|96
+Gerd Müller|GER|Bayern|1970-74|96
+Romário|BRA|Barcelona|1993-94|94
+George Weah|LBR|Milan|1995-96|90
+Kenny Dalglish|SCO|Liverpool|1978-83|90
+Robert Lewandowski|POL|Bayern|2019-21|94|W
+Karim Benzema|FRA|Real Madrid|2021-22|93|W
+Erling Haaland|NOR|Man City|2022-23|92|W
+Luis Suárez|URU|Barcelona|2015-16|94|W
+# GK
+Petr Čech|CZE|Chelsea|2004-06|92|2006
+Tim Howard|USA|Everton|2012-14|82|2014
+Guillermo Ochoa|MEX|Ajaccio|2012-14|82|2014
+Keylor Navas|CRC|Real Madrid|2016-18|88|2018
+Claudio Bravo|CHI|Barcelona|2014-16|85|2014
+Hugo Lloris|FRA|Tottenham|2016-18|86|2018
+Vincent Enyeama|NGA|Lille|2013-14|83|2014
+# RB
+Pablo Zabaleta|ARG|Man City|2012-14|85|2014
+Glen Johnson|ENG|Liverpool|2010-12|80|2010
+Álvaro Arbeloa|ESP|Real Madrid|2010-12|81|2010
+Bacary Sagna|FRA|Arsenal|2009-11|84|2010
+Stephan Lichtsteiner|SUI|Juventus|2012-15|84|2014
+Maicon|BRA|Inter|2008-10|90|2010
+Darijo Srna|CRO|Shakhtar|2009-13|84|2014
+# LB
+Ashley Cole|ENG|Chelsea|2008-10|92|2010
+Patrice Evra|FRA|Man United|2008-11|88|2010
+Fabio Grosso|ITA|Palermo|2005-06|83|2006
+Leighton Baines|ENG|Everton|2011-14|84|2014
+Daley Blind|NED|Ajax|2013-14|82|2014|CB
+Fábio Coentrão|POR|Benfica|2009-11|83|2010
+Yuto Nagatomo|JPN|Inter|2011-14|80|2014
+# CB
+Vincent Kompany|BEL|Man City|2011-14|90|2014
+Pepe|POR|Real Madrid|2014-16|90|2014
+Diego Godín|URU|Atlético Madrid|2013-16|89|2014
+Mats Hummels|GER|Dortmund|2012-14|88|2014
+Per Mertesacker|GER|Werder Bremen|2008-10|84|2010
+Gary Cahill|ENG|Chelsea|2014-17|83|2014
+Kolo Touré|CIV|Arsenal|2003-06|85|2006
+Diego Lugano|URU|Fenerbahçe|2009-11|82|2010
+Winston Reid|NZL|West Ham|2012-16|81|2010
+Joseph Yobo|NGA|Everton|2006-09|79|2010
+Daniel Agger|DEN|Liverpool|2011-13|83|2010
+Martín Demichelis|ARG|Bayern|2007-10|82|2010
+Robert Huth|GER|Leicester|2015-16|81|2006
+Philippe Senderos|SUI|Arsenal|2005-06|78|2006
+# DM
+Claude Makélélé|FRA|Chelsea|2004-06|91|2006
+Gilberto Silva|BRA|Arsenal|2003-06|86|2006
+Nigel de Jong|NED|Man City|2010-12|82|2010
+Javier Mascherano|ARG|Liverpool|2007-10|88|2010|CB
+John Obi Mikel|NGA|Chelsea|2010-13|81|2014
+Kyle Beckerman|USA|Real Salt Lake|2013-14|77|2014
+Gennaro Gattuso|ITA|Milan|2003-07|87|2006
+# CM
+Frank Lampard|ENG|Chelsea|2004-10|92|2006|AM
+Michael Essien|GHA|Chelsea|2006-09|88|2006
+Sami Khedira|GER|Real Madrid|2010-13|84|2010
+Bastian Schweinsteiger|GER|Bayern|2010-14|90|2014
+Michael Bradley|USA|Chievo|2011-12|79|2014
+Sulley Muntari|GHA|Inter|2008-10|81|2010
+Jermaine Jones|USA|Schalke|2011-13|80|2014
+# AM
+Kaká|BRA|Milan|2005-07|94|2006
+Wesley Sneijder|NED|Inter|2009-10|90|2010
+Mesut Özil|GER|Real Madrid|2010-13|89|2010
+Keisuke Honda|JPN|CSKA Moscow|2010-13|82|2010
+Tim Cahill|AUS|Everton|2006-10|82|2010
+Clint Dempsey|USA|Fulham|2010-12|82|2010
+Hakan Yakin|SUI|Young Boys|2007-08|78|2006
+# RW
+Ángel Di María|ARG|PSG|2015-20|89|2018|LW
+Jesús Navas|ESP|Sevilla|2009-12|84|2010
+Aaron Lennon|ENG|Tottenham|2009-12|80|2010
+Joaquín|ESP|Real Betis|2002-06|85|2006
+Landon Donovan|USA|LA Galaxy|2009-11|83|2010
+Shaun Wright-Phillips|ENG|Man City|2003-05|79|2010
+Dirk Kuyt|NED|Liverpool|2008-11|83|2010|ST
+# LW
+Salomon Kalou|CIV|Chelsea|2009-12|80|2010
+Luis García|ESP|Liverpool|2004-06|82|2006
+Florent Malouda|FRA|Chelsea|2009-11|85|2010
+Lukas Podolski|GER|Köln|2010-12|83|2010
+André Ayew|GHA|Marseille|2010-15|82|2014
+Gervinho|CIV|Lille|2009-11|81|2010
+Damien Duff|IRL|Chelsea|2003-06|84|2002
+# ST
+Didier Drogba|CIV|Chelsea|2006-10|91|2010
+Miroslav Klose|GER|Werder Bremen|2005-07|87|2006
+Hernán Crespo|ARG|Lazio|2000-02|88|2002
+Asamoah Gyan|GHA|Sunderland|2010-11|82|2010
+Peter Crouch|ENG|Liverpool|2005-08|80|2006
+Roque Santa Cruz|PAR|Blackburn|2007-08|82|2006
+Emile Heskey|ENG|Liverpool|2000-02|79|2002
