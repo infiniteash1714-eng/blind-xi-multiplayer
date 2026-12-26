@@ -42,10 +42,12 @@ app.get("/auction/:id.webp", (req, res) => {
     .pipe(res);
 });
 const auction = require("./games/auction");
+const seats = (r) =>
+  r.game?.bots ? [...r.players, ...r.game.bots] : r.players;
 const rooms = storage.load();
 for (const r of Object.values(rooms)) {
   if (r.options?.mode === "auction" && r.game) {
-    auction.validate(r.game, r.players);
+    auction.validate(r.game, seats(r));
     if (
       r.game.phase === "finished"
         ? r.status !== "finished"
@@ -100,7 +102,8 @@ const token = () => crypto.randomBytes(24).toString("hex");
 const games = {
   auction: {
     ...auction,
-    start: (o, players, now) => auction.start(o, players, now),
+    start: (o, players, now, r) =>
+      auction.start(o, players, now, undefined, undefined, r.game),
   },
   ttt: require("./games/ticTacToe"),
   higher: require("./games/higherLower"),
@@ -204,6 +207,8 @@ const clean = (s) =>
 const save = () => {
   const begin = performance.now();
   storage.save(rooms);
+  if (process.env.RA_CHILD && process.send)
+    process.send({ persistence: performance.now() - begin });
   if (process.send && process.env.GRID_BENCH)
     process.send({
       write: performance.now() - begin,
@@ -329,13 +334,15 @@ function scoreTeam(picks) {
   };
 }
 
-function view(room, viewer) {
+function view(room, viewer, projection) {
   const round = room.rounds?.[room.index];
   const options = settings(room);
   const shared = {
     options,
     now: Date.now(),
-    game: room.game ? games[options.mode].view(room.game, viewer.id) : null,
+    game:
+      projection ??
+      (room.game ? games[options.mode].view(room.game, viewer.id) : null),
   };
   return {
     ...shared,
@@ -349,7 +356,8 @@ function view(room, viewer) {
     status: room.status,
     hostId: room.hostId,
     me: viewer?.id || null,
-    players: room.players.map((p) => ({
+    players: seats(room).map((p) => ({
+      ai: p.ai,
       id: p.id,
       name: p.name,
       online: !!p.online,
@@ -457,6 +465,15 @@ setInterval(() => {
     }
     if (change) publish(room);
     if (room.pause) continue;
+    if (
+      room.status === "playing" &&
+      room.options.mode === "auction" &&
+      auction.practice(room.game, Date.now())
+    ) {
+      room.deadline = room.game.deadline;
+      publish(room);
+      continue;
+    }
     if (room.status === "draft" && room.deadline && Date.now() >= room.deadline)
       autopick(room);
     else if (room.status === "playing" && Date.now() >= room.deadline) {
@@ -475,8 +492,13 @@ function notifyWatchers(room, ended = false) {
 }
 function broadcast(room) {
   notifyWatchers(room);
+  const projection =
+    room.options?.mode === "auction" && room.game
+      ? auction.view(room.game)
+      : undefined;
   for (const p of room.players) {
-    for (const sid of p.sockets || []) io.to(sid).emit("room", view(room, p));
+    for (const sid of p.sockets || [])
+      io.to(sid).emit("room", view(room, p, projection));
   }
 }
 function getPlayer(room, auth) {
@@ -560,10 +582,47 @@ io.on("connection", (socket) => {
 
     reply(cb, { results: games.ttt.search(data.q, true) });
   });
+  socket.on("auctionSync", (d, cb) => {
+    const f = identity(socket, d, cb);
+    if (!f) return;
+    if (f.room.options?.mode !== "auction" || !f.room.game)
+      return error(cb, "Auction ended");
+    if (limited("sync:" + f.p.id, 5, Date.now())) return error(cb, "Slow down");
+    reply(cb, {});
+    socket.emit("room", view(f.room, f.p));
+  });
+  socket.on("auctionPreset", (d, cb) => {
+    const f = identity(socket, d, cb);
+    if (!f) return;
+    const { room: r, p } = f;
+    if (
+      r.status !== "lobby" ||
+      p.id !== r.hostId ||
+      r.options?.mode !== "auction" ||
+      !["Video", "Casual", "Rapid"].includes(d.preset)
+    )
+      return error(cb, "Preset unavailable");
+    const casual = d.preset === "Casual",
+      rapid = d.preset === "Rapid";
+    Object.assign(r.options, {
+      budget: 1000,
+      penalty: "Enabled",
+      pace: rapid ? "Rapid" : casual ? "Relaxed" : "Normal",
+      style: casual ? "Casual" : "Competitive",
+      squadFormat: rapid ? "Quick 5" : "Full XI",
+    });
+    r.players.forEach((x) => (x.ready = false));
+    publish(r, cb);
+  });
   socket.on("watchAuction", (data, cb) => {
     const r =
       rooms[typeof data.code === "string" ? data.code.toUpperCase() : ""];
-    if (socket.data.pid || r?.options?.mode !== "auction" || !r.game)
+    if (
+      socket.data.pid ||
+      r?.options?.mode !== "auction" ||
+      !r.game ||
+      r.game.bots
+    )
       return error(cb, "Enter a live auction code");
     if (socket.data.watch) socket.leave("watch:" + socket.data.watch);
     socket.data.watch = r.code;
@@ -587,10 +646,49 @@ io.on("connection", (socket) => {
       return error(cb, "Auction unavailable");
     if (
       Object.keys(data).some(
-        (k) => !["code", "secret", "player", "nonce"].includes(k),
+        (k) =>
+          ![
+            "code",
+            "secret",
+            "player",
+            "nonce",
+            "match",
+            "lot",
+            "version",
+            "requestId",
+            "manager",
+          ].includes(k),
       )
     )
       return error(cb, "Unexpected claim data");
+    const g = r.game;
+    const tagged = ["requestId", "match", "lot", "version", "manager"].some(
+      (k) => Object.hasOwn(data, k),
+    );
+    if (tagged) {
+      if (
+        typeof data.requestId !== "string" ||
+        !/^[a-zA-Z0-9_-]{8,64}$/.test(data.requestId) ||
+        data.manager !== p.id ||
+        g.token !== data.match ||
+        g.round !== data.lot ||
+        g.version !== data.version ||
+        data.nonce !== g.nonce
+      )
+        return error(cb, "Stale auction action");
+      if (
+        g.sale?.owner === p.id &&
+        g.sale.id === data.player &&
+        g.receipt === data.requestId
+      )
+        return setImmediate(() =>
+          reply(cb, {
+            sale: g.sale,
+            requestId: data.requestId,
+            duplicate: true,
+          }),
+        );
+    }
     const last = claimTimes.get(p) || 0;
     if (now - last < 110) return error(cb, "Slow down");
     claimTimes.set(p, now);
@@ -598,7 +696,8 @@ io.on("connection", (socket) => {
     if (reason) return error(cb, reason);
     r.deadline = r.game.deadline;
     const sale = r.game.sale;
-    commitAuction(r, () => reply(cb, { sale }));
+    g.receipt = data.requestId;
+    commitAuction(r, () => reply(cb, { sale, requestId: data.requestId }));
   });
   socket.on("sync", (_, cb) => reply(cb, { now: Date.now() }));
   socket.on("create", (data, cb) => {
@@ -818,6 +917,56 @@ io.on("connection", (socket) => {
       if (!found) return;
       let { room, p } = found;
       if (room.hostId !== p.id) return error(cb, "Host only");
+      if (
+        room.options?.mode === "auction" &&
+        (data.practice || room.game?.bots)
+      ) {
+        if (room.status !== (action === "again" ? "finished" : "lobby"))
+          return error(cb, "Wrong game phase");
+        const count = room.game?.bots?.length ?? data.practice;
+        const style = room.game?.botStyle ?? data.strategy;
+        if (
+          room.players.length !== 1 ||
+          !Number.isInteger(count) ||
+          count < 1 ||
+          count > 5 ||
+          !["Mixed", "Patient", "Balanced", "Stars"].includes(style)
+        )
+          return error(cb, "Practice requires a solo room and 1–5 AI managers");
+        const bots = Array.from({ length: count }, (_, i) => ({
+          id: crypto.randomUUID(),
+          name:
+            "AI " +
+            (i + 1) +
+            " · " +
+            (style === "Mixed"
+              ? ["Balanced", "Stars", "Patient"][i % 3]
+              : style),
+          online: true,
+          ai:
+            style === "Mixed" ? ["Balanced", "Stars", "Patient"][i % 3] : style,
+        }));
+        try {
+          const game = auction.start(
+            room.options,
+            [p, ...bots],
+            Date.now(),
+            undefined,
+            undefined,
+            room.game,
+          );
+          game.ai = Object.fromEntries(bots.map((b) => [b.id, b.ai]));
+          game.bots = bots;
+          game.botStyle = style;
+          hub(room);
+          room.game = game;
+          room.status = "playing";
+          room.deadline = game.deadline;
+          return publish(room, cb);
+        } catch (e) {
+          return error(cb, e.message);
+        }
+      }
       if (room.status !== (action === "again" ? "finished" : "lobby"))
         return error(cb, "Wrong game phase");
       if (room.players.filter((x) => x.online).length < 2)
