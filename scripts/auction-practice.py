@@ -83,7 +83,7 @@ with sync_playwright() as pw:
  until(y,"window.freezeResult===true && indicator.includes('Outbid')")
  y.evaluate("window.releaseClaim();void 0")
  snap('outbid',y)
- y.evaluate("window.freezeResult=false;socket.emit('auctionSync',session);void 0")
+ y.evaluate("window.releaseClaim=null;window.freezeResult=false;socket.emit('auctionSync',session);void 0")
  y.wait_for_selector('#ra-claim');y.locator('.ra-managers button').first.click();snap('comparison',y,True)
  x.close();y.close()
  a.wait_for_selector('.ra-history',timeout=175000)
