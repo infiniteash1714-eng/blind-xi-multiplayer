@@ -112,7 +112,7 @@ function reconcile(g) {
     cue(mine ? "sold" : missed ? "penalty" : "outbid", g.nonce + "result");
     submitted = null;
   } else if (g.phase === "play") {
-    if (receipt?.checking) {
+    if (receipt?.checking && receipt.snapshot !== g) {
       submitted = null;
       receipt = null;
       indicator = "State restored · lot still open";
@@ -151,48 +151,48 @@ function bid(nonce) {
   );
   const ticket = (receipt = { nonce, requestId });
   feedback("Claim sent · awaiting server");
-  socket
-    .timeout(2200)
-    .emit(
-      "claim",
-      {
-        ...session,
-        nonce,
-        requestId,
-        manager: room.me,
-        lot: g.lot,
-        match: g.match,
-        version: g.version,
-        player: g.player.id,
-      },
-      (err, r) => {
-        if (
-          receipt !== ticket ||
-          room?.game?.nonce !== nonce ||
-          room.game.phase !== "play"
-        )
-          return;
-        if (err || r?.ok) {
+  socket.timeout(2200).emit(
+    "claim",
+    {
+      ...session,
+      nonce,
+      requestId,
+      manager: room.me,
+      lot: g.lot,
+      match: g.match,
+      version: g.version,
+      player: g.player.id,
+    },
+    (err, r) => {
+      if (
+        receipt !== ticket ||
+        room?.game?.nonce !== nonce ||
+        room.game.phase !== "play"
+      )
+        return;
+      if (err || r?.ok) {
+        ticket.snapshot = room.game;
+        ticket.checking = true;
+        feedback(
+          err
+            ? "Timed out · reconciling with server…"
+            : "Accepted · " + money(r.sale.cost),
+        );
+        if (socket.connected) socket.emit("auctionSync", session);
+      } else {
+        submitted = null;
+        if (r.error.includes("closed")) {
+          ticket.snapshot = room.game;
           ticket.checking = true;
-          feedback(
-            err
-              ? "Timed out · reconciling with server…"
-              : "Accepted · " + money(r.sale.cost),
-          );
-          if (socket.connected) socket.emit("auctionSync", session);
+          feedback("Checking winner…");
+          socket.emit("auctionSync", session);
         } else {
-          submitted = null;
-          if (r.error.includes("closed")) {
-            ticket.checking = true;
-            feedback("Checking winner…");
-            socket.emit("auctionSync", session);
-          } else {
-            receipt = null;
-            feedback("Rejected · " + r.error);
-          }
+          receipt = null;
+          feedback("Rejected · " + r.error);
         }
-      },
-    );
+      }
+    },
+  );
 }
 function tickAuction() {
   const button = document.getElementById("ra-claim");

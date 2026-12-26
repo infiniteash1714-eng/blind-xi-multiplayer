@@ -92,9 +92,13 @@ test(
       stdio: ["ignore", "pipe", "inherit"],
     });
     const sockets = [];
-    t.after(() => {
+    t.after(async () => {
       sockets.forEach((s) => s.close());
-      child.kill();
+      if (child.exitCode === null && child.signalCode === null) {
+        const stopped = once(child, "exit");
+        child.kill();
+        await stopped;
+      }
       fs.rmSync(dir, { recursive: true, force: true });
     });
     await once(child.stdout, "data");

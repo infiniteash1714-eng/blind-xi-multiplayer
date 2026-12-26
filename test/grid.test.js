@@ -162,9 +162,13 @@ test(
       { env: { ...process.env, PORT: "31675", DATA_DIR: dir } },
     );
     const sockets = [];
-    ctx.after(() => {
+    ctx.after(async () => {
       for (const s of sockets) s.close();
-      child.kill();
+      if (child.exitCode === null && child.signalCode === null) {
+        const stopped = once(child, "exit");
+        child.kill();
+        await stopped;
+      }
       fs.rmSync(dir, { recursive: true, force: true });
     });
     await once(child.stdout, "data");
