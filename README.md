@@ -81,3 +81,9 @@ Historical data adapted from [11footy](https://github.com/fm-devlab/11footy-data
 Choose Classic, Blitz (10 seconds), Best of 3 or Best of 5. A series keeps its two managers until one wins two or three boards. Draws replay. Rematches alternate starters and queue rotation counts a series as one result. Open a claimed cell for its career link and photo credit. Use the result slider to review turns. The room leaderboard counts boards.
 
 The updated [verification report](audit/footy-tictactoe-final-qa.md) supersedes the initial Game 04 audits. See [historical corrections](audit/footy-tictactoe-dataset-v2.md) and [individual photo credits and refresh instructions](audit/footy-tictactoe-images.md). Non-commercial use only for the combined game data. Flag icons by Panayiotis Lipiridis and contributors, MIT, see public/flags/LICENSE. Keep the licence and credits with the assets.
+
+### Game 04 difficulty and photos
+
+Casual favours familiar connections. Standard usually gives you about two easy, five medium and two harder squares. Expert favours less obvious links. All three preserve distinct answers. The first 1,363 local photos work without Wikimedia connectivity. Other players use credited remote thumbnails or a silhouette.
+
+After rebuilding the career extract, run `python scripts/grid-evidence.py PATH_TO_CSV_FOLDER` before testing. Ship data/grid-photos with the app and retain the individual licences in data/player-images.json. See [calibration](audit/ttt-difficulty-calibration.md), [photo updates and attribution](audit/ttt-image-coverage.md) and [release QA](audit/ttt-final-qa.md).

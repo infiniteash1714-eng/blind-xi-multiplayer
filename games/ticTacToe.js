@@ -1,6 +1,7 @@
 const { randomUUID, randomInt } = require("node:crypto");
 const { criteria, players } = require("../data/tictactoe.json");
 const photos = require("../data/player-images.json");
+const { thumbnail } = require("./gridPhotos");
 const assets = require("../data/grid-assets.json");
 const nicknames = {
   35226: ["R9", "Ronaldo Nazário", "Ronaldo Nazario de Lima"],
@@ -63,6 +64,7 @@ function profile(id) {
       .filter((k) => criteria[k].type === "nation")
       .map((k) => criteria[k].label),
     local: cachedPhotos.has(id),
+    thumbnail: thumbnail(id),
     photo: photos[id],
   };
 }
@@ -85,8 +87,6 @@ function search(q, rich = false) {
       return rich ? profile(id) : { id, name, year };
     });
 }
-// Input order is descending senior appearances within the source scope.
-const prominent = new Set(players.slice(0, 2000).map((p) => p[0]));
 const lines = [
   [0, 1, 2],
   [3, 4, 5],
@@ -115,64 +115,8 @@ function match(lists) {
   }
   return lists.every((_, i) => assign(i, new Set()));
 }
-const clubs = Object.keys(criteria).filter((k) => criteria[k].type === "club");
-const nations = Object.keys(criteria).filter(
-  (k) => criteria[k].type === "nation",
-);
-function generate(level, history = [], seed = randomInt(2 ** 32)) {
-  const rand = () =>
-    (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2 ** 32;
-  const sample = (a) => {
-    const b = a.slice();
-    return Array.from(
-      { length: 3 },
-      () => b.splice(Math.floor(rand() * b.length), 1)[0],
-    );
-  };
-  const [min, max] = {
-    Casual: [6, Infinity],
-    Standard: [3, 50],
-    Expert: [2, 14],
-  }[level];
-  for (let n = 0; n < 500; n++) {
-    const cols = sample(clubs);
-    const options = (
-      level === "Casual" ? nations : nations.concat(clubs)
-    ).filter(
-      (a) =>
-        !cols.includes(a) &&
-        cols.every((b) => {
-          const size = pairs.get(a + ":" + b)?.length || 0;
-          return size >= min && size <= max;
-        }),
-    );
-    if (options.length < 3) continue;
-    const rows = sample(options);
-    const signature =
-      rows.slice().sort().join(",") + "|" + cols.slice().sort().join(",");
-    if (
-      n < 30 &&
-      history.slice(-3).some((x) => x.split("|")[1] === signature.split("|")[1])
-    )
-      continue;
-    const board = { rows, cols, signature };
-    const lists = Array.from({ length: 9 }, (_, i) => answers(board, i));
-    // Require a private answer in each square so any legal move preserves solvability.
-    if (
-      !history.includes(signature) &&
-      lists.filter((l) => l.some((id) => prominent.has(id))).length >=
-        { Casual: 8, Standard: 5, Expert: 0 }[level] &&
-      new Set(lists.flat()).size >=
-        lists.reduce((sum, l) => sum + l.length, 0) * 0.65 &&
-      match(lists) &&
-      lists.every((list) =>
-        list.some((id) => lists.filter((l) => l.includes(id)).length === 1),
-      )
-    )
-      return board;
-  }
-  throw Error("No suitable board found. Try another difficulty.");
-}
+const { createGenerator } = require("./gridDifficulty");
+const { generate, cells, describe } = createGenerator(pairs, match);
 function order(g, rotate = false) {
   if (!g) return [];
   if (g.series && !g.series.done) return g.order;
@@ -184,6 +128,13 @@ function order(g, rotate = false) {
   return [victor, ...queue, victor === a ? b : a];
 }
 function start(o, players, now, room = {}, rotate = false, seed) {
+  if (
+    ![15, 25, 40].includes(o.turnTime) ||
+    ![undefined, "Classic", "Blitz", "Best of 3", "Best of 5"].includes(
+      o.format,
+    )
+  )
+    throw Error("Invalid grid settings");
   const previous = room.game;
   const ids = players.map((p) => p.id);
   const queue = [...new Set([...order(previous, rotate), ...ids])].filter(
@@ -437,7 +388,97 @@ function view(g) {
       : {}),
   };
 }
+// Validate snapshots before exposing them to views or the timer loop.
+function validSnapshot(r) {
+  const g = r.game;
+  if (!g) return r.status === "lobby";
+  if (
+    !["playing", "finished"].includes(r.status) ||
+    g.phase !== (r.status === "playing" ? "play" : "finished")
+  )
+    return false;
+  if (
+    ![0, 1].includes(g.turn) ||
+    !Array.isArray(g.order) ||
+    g.order.length < 2 ||
+    new Set(g.order).size !== r.players.length ||
+    g.order.length !== r.players.length ||
+    g.order.some((id) => !r.players.some((p) => p.id === id))
+  )
+    return false;
+  if (
+    !Array.isArray(g.board) ||
+    g.board.length !== 9 ||
+    ![g.rows, g.cols].every(
+      (a) =>
+        Array.isArray(a) &&
+        a.length === 3 &&
+        a.every((k) => Object.hasOwn(criteria, k)),
+    ) ||
+    new Set([...g.rows, ...g.cols]).size !== 6
+  )
+    return false;
+  if (
+    !Array.isArray(g.actions) ||
+    !g.nonce ||
+    !g.id ||
+    !Number.isFinite(g.start) ||
+    ![10000, 15000, 25000, 40000].includes(g.ms) ||
+    !Number.isInteger(g.misses)
+  )
+    return false;
+  if (
+    g.phase === "play" &&
+    (!Number.isFinite(g.deadline) || g.deadline !== r.deadline)
+  )
+    return false;
+  if (
+    g.events !== undefined &&
+    (!Array.isArray(g.events) ||
+      g.events.some(
+        (e) =>
+          !e ||
+          !g.order.slice(0, 2).includes(e.actor) ||
+          !Number.isFinite(e.elapsed),
+      ))
+  )
+    return false;
+  if (
+    g.series &&
+    (![2, 3].includes(g.series.target) ||
+      !g.series.wins ||
+      typeof g.series.wins !== "object")
+  )
+    return false;
+  if (
+    r.pause &&
+    (!Number.isFinite(r.pause.at) || !Number.isFinite(r.pause.until))
+  )
+    return false;
+  if (r.recentGrids !== undefined && !Array.isArray(r.recentGrids))
+    return false;
+  if (!["Casual", "Standard", "Expert"].includes(r.options.difficulty))
+    return false;
+  const ids = new Set();
+  return g.board.every((c, i) => {
+    if (!answers(g, i).length) return false;
+    if (c === null) return true;
+    if (
+      !c ||
+      !people.has(c.id) ||
+      ids.has(c.id) ||
+      !g.order.slice(0, 2).includes(c.owner) ||
+      !answers(g, i).includes(c.id)
+    )
+      return false;
+    ids.add(c.id);
+    return true;
+  });
+}
 module.exports = {
+  validSnapshot,
+  cells,
+  describe,
   record,
   profile,
   start,

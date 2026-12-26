@@ -21,6 +21,7 @@ app.use(
   "/portraits",
   express.static(path.join(__dirname, "public/portraits"), { maxAge: "1d" }),
 );
+app.get("/grid-photo/:id/:version", require("./games/gridPhotos").send);
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_, res) => res.json({ ok: true }));
 const store = process.env.DATA_DIR || path.join(__dirname, "data");
@@ -715,6 +716,12 @@ io.on("connection", (socket) => {
       if (room.hostId !== p.id) return error(cb, "Host only");
       if (room.status !== (action === "again" ? "finished" : "lobby"))
         return error(cb, "Wrong game phase");
+      if (
+        action === "again" &&
+        room.options?.mode === "ttt" &&
+        data.board !== room.game.id
+      )
+        return error(cb, "This result is out of date");
       if (room.players.filter((x) => x.online).length < 2)
         return error(cb, "Two online managers required");
       if (
