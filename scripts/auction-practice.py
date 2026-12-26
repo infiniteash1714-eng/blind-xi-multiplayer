@@ -62,9 +62,28 @@ with sync_playwright() as pw:
  until(x,"indicator.includes('reconciling')");snap('timeout',x)
  until(x,"room.game.board.find(q=>q.id===room.me).picks.length===1")
  x.wait_for_selector('#ra-claim:enabled')
- # Cause a real race by delaying one manager's outbound submission.
- y.evaluate("""() => {const send=socket.emit.bind(socket);socket.emit=(e,...r)=>{if(e==='claim'){setTimeout(()=>send(e,...r),850);return socket}return send(e,...r)}}""")
- y.tap('#ra-claim');x.tap('#ra-claim');until(y,"indicator.includes('Outbid')");snap('outbid',y)
+ # Hold the losing packet until the winner is confirmed. Keep the real sold
+ # projection visible during capture even on a slow runner, then request fresh state.
+ y.wait_for_selector('#ra-claim:enabled')
+ y.evaluate("""() => {
+ const send=socket.emit.bind(socket), receive=socket.onevent.bind(socket)
+ socket.emit=(e,...r)=>{
+   if(e==='claim'){window.releaseClaim=()=>send(e,...r);return socket}
+   return send(e,...r)
+ }
+ socket.onevent=packet=>{
+   if(window.freezeResult && packet.data[0]==='room')return
+   receive(packet)
+   if(window.releaseClaim && indicator.includes('Outbid'))window.freezeResult=true
+ }
+ }""")
+ y.tap('#ra-claim')
+ until(y,"typeof window.releaseClaim==='function'")
+ x.tap('#ra-claim')
+ until(y,"window.freezeResult===true && indicator.includes('Outbid')")
+ y.evaluate("window.releaseClaim();void 0")
+ snap('outbid',y)
+ y.evaluate("window.freezeResult=false;socket.emit('auctionSync',session);void 0")
  y.wait_for_selector('#ra-claim');y.locator('.ra-managers button').first.click();snap('comparison',y,True)
  x.close();y.close()
  a.wait_for_selector('.ra-history',timeout=175000)

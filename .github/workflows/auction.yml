@@ -39,7 +39,11 @@ jobs:
           pid=$!
           trap 'kill "$pid"' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3444/health
-          python scripts/auction-practice.py --smoke
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            python scripts/auction-practice.py
+          else
+            python scripts/auction-practice.py --smoke
+          fi
   release:
     needs: check
     if: github.event_name == 'workflow_dispatch' && inputs.release
