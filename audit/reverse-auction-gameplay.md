@@ -1,3 +1,25 @@
+# Reverse Auction v1.1 • rules
+
+Pick Video-Style Competitive, Casual or Rapid and adjust advanced settings. A solo host may start a private practice match with one to five AI managers using Patient, Balanced, Stars or mixed behaviour. Each AI bids on the live lot with a reaction delay, budget cap and remaining-slot calculation. Practice reuses claim, scoring and recovery. No spectators or public standings. Play Again rebuilds seats, cash, lots, history and claim identifiers.
+
+## What happens when nobody buys
+
+* A Claim pays the server price at first valid receipt. The displayed estimate can differ during transit. No client timestamp or suggested price determines the sale.
+* Competitive offers N−1 players to N managers. With three seats this means two opportunities. Casual offers N. With penalties enabled, every unfilled seat then gets a distinct Penalty at the floor. Missing all offers can produce several penalties.
+* With penalties disabled both styles offer N+2 players while demand remains. An unfilled seat locks the slot floor. A private reservation guarantees legality. It has no displayed identity or score until full time, when a Completion fills the slot. The player cannot divert locked funds to later stars.
+
+Draws use disjoint inventories, alternating CB ranks, supported secondary roles and randomized reserve-to-seat mapping before play. Each manager’s fallback is attached to a shuffled draw independently of claim timing. Disconnecting never changes that draw or refunds a purchase. The first offer can be either premium player. The supplied right-back and striker examples guided the design. We did not hardcode names or validate the video frame by frame. Position tiers use the fraction of lower-rated peers within that era, with cutoffs .18, .35, .58, .76 and .90. Generational also requires 90. A scarce role may have no Generational player. The generator favours a reliable option within three points of the position leader and relaxes target gaps when required for distinct legal players.
+
+The server hides the first player through the introduction, future players, reserve keys, draws and seed until the appropriate reveal. Human and spectator projections share that boundary. Final results contain a chronological timeline, match ID, replay seed, draw count, assignment order, pool version, purchases, squads and scores. The timeline lasts until the room resets. There is no permanent public replay service. Rematches retry up to ten draws to change order and selection. Repeated individual players remain possible.
+
+Score = 70% player mean + 15% weakest populated line + 15% lowest fitted player. Remaining cash breaks ties. Only signed players count in provisional scores. Spending confers no extra points.
+
+---
+
+## Archived v1 report (05b5c7e)
+
+The following figures and rules describe the previous build only.
+
 # Game 5 • Reverse Auction
 
 Create a private room, choose Reverse Auction, share the room code and ready up. To spectate, enter an active auction code and choose Watch live auction. Spectators consume no seat. Each of 2–6 managers gets $500M, $750M, $1,000M (default) or $1,500M. Pick Current or All-Time. Only the host changes settings. Changes reset readiness. The existing host override includes offline seats.

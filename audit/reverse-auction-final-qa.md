@@ -1,3 +1,35 @@
+# v1.1 • release candidate • 26 December 2026
+
+Development only. PR #9 started from 05b5c7edf8236d83685c025fd61790601ef2d266. Production main was 12f6f665ad7cd970d774fe228226c3eac567c51f. PR #8 was open at feefca33bd7d2b16d2981821270a6dacf254dd0b. Apply #8 first, refresh #9 against the merged base and rerun checks before considering #9. Neither PR was merged. Render and production storage were untouched.
+
+## Evidence
+
+* The v1 baseline passed 30/30 serially. Parallel runs exposed timing sensitivity in socket tests. The v1 100k rerun matched the checked-in result. [Release model and comparisons](reverse-auction-economy.md) cover 100,000 new auctions with 400,000 complete squads, plus alternate pricing and all-pass trials.
+* The Game 5 branch passed 33/33. An isolated checkout applied the Game 5 diff from the common base onto #8 and passed 37/37. All five games are covered. The shared recovery listener waits for the actual state, and tests wait for server exit before removing storage. Parallel browser and test workloads on this host sometimes exceeded the grid search rate window or skipped short display states. Run these workloads separately.
+* The first CI push omitted server changes. The next run exposed a temporary-directory cleanup race. Both were corrected. [Passing code check](https://github.com/infiniteash1714-eng/blind-xi-multiplayer/actions/runs/51924932423) covers npm ci, syntax, dataset, serial tests, 960 auctions and Chromium practice. See the PR checks for the latest commit. The full job is opt-in via workflow dispatch once the workflow is available on the default branch. The release simulation here ran locally.
+* [Data register](reverse-auction-data.md) and [browser review](reverse-auction-ui.md) describe partial evidence, editorial ratings, fixture labels and hardware limits. See [rules](reverse-auction-gameplay.md) for the exact completion policy.
+* Live tests cover spectator restrictions, malformed and forged fields, clock pause, stale nonces, SIGKILL after an accepted purchase, restart during a live lot and two tabs repeating a tagged claim. Tagged requests bind the authenticated seat, match, lot, rules version and nonce. The first valid submission mutates the board once. A duplicate while that receipt is current gets the same sale. Older lots cannot update the current UI. Legacy clients still require a valid nonce. A timeout requests a fresh authoritative projection. The introduction now omits the player even in the raw projection.
+
+## Local load
+
+Run `node scripts/auction-load.js` for [raw measurements](auction-v11-load.json). A separate server process opens concurrent rooms, races all seats on one live lot, checks the single owner and board, then reconnects every host. Times start at the common burst, include client scheduling and are in milliseconds. CPU combines user and system time between server snapshots. Persistence covers synchronous storage samples, including setup.
+
+|Sockets|Rooms and successful resumes|Ack P95 / P99|Broadcast P95 / P99|Peak MiB|CPU ms|Write P95 ms|
+|---:|---:|---:|---:|---:|---:|---:|
+|100|17|199 / 232|241 / 241|135|621|8.7|
+|250|42|426 / 440|436 / 440|156|906|18.4|
+|400|67|262 / 280|286 / 289|166|1100|20.1|
+
+No cross-room leaks or ownership inconsistencies recorded. Shared projections avoid rebuilding auction state per viewer. Writes coalesce within an event-loop turn before successful claim acknowledgements. Synchronous persistence still blocks other rooms and reached 144 ms for one write at 400. The 250 run was slower than 400, so a single burst cannot establish a capacity guarantee or isolate CPU scheduling, serialization and disk delay. The earlier ~300 ms tail risk remains. Test sustained multi-lot traffic under real network conditions before a public event.
+
+Use one Node process, one writable persistent Render disk mounted at DATA_DIR, and a backup before changing stored versions. Ephemeral storage cannot preserve rooms across replacement. Horizontal scaling needs shared authoritative state and ordered mutations. No production restart, WAN, physical-phone or human balance validation was performed. Review Current star incentives and repeat keepers in private play.
+
+---
+
+## Archived v1 report (05b5c7e)
+
+The following figures and rules describe the previous build only.
+
 # Game 5 • development review
 
 Base main 12f6f665ad7cd970d774fe228226c3eac567c51f. Target feat/reverse-auction-game5. No package or deployment configuration changes. No merge or Render deployment.
