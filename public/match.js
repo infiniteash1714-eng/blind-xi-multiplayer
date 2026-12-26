@@ -89,7 +89,10 @@ function clock(now, left) {
 }
 function controls() {
   const host = room?.hostId === room?.me;
-  const active = room?.deadline && room.game?.phase !== "reveal";
+  const active =
+    (room?.options.mode !== "auction" || room.game?.phase === "play") &&
+    room?.deadline &&
+    room.game?.phase !== "reveal";
   document.querySelector("#matchbar").innerHTML = room
     ? `${room.multiple ? "Shared session · first answer counts" : ""} ${room.hostAway ? "Host offline · transfer after 60s" : ""}
  ${room.pause ? '<b>Paused · resumes in <span id="autoResume"></span>s</b>' : ""}
@@ -101,6 +104,8 @@ function controls() {
       .forEach((x) => (x.disabled = true));
 }
 function readyPanel(host) {
+  if (host && room.options.mode === "auction" && room.players.length === 1)
+    return practicePanel();
   const me = room.players.find((x) => x.id === room.me);
   const online = room.players.filter((x) => x.online).length;
   const waiting = room.players.filter(
@@ -122,6 +127,7 @@ function startNow(again) {
     request(again ? "again" : "start", { override: true });
 }
 function guide(host) {
+  if (room.options.mode === "auction") return auctionGuide(room.options);
   if (room.options.mode === "ttt")
     return `<section class="guide">Blitz 10s · Classic and series 15 / 25 / 40s<p>Use senior appearances, including loans. Countries mean national teams. Wrong, repeated or late answers pass the turn. Most squares wins on a full grid or after 12 consecutive misses. Series play to two or three wins. Draws replay. Rotate after each match or series, with a three-win cap.</p><small>Historical coverage varies · Data by <a href="https://github.com/fm-devlab/11footy-dataset">11footy</a> (adapted, CC BY-NC 4.0)</small></section>`;
   const o = room.options,
