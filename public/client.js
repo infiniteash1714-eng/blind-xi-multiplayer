@@ -377,6 +377,7 @@ function selector(host) {
         `<button class="mode ${o.mode === k ? "chosen-mode" : ""}" ${host ? "" : "disabled"} onclick="request('settings',{key:'mode',value:'${k}'})"><small>0${k === "auction" ? 5 : i + 1}</small> ${v}</button>`,
     ) +
     `<p>${{ auction: "Build the strongest team. First valid claim received by the server wins.", ttt: "Two play, up to four queue. Match both headers with a footballer. Three in a row wins.", xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Speed adds up to 50 on clues 1–4. Club is a flat 100." }[o.mode]}</p>` +
+    (o.mode === "auction" ? auctionPresets(host) : "") +
     join(fields[o.mode], (k) => {
       const [label, ...values] = inputs[k];
       return `<label class="host-settings ${o.mode === "auction" ? "ra-select" : ""}">${label}<select ${host ? "" : "disabled"} onchange="request('settings',{key:'${k}',value:${typeof values[0] === "number" ? "Number(this.value)" : "this.value"}})">${join(values, (v) => `<option value="${v}" ${v === o[k] ? "selected" : ""}>${labels[v] || v}${["seconds", "interval", "pickSeconds", "turnTime"].includes(k) ? "s" : ""}</option>`)}</select></label>`;

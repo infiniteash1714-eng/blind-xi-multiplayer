@@ -38,9 +38,16 @@ async function main() {
       rooms = [];
     try {
       const [{ port, boot }] = await once(child, "message");
+      const writes = [];
+      child.on("message", (m) => {
+        if (m.persistence !== undefined) writes.push(m.persistence);
+      });
       const metrics = async () => {
         child.send("sample");
-        return (await once(child, "message"))[0];
+        while (true) {
+          const [m] = await once(child, "message");
+          if (m.cpu) return m;
+        }
       };
       let errors = 0,
         leaks = 0,
@@ -143,7 +150,15 @@ async function main() {
           ],
       );
       console.error(size, p95, reconnected);
+      const p99 = samples[0].map(
+        (_, i) =>
+          samples.map((s) => s[i]).sort((a, b) => a - b)[
+            Math.ceil(size * 0.99) - 1
+          ],
+      );
       all.push({
+        p99,
+        writes,
         size,
         rooms: rooms.length,
         boot,

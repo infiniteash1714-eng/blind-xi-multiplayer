@@ -42,7 +42,7 @@ function stats() {
   };
 }
 const count = (m, k) => (m[k] = (m[k] || 0) + 1);
-const results = { seed, cells: {}, modes: {} };
+const results = { seed, bands: {}, cells: {}, modes: {} };
 for (let run = 0; run < +(process.argv[2] || 100000); run++) {
   let f = run;
   function pick(xs) {
@@ -50,6 +50,7 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
     f = Math.floor(f / xs.length);
     return x;
   }
+  const refusal = process.env.PASSIVE_TRIAL === "1";
   const n = pick([2, 3, 4, 5, 6]),
     o = Object.fromEntries(
       Object.entries(a.choices).map(([k, v]) => [k, pick(v)]),
@@ -71,8 +72,53 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
       id,
       style: styles[Math.floor(rng() * styles.length)],
     }));
-    const g = a.start(o, managers, 0, rng, "test"),
+    const g = a.start(
+        o,
+        managers,
+        0,
+        undefined,
+        "test",
+        null,
+        (seed ^ run) >>> 0,
+      ),
       unit = o.budget / g.groups.length;
+    const label = [o.era, o.style, o.penalty, n, o.squadFormat].join("/");
+    const u = (results.bands[label] ??= {
+      games: 0,
+      groups: 0,
+      roles: {},
+      gap: 0,
+      miss: 0,
+      zero: 0,
+      claims: 0,
+      penalties: 0,
+      completions: 0,
+      spent: 0,
+      available: 0,
+      ms: 0,
+      early: [0, 0, 0],
+      late: [0, 0, 0],
+      stars: [0, 0],
+      others: [0, 0],
+      passive: [0, 0],
+    });
+    u.games++;
+    for (const t of g.groups) {
+      const l = (u.roles[t.slot] ??= {
+        count: 0,
+        total: 0,
+        min: 999,
+        depth: 0,
+      });
+      l.count++;
+      l.total += t.gap;
+      l.min = Math.min(l.min, t.gap);
+      l.depth += t.depth;
+      u.groups++;
+      u.gap += t.gap;
+      if (t.gap < t.target) u.miss++;
+      if (!t.gap) u.zero++;
+    }
     let time = 0;
     while (g.phase !== "finished") {
       if (g.round > 100) throw Error("Deadlock");
@@ -87,7 +133,7 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
         if (!a.claim(g, 0, { nonce: "stale", player }, g.start))
           m.invalidAccepted++;
         for (const b of g.board) {
-          if (b.picks.length > g.i) continue;
+          if (b.picks.length > g.i || (refusal && b.id === 0)) continue;
           const threshold = {
             early: 1.56,
             patient: 0.57 + 0.4 * q,
@@ -122,6 +168,24 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
       a.advance(g, time);
     }
     a.validate(g, managers);
+    if (
+      g.board.some((b) =>
+        b.picks.some(
+          (x) => !["Penalty", "Completion", "Claim"].includes(x.kind),
+        ),
+      )
+    )
+      throw Error("Pending purchase");
+    if ((run + 1) % 10000 === 0) console.error("Completed", run + 1);
+    u.ms += time;
+    for (const e of g.history)
+      if (e.sale) {
+        const bucket =
+          e.closed - e.start < a.times[o.pace] * 0.5 ? u.early : u.late;
+        bucket[0]++;
+        bucket[1] += e.sale.cost / unit;
+        bucket[2] += e.sale.value;
+      }
     m.ms += time;
     c.ms += time;
     m.unsold += g.unsold;
@@ -132,12 +196,30 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
       );
     for (const b of ranked) {
       const s = managers[b.id].style;
+      if (refusal && b.id === 0) {
+        m.passiveEntries = (m.passiveEntries || 0) + 1;
+        m.passiveWins =
+          (m.passiveWins || 0) + (leaders.includes(b) ? 1 / leaders.length : 0);
+      }
       m.strategy[s].plays++;
       count(c.plays, s);
       if (leaders.includes(b)) {
         m.strategy[s].wins += 1 / leaders.length;
         c.wins[s] = (c.wins[s] || 0) + 1 / leaders.length;
       }
+      const star = b.picks.some(
+        (x) => x.kind === "Claim" && a.lookup(g, x.id).tier === "Generational",
+      );
+      const share = leaders.includes(b) ? 1 / leaders.length : 0;
+      const bin = star ? u.stars : u.others;
+      bin[0]++;
+      bin[1] += share;
+      if (b.picks.every((x) => x.kind !== "Claim")) {
+        u.passive[0]++;
+        u.passive[1] += share;
+      }
+      u.available += o.budget;
+      u.spent += o.budget - b.cash;
       m.squads++;
       m.budgets += o.budget;
       m.spend += o.budget - b.cash;
@@ -151,6 +233,13 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
         if (ids.has(x.id)) m.duplicates++;
         ids.add(x.id);
         if (!eligible(a.lookup(g, x.id), x.slot)) m.illegal++;
+        u[
+          x.kind === "Claim"
+            ? "claims"
+            : x.kind === "Penalty"
+              ? "penalties"
+              : "completions"
+        ]++;
         m.picks++;
         count(m.prices, x.cost);
         count(m.ratings, x.value);

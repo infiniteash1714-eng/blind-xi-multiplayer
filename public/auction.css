@@ -370,3 +370,208 @@
   max-height: 48px;
   overflow: auto;
 }
+.ra-presets,
+.ra-funds,
+.ra-practice label {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+}
+.ra-presets {
+  flex-wrap: wrap;
+  margin: 16px 0;
+}
+.ra-presets button {
+  font-size: 13px;
+  flex: 1 0 96px;
+}
+.ra-presets button:first-child {
+  border-color: #ffcf58;
+  color: #ffe3a2;
+}
+.ra-practice {
+  margin-top: 18px;
+  background: #152b31;
+  border: 1px solid #34515a;
+  padding: 16px;
+  border-radius: 14px;
+}
+.ra-practice label {
+  margin: 10px auto;
+}
+.ra-practice select {
+  color-scheme: dark;
+  background: #0a191f;
+  color: white;
+  min-width: 110px;
+  border-radius: 8px;
+  padding: 6px;
+}
+.ra-practice button {
+  width: 100%;
+  margin-top: 10px;
+}
+.ra-funds {
+  padding: 10px 0;
+  background: #08191f;
+  border: 1px solid #2b505a;
+  border-radius: 10px;
+  margin-bottom: 12px;
+}
+.ra-funds span {
+  flex: 1;
+  color: #afd0d2;
+  font-size: 11px;
+}
+.ra-funds b {
+  display: block;
+  font-size: 14px;
+  color: white;
+  margin-top: 4px;
+}
+.ra-funds span:nth-child(3) b,
+.ra-stage.affordable #ra-after {
+  color: #85f6c8;
+}
+.ra-stage.affordable #ra-claim {
+  box-shadow: 0 0 20px #ffce5426;
+  outline: 2px solid #ffdc85;
+  outline-offset: 2px;
+}
+.ra-stage.affordable #ra-claim:focus-visible {
+  outline: 3px solid white;
+}
+.ra-tier {
+  display: inline-block;
+  padding: 5px 13px;
+  background: #423720;
+  color: #ffda78;
+  letter-spacing: 0.1em;
+  font-weight: 800;
+  font-size: 11px;
+  text-transform: uppercase;
+  border: 1px solid #8f7940;
+  border-radius: 5px;
+  margin-top: 9px;
+}
+.ra-stage.urgent #ra-time,
+.ra-stage.urgent #ra-price {
+  color: #ffa471;
+}
+.ra-stage.urgent #ra-track {
+  background: #ffa471;
+}
+.ra-stage.urgent .ra-meter {
+  box-shadow: 0 0 12px #ff9e6866;
+}
+.ra-summary,
+.ra-marks {
+  font-size: 13px;
+  color: #d2e3e5;
+  line-height: 1.5;
+}
+.ra-summary p {
+  margin: 4px 0;
+}
+.ra-summary b {
+  color: #85ebcb;
+}
+.ra-marks {
+  border-top: 1px solid #426064;
+  padding: 8px 0;
+  margin-top: 9px;
+  columns: 2;
+  font-size: 12px;
+}
+.ra-history {
+  text-align: left;
+  background: #07181e;
+  padding: 14px;
+  border-radius: 12px;
+}
+.ra-history summary {
+  cursor: pointer;
+  color: #ffd363;
+  font-size: 16px;
+}
+.ra-history article {
+  padding: 12px 0;
+  border-top: 1px solid #37535b;
+}
+.ra-history p {
+  margin: 4px 0;
+}
+#ra-feedback:not(:empty) {
+  font-weight: 800;
+  color: #fff4cd;
+  margin: 8px auto;
+}
+.ra-field {
+  margin-top: 12px;
+}
+.ra details summary {
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ra-art,
+  .ra-win,
+  .ra-tier,
+  #ra-feedback:not(:empty),
+  .ra-sold ~ div {
+    animation: ra-enter 0.24s ease-out;
+  }
+  @keyframes ra-enter {
+    from {
+      opacity: 0.4;
+      transform: translateY(6px);
+    }
+  }
+}
+@media (max-width: 700px) {
+  .ra {
+    padding-bottom: calc(30px + env(safe-area-inset-bottom));
+  }
+  .ra-stage {
+    position: relative;
+  }
+  .ra .ra-head {
+    gap: 4px;
+    padding: 6px 0;
+  }
+  .ra-head > span:last-child {
+    margin-left: auto;
+  }
+  .ra-head button {
+    margin-left: 4px;
+  }
+  .ra .ra-funds {
+    margin: 3px 0 6px;
+    padding: 7px 0;
+    gap: 0;
+  }
+  .ra .ra-funds b {
+    font-size: 12px;
+  }
+  .ra .ra-funds span {
+    font-size: 10px;
+  }
+  .ra-stage h2 {
+    font-size: 24px;
+  }
+  .ra .ra-tier {
+    margin-top: 5px;
+    font-size: 10px;
+  }
+  .ra-stage #ra-claim {
+    min-height: 54px;
+    padding: 12px;
+  }
+  .ra-art .ra-face {
+    height: 112px;
+    width: 98px;
+  }
+  .ra .ra-stage {
+    padding: 10px 13px;
+  }
+}

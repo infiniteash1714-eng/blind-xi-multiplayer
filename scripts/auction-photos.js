@@ -5,13 +5,20 @@ const { key, poolsByEra } = require("../games/auctionData");
 const { players } = require(dir + "/data/tictactoe.json"),
   index = require(dir + "/data/grid-photos/index.json"),
   images = require(dir + "/data/player-images.json");
+const names = new Map();
+for (const row of players) {
+  const k = key(row[1]);
+  if (!names.has(k)) names.set(k, []);
+  names.get(k).push(row);
+}
 const result = {},
   chunks = [],
   offsets = {};
 for (const { id } of Object.values(poolsByEra).flat()) {
-  const matches = players.filter(([i, name]) =>
-    id === "ronaldo-nazario" ? i === "35226" : key(name) === id,
-  );
+  const matches =
+    id === "ronaldo-nazario"
+      ? players.filter((x) => x[0] === "35226")
+      : names.get(id) || [];
   if (matches.length !== 1) continue;
   const i = matches[0][0],
     photo = images[i],

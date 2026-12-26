@@ -104,6 +104,8 @@ function controls() {
       .forEach((x) => (x.disabled = true));
 }
 function readyPanel(host) {
+  if (host && room.options.mode === "auction" && room.players.length === 1)
+    return practicePanel();
   const me = room.players.find((x) => x.id === room.me);
   const online = room.players.filter((x) => x.online).length;
   const waiting = room.players.filter(

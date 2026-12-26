@@ -1,7 +1,7 @@
 from playwright.sync_api import sync_playwright
 import sys,os,json,time
 from pathlib import Path
-out=Path("audit/auction-ui")
+out=Path("audit/auction-v11-ui")
 out.mkdir(exist_ok=True)
 base="http://127.0.0.1:"+os.getenv("PORT","3444")
 with sync_playwright() as pw:
@@ -20,18 +20,18 @@ with sync_playwright() as pw:
   a.goto(base);a.fill('#hostName','Ashwin');snap('hub')
   a.locator('.entry button').first.click()
   a.locator('.mode').filter(has_text='Reverse').click()
-  a.wait_for_selector('select')
+  a.wait_for_selector("select");snap("presets",full=True)
   for label,v in [('Player era','All-Time'),('Drop speed','Rapid')]:
    a.locator('label').filter(has_text=label).locator('select').select_option(v)
-   a.wait_for_timeout(200)
+   a.wait_for_timeout(400)
   snap('settings',full=True)
   b.goto(a.url);b.fill('#joinName','Rivals');b.get_by_text('Join room →').click()
   b.click('.ready');a.wait_for_selector('.start-v2:enabled');snap('ready',b,True)
   a.click('.start-v2');a.wait_for_selector('.ra-win');snap('intro')
   a.wait_for_selector('#ra-claim:enabled');snap('live')
   a.focus('#ra-claim');a.keyboard.press('Enter');a.wait_for_selector('.ra-sold')
+  assert b.locator('.ra-sold').text_content().endswith('Ashwin')
   snap('claim');snap('penalty',b)
-  assert b.locator('.ra-sold').inner_text().endswith('Ashwin')
   a.wait_for_selector('#ra-claim');nonce=a.evaluate('room.game.nonce');a.reload();a.wait_for_selector('#ra-claim')
   assert a.evaluate('room.game.nonce')==nonce
   snap('reconnect')
@@ -52,7 +52,7 @@ with sync_playwright() as pw:
    a.on('dialog',lambda d:d.accept());a.get_by_text('Play Again').click();a.wait_for_selector('#ra-claim')
    a.evaluate("""room.game.board.find(x=>x.id===room.me).cash=room.game.hold+room.game.floor;renderAuction()""")
    snap('budget-fixture')
-   a.evaluate("""room.game.player={name:'Lionel Messi',rating:99,club:'Barcelona',nation:'ARG',pos:'RW',period:'2009-15',secondary:['AM','ST'],photo:{url:'/portraits/3936.jpg',author:'www.realvalladolid.es',license:'CC BY-SA 4.0'}};renderAuction()""")
+   a.evaluate("""room.game.player={tier:"Generational",name:'Lionel Messi',rating:99,club:'Barcelona',nation:'ARG',pos:'RW',period:'2009-15',secondary:['AM','ST'],photo:{url:'/portraits/3936.jpg',author:'www.realvalladolid.es',license:'CC BY-SA 4.0'}};renderAuction()""")
    a.wait_for_timeout(150);snap('portrait-fixture')
    b.evaluate("warn('Lot closed or already sold')");snap('lost-fixture',b)
   print(engine,browser.version,errors,flush=True)

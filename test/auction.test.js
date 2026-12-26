@@ -189,4 +189,35 @@ test("live ready, watch, forged claims, pause, atomic restart and replay", async
     cash,
   );
   assert(!(await send(resumed, "claim", bid)).ok);
+
+  await wait(() => resumed.r.game.phase === "play");
+  const live = resumed.r.game;
+  await stop();
+  await boot();
+  const first = await client(),
+    second = await client();
+  for (const s of [first, second]) assert((await send(s, "resume", auth)).ok);
+  await wait(() => second.r?.game?.phase === "play");
+  assert.equal(second.r.game.nonce, live.nonce);
+  const tagged = {
+    ...auth,
+    match: live.match,
+    manager: resumed.r.me,
+    lot: live.lot,
+    version: live.version,
+    nonce: live.nonce,
+    player: live.player.id,
+    requestId: "one-claim",
+  };
+  assert(!(await send(first, "claim", { ...tagged, lot: 0 })).ok);
+  const acks = await Promise.all(
+    [first, second].map((s) => send(s, "claim", tagged)),
+  );
+  assert(acks.every((x) => x.ok));
+  assert.equal(acks.filter((x) => x.duplicate).length, 1);
+  await wait(() => second.r.game.sale);
+  assert.equal(
+    second.r.game.board.find((b) => b.id === tagged.manager).cash,
+    cash - acks[0].sale.cost,
+  );
 });

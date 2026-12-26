@@ -165,7 +165,29 @@ for (const role of new Set(roles)) {
     );
   }
 }
-const poolsByEra = { Current: current, "All-Time": peak };
+const legacy = { Current: current, "All-Time": peak.slice(0, 132) };
+const poolsByEra = {
+  Current: require("./season")(current, profile),
+  "All-Time": peak,
+};
+for (const pool of Object.values(poolsByEra))
+  for (const p of pool) {
+    p.version = 2;
+    const peers = pool.filter((x) => x.pos === p.pos);
+    const q = peers.filter((x) => x.rating < p.rating).length / peers.length;
+    p.tier =
+      q >= 0.9 && p.rating >= 90
+        ? "Generational"
+        : q >= 0.76
+          ? "Elite"
+          : q >= 0.58
+            ? "World-class"
+            : q >= 0.35
+              ? "Strong"
+              : q >= 0.18
+                ? "Rotation"
+                : "Fallback";
+  }
 for (const pool of Object.values(poolsByEra))
   if (new Set(pool.map((p) => p.id)).size !== pool.length)
     throw Error("Duplicate footballer");
@@ -173,4 +195,4 @@ const eligible = (p, s) =>
   [p.pos, ...p.secondary].some(
     (x) => x === s || group(x) === s || (s === "FLEX" && x !== "GK"),
   );
-module.exports = { roles, quick, eligible, group, poolsByEra, key };
+module.exports = { legacy, roles, quick, eligible, group, poolsByEra, key };

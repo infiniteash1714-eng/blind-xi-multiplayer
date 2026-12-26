@@ -1,0 +1,79 @@
+"""Local live socket journeys. Delay client delivery in one context to exercise recovery."""
+from playwright.sync_api import sync_playwright
+import os,sys
+from pathlib import Path
+out=Path('audit/auction-v11-ui')
+out.mkdir(exist_ok=True)
+base='http://127.0.0.1:'+os.getenv('PORT','3444')
+with sync_playwright() as pw:
+ b=pw.chromium.launch(**(dict(executable_path=os.environ['CHROME'],args=['--disable-gpu']) if 'CHROME' in os.environ else {}))
+ errors=[]
+ def manager():
+  p=b.new_page(viewport=dict(width=390,height=844),has_touch=True,is_mobile=True,reduced_motion="reduce")
+  p.set_default_timeout(18000)
+  p.on('pageerror',lambda e:errors.append(str(e)))
+  return p
+ def until(page,condition):
+  for i in range(140):
+   if page.evaluate(condition):return
+   page.wait_for_timeout(45)
+  raise AssertionError((condition,page.evaluate('indicator')))
+ a=manager()
+ def snap(name,p=a,full=False):
+  assert p.evaluate("document.documentElement.scrollWidth<=innerWidth")
+  p.screenshot(path=out/('practice-'+name+'.jpg'),full_page=full,quality=82)
+ def setup(p):
+  p.goto(base);p.fill('#hostName','North');p.locator('.entry button').first.click()
+  p.locator('.mode').filter(has_text='Reverse').click()
+  p.wait_for_selector('.ra-presets')
+  p.locator('.ra-presets button').last.click()
+  until(p,"room.options.squadFormat==='Quick 5'")
+ setup(a)
+ snap('setup',full=True)
+ if '--smoke' in sys.argv:
+  a.locator('.ra-practice button').click()
+  a.wait_for_selector('#ra-claim')
+  assert a.evaluate('room.game.board.length===3&&room.players.filter(x=>x.ai).length===2')
+  assert not errors,errors
+  b.close();sys.exit()
+ a.locator("label").filter(has_text="Penalty").locator('select').select_option("Disabled")
+ until(a,"room.options.penalty==='Disabled'")
+ a.select_option('#ai-count','1')
+ a.locator('.ra-practice button').click()
+ a.wait_for_selector('#ra-claim:enabled');snap('live')
+ # Let AI and human pass opportunities. Every empty human slot must be completed at full time.
+ x,y=manager(),manager()
+ setup(x)
+ x.locator("label").filter(has_text="Drop speed").locator('select').select_option("Relaxed")
+ until(x,"room.options.pace==='Relaxed'")
+ y.goto(x.url);y.fill('#joinName','South');y.get_by_text('Join room →').click()
+ y.click('.ready');x.click('.start-v2')
+ x.wait_for_selector('#ra-claim:enabled')
+ # Hold ACK and sold frame together, then release only a fresh server sync.
+ x.evaluate("""() => {
+ const original=socket.onevent.bind(socket), ack=socket.onack.bind(socket)
+ socket.onevent=packet=>{if(packet.data[0]!=='room'||!window.hold)original(packet)}
+ socket.onack=packet=>{if(!window.hold)ack(packet)}
+ window.hold=true
+ const emit=socket.emit.bind(socket)
+ socket.emit=(event,...rest)=>{if(event==='auctionSync'){window.hold=false;setTimeout(()=>emit(event,...rest),950);return socket}return emit(event,...rest)}
+ }""")
+ x.tap('#ra-claim');until(x,"indicator.includes('Claim sent')");snap('pending',x)
+ until(x,"indicator.includes('reconciling')");snap('timeout',x)
+ until(x,"room.game.board.find(q=>q.id===room.me).picks.length===1")
+ x.wait_for_selector('#ra-claim:enabled')
+ # Cause a real race by delaying one manager's outbound submission.
+ y.evaluate("""() => {const send=socket.emit.bind(socket);socket.emit=(e,...r)=>{if(e==='claim'){setTimeout(()=>send(e,...r),850);return socket}return send(e,...r)}}""")
+ y.tap('#ra-claim');x.tap('#ra-claim');until(y,"indicator.includes('Outbid')");snap('outbid',y)
+ y.wait_for_selector('#ra-claim');y.locator('.ra-managers button').first.click();snap('comparison',y,True)
+ x.close();y.close()
+ a.wait_for_selector('.ra-history',timeout=175000)
+ assert a.evaluate("room.game.board.find(x=>x.id===room.me).picks.every(p=>p.kind==='Completion')")
+ snap('completion',full=True);a.locator('.ra-history summary').click();snap('timeline',full=True)
+ before=a.evaluate("room.game.match")
+ a.on('dialog',lambda d:d.accept());a.get_by_text('Play Again').click();a.wait_for_selector('#ra-claim')
+ assert a.evaluate("room.game.match")!=before and a.evaluate('room.game.board.every(b=>b.cash===1000&&!b.picks.length)')
+ snap('rematch')
+ assert not errors,errors
+ print('Practice, claims, recovery, replay, rematch passed')
+ b.close()

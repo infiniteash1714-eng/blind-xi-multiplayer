@@ -4,6 +4,7 @@ data/*.json
 !data/players.json
 !data/auctionPhotos.json
 !data/auctionIndex.json
+!data/auctionSeason.json
 data/*.csv
 data/*.tmp
 !data/tictactoe.json

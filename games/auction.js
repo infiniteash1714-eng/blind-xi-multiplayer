@@ -1,5 +1,12 @@
-const { randomUUID } = require("node:crypto");
-const { roles, quick, group, eligible, poolsByEra } = require("./auctionData");
+const { randomUUID, randomInt } = require("node:crypto");
+const {
+  legacy,
+  roles,
+  quick,
+  group,
+  eligible,
+  poolsByEra,
+} = require("./auctionData");
 const choices = {
   era: ["Current", "All-Time"],
   budget: [1000, 500, 750, 1500],
@@ -15,7 +22,60 @@ const maps = Object.fromEntries(
     new Map(p.map((x) => [x.id, x])),
   ]),
 );
-const lookup = (g, id) => maps[g.o.era].get(id);
+const lookup = (g, id) =>
+  g.version === 1
+    ? legacy[g.o.era].find((p) => p.id === id)
+    : maps[g.o.era].get(id);
+function seeded(seed) {
+  return () =>
+    (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+}
+function selectBand(list, slot, n, o, rng) {
+  const points = (p) => p.rating - fit(p, slot);
+  const sorted = list.sort((a, b) => points(b) - points(a));
+  const penalties = o.penalty === "Enabled",
+    hard = o.style === "Competitive";
+  const count = penalties ? (hard ? n - 1 : n) : n + 2;
+  const target = penalties ? (hard ? 7 : 3) : 1;
+  check(sorted.length >= count + n);
+  // Choose a feasible cut by adjusted rating, then sample from both bands.
+  const cap = points(sorted[count - 1]),
+    bottom = points(sorted[sorted.length - n]);
+  const gap = Math.max(0, Math.min(target, cap - bottom));
+  const threshold =
+    hard && penalties
+      ? Math.max(bottom + gap, cap - 3)
+      : Math.max(bottom + gap, points(sorted[Math.floor(sorted.length * 0.4)]));
+  const premium = sorted
+    .filter((p) => points(p) >= Math.min(threshold, cap))
+    .slice(0, sorted.length - n);
+  const draw = shuffle(premium, rng);
+  // A reliable headliner helps even small rooms. No identity is forced.
+  const preferred = draw.filter(
+    (p) => p.confidence !== "limited" && points(p) >= points(sorted[0]) - 3,
+  );
+  const star = preferred[0] || draw[0];
+  const offers = [star, ...draw.filter((p) => p !== star)].slice(0, count);
+  check(offers.length === count);
+  const worst = Math.min(...offers.map(points));
+  const candidates = sorted.filter(
+    (p) => !offers.includes(p) && points(p) <= worst - gap,
+  );
+  check(candidates.length >= n);
+  const width = Math.max(
+    n,
+    Math.ceil(candidates.length * (hard && penalties ? 0.7 : 0.45)),
+  );
+  const band =
+    hard && penalties ? candidates.slice(-width) : candidates.slice(0, width);
+  const reserve = shuffle(band, rng).slice(0, n);
+  return {
+    lots: shuffle(offers, rng).map((p) => p.id),
+    reserve: reserve.map((p) => p.id),
+    gap: worst - Math.max(...reserve.map(points)),
+    target,
+  };
+}
 const mean = (a) => a.reduce((s, x) => s + x, 0) / a.length;
 function shuffle(a, rng) {
   for (let i = a.length - 1; i > 0; i--) {
@@ -53,7 +113,7 @@ function inventory(o, n, rng) {
         to = p.secondary[0];
       if (
         to &&
-        from.length > 2 * n * (p.pos === "CB" ? 2 : 1) &&
+        from.length > (2 * n + 2) * (p.pos === "CB" ? 2 : 1) &&
         rng() < 0.32
       ) {
         from.splice(from.indexOf(p), 1);
@@ -64,28 +124,27 @@ function inventory(o, n, rng) {
   for (const a of Object.values(buckets)) shuffle(a, rng);
   let cb;
   if (full) {
-    cb = buckets.CB.splice(0, Math.floor(buckets.CB.length / 2));
+    cb = [];
+    const rest = [];
+    buckets.CB.sort((a, b) => b.rating - a.rating).forEach((p, i) =>
+      (i % 2 ? cb : rest).push(p),
+    );
+    buckets.CB = rest;
   }
   const groups = slots.map((slot, index) => {
     const list = index === 3 && full ? cb : buckets[slot];
     check(list.length >= 2 * n);
-    const sorted = list.sort(
-      (a, b) => b.rating - fit(b, slot) - a.rating + fit(a, slot),
-    );
-    const top = sorted.slice(0, Math.ceil(list.length / 2));
-    const low = sorted.slice(top.length);
-    const penalty = o.penalty === "Enabled";
-    const count =
-      penalty && o.style === "Competitive"
-        ? n - 1
-        : Math.min(top.length, n + (penalty ? 0 : 2));
-    const lots = shuffle(top, rng).slice(0, count);
-    const reserve = shuffle(low, rng).slice(0, n);
+    const band = selectBand(list, slot, n, o, rng);
     const floor = Math.max(
       1,
       Math.round(
         (o.budget / slots.length) *
-          (slot === "GK" ? 0.26 : slot === "ST" ? 0.36 : 0.33),
+          ((o.penalty === "Disabled"
+            ? 0.56
+            : o.style === "Casual"
+              ? 0.48
+              : 0.42) +
+            (slot === "GK" ? -0.04 : slot === "ST" ? 0.04 : 0)),
       ),
     );
     return {
@@ -93,8 +152,7 @@ function inventory(o, n, rng) {
       slot,
       floor,
       depth: list.length,
-      lots: lots.map((p) => p.id),
-      reserve: reserve.map((p) => p.id),
+      ...band,
       order: shuffle(
         Array.from({ length: n }, (_, i) => i),
         rng,
@@ -103,7 +161,15 @@ function inventory(o, n, rng) {
   });
   return shuffle(groups, rng);
 }
-function start(options, players, now, rng = Math.random, token = randomUUID()) {
+function start(
+  options,
+  players,
+  now,
+  rng,
+  token = randomUUID(),
+  previous = null,
+  seed = randomInt(4294967296),
+) {
   const o = {};
   for (const [k, values] of Object.entries(choices)) {
     o[k] = options[k] ?? values[0];
@@ -111,7 +177,29 @@ function start(options, players, now, rng = Math.random, token = randomUUID()) {
   }
   const n = players.length;
   check(n >= 2 && n <= 6 && new Set(players.map((p) => p.id)).size === n);
-  const groups = inventory(o, n, rng);
+  rng ??= seeded(seed);
+  let groups,
+    draws = 0;
+  for (let attempt = 0; attempt < 10; attempt++) {
+    groups = inventory(o, n, rng);
+    draws++;
+    if (
+      !previous ||
+      previous.o.era !== o.era ||
+      previous.o.squadFormat !== o.squadFormat
+    )
+      break;
+    if (
+      groups.some((t, i) => t.slot !== previous.groups[i].slot) &&
+      groups.some(
+        (t) =>
+          t.lots.join() !==
+          previous.groups.find((x) => x.index === t.index).lots.join(),
+      )
+    )
+      break;
+  }
+
   let sum = 0;
   for (const t of groups.slice().reverse()) {
     t.hold = sum;
@@ -119,7 +207,10 @@ function start(options, players, now, rng = Math.random, token = randomUUID()) {
   }
   check(sum <= o.budget);
   return {
-    version: 1,
+    version: 2,
+    seed,
+    draws,
+    history: [],
     token,
     o,
     groups,
@@ -143,8 +234,8 @@ function open(g, now) {
   const liquidity =
     mean(demand.map((b) => b.cash)) / (unit * (g.groups.length - g.i));
   const factor =
-    1.85 +
-    quality * 0.58 +
+    1.72 +
+    quality * 0.62 +
     (g.board.length / t.depth) * 0.35 +
     Math.min(0.25, liquidity * 0.16);
   g.open = Math.round(unit * factor);
@@ -154,7 +245,16 @@ function open(g, now) {
   g.round++;
   g.nonce = g.token + "-" + g.round;
   g.sale = null;
+  delete g.receipt;
   g.awards = [];
+  if (g.history)
+    g.history.push({
+      lot: g.round,
+      slot: t.slot,
+      id: p.id,
+      open: g.open,
+      start: now,
+    });
 }
 function price(g, now) {
   const floor = current(g).floor;
@@ -196,6 +296,7 @@ function close(g, now, sale) {
   g.sale = sale;
   g.phase = "reveal";
   g.deadline = now + (g.o.pace === "Rapid" ? 1050 : 1800);
+  if (g.history) Object.assign(g.history.at(-1), { closed: now, sale });
   if (!sale) g.unsold++;
   if (g.j + 1 === t.lots.length) {
     for (const k of t.order) {
@@ -207,9 +308,17 @@ function close(g, now, sale) {
             b,
             t.reserve[k],
             t.floor,
-            g.o.penalty === "Enabled" ? "Penalty" : "Completion",
+            g.o.penalty === "Enabled"
+              ? "Penalty"
+              : g.version === 1
+                ? "Completion"
+                : "Held",
           ),
         );
+    }
+    if (g.history) {
+      g.awards = g.awards.filter((x) => x.kind !== "Held");
+      g.history.at(-1).awards = g.awards;
     }
     if (g.awards.length) g.deadline += 900;
   }
@@ -245,6 +354,17 @@ function advance(g, now) {
       g.j = 0;
     }
     if (g.i === g.groups.length) {
+      if (g.history) {
+        g.awards = [];
+        for (const b of g.board)
+          for (const x of b.picks)
+            if (x.kind === "Held") {
+              x.kind = "Completion";
+              x.lot = g.round;
+              g.awards.push(x);
+            }
+        g.history.at(-1).completion = g.awards;
+      }
       g.phase = "finished";
       g.deadline = null;
     } else open(g, now);
@@ -252,6 +372,7 @@ function advance(g, now) {
   return true;
 }
 function score(g, b) {
+  b = { ...b, picks: b.picks.filter((x) => x.kind !== "Held") };
   const lines = {};
   for (const x of b.picks) {
     const k = ["FLEX", "DEF", "MID", "ATT"].includes(x.slot)
@@ -280,13 +401,40 @@ function rank(g) {
 }
 function view(g) {
   const t = current(g),
-    player = t && lookup(g, t.lots[g.j]);
+    player = t && g.phase !== "intro" ? lookup(g, t.lots[g.j]) : undefined;
   const board = rank(g).map((b) => ({
     ...b,
-    picks: b.picks.map((x) => ({ ...x, p: lookup(g, x.id) })),
+    cash:
+      b.cash +
+      b.picks.filter((x) => x.kind === "Held").reduce((s, x) => s + x.cost, 0),
+    locked: b.picks
+      .filter((x) => x.kind === "Held")
+      .reduce((s, x) => s + x.cost, 0),
+    queued: b.picks.filter((x) => x.kind === "Held").map((x) => x.slot),
+    filled: b.picks.length > g.i,
+    picks: b.picks
+      .filter((x) => x.kind !== "Held")
+      .map((x) => ({ ...x, p: lookup(g, x.id) })),
   }));
   const { phase, start, deadline, nonce, open, round, i, j, unsold } = g;
   return {
+    match: g.token,
+    version: g.version,
+    lot: g.round,
+    replay:
+      phase === "finished" && g.history
+        ? {
+            seed: g.seed,
+            draws: g.draws,
+            version: g.version,
+            pool: g.o.era + "-v2",
+            events: g.history.map((e) => ({
+              ...e,
+              name: lookup(g, e.id).name,
+            })),
+            order: g.groups.map((t) => t.order),
+          }
+        : undefined,
     phase,
     start,
     deadline,
@@ -310,7 +458,7 @@ function view(g) {
 }
 function validate(g, players) {
   check(
-    g.version === 1 &&
+    [1, 2].includes(g.version) &&
       ["intro", "play", "reveal", "finished"].includes(g.phase),
   );
   check(
@@ -328,6 +476,21 @@ function validate(g, players) {
     );
     if (g.phase === "play")
       check(g.deadline === g.start + times[g.o.pace] + 900);
+  }
+  if (g.version === 2) {
+    check(Number.isInteger(g.seed) && g.history.length === g.round);
+    g.history.forEach((e, i) =>
+      check(
+        e.lot === i + 1 &&
+          lookup(g, e.id) &&
+          (!e.sale ||
+            g.board.some(
+              (b) =>
+                b.id === e.sale.owner &&
+                b.picks.some((x) => x.id === e.id && x.cost === e.sale.cost),
+            )),
+      ),
+    );
   }
   const slots = g.o.squadFormat === "Full XI" ? roles : quick,
     n = players.length;
@@ -385,7 +548,13 @@ function validate(g, players) {
             ? t.lots.includes(x.id) &&
               (i < g.i ||
                 t.lots.indexOf(x.id) < g.j + (g.phase === "reveal" ? 1 : 0))
-            : t.reserve[k] === x.id &&
+            : x.kind ===
+                (g.o.penalty === "Enabled"
+                  ? "Penalty"
+                  : g.version === 1 || g.phase === "finished"
+                    ? "Completion"
+                    : "Held") &&
+              t.reserve[k] === x.id &&
               x.cost === t.floor &&
               (i < g.i || (g.phase === "reveal" && g.j === t.lots.length - 1))),
       );
@@ -401,7 +570,46 @@ function validate(g, players) {
   });
   return true;
 }
+function practice(g, now) {
+  if (g.phase !== "play" || now >= g.deadline || !g.ai) return false;
+  const t = current(g),
+    player = t.lots[g.j],
+    p = lookup(g, player);
+  const rng = seeded((g.seed + Math.imul(g.round, 1234567)) >>> 0);
+  const unit = g.o.budget / g.groups.length;
+  const candidates = [];
+  for (const b of g.board.slice(1)) {
+    const roll = rng(),
+      delay = 250 + 550 * rng();
+    if (b.picks.length !== g.i) continue;
+    const ratio = b.cash / ((g.groups.length - g.i) * unit);
+    const quality = (p.rating - (g.o.era === "Current" ? 83 : 89)) / 10;
+    const style = g.ai[b.id];
+    const bid = {
+      Patient: 0.65,
+      Balanced: 1,
+      Stars: quality > 0.45 ? 1.55 : 0.7,
+    }[style];
+    const limit = Math.min(
+      b.cash - t.hold,
+      Math.floor(
+        unit *
+          Math.max(0.4, bid + quality * 0.32 + (roll - 0.5) * 0.35) *
+          Math.min(1.4, ratio),
+      ),
+    );
+    const at =
+      g.start +
+      delay +
+      times[g.o.pace] * Math.max(0, (g.open - limit) / (g.open - t.floor));
+    if (now >= at && price(g, now) <= limit) candidates.push({ id: b.id, at });
+  }
+  const winner = candidates.sort((a, b) => a.at - b.at)[0];
+  return !!winner && !claim(g, winner.id, { nonce: g.nonce, player }, now);
+}
 module.exports = {
+  practice,
+  seeded,
   choices,
   start,
   claim,
