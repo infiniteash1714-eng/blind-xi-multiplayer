@@ -149,7 +149,7 @@ function auctionPanel(g) {
      ? `<button class="action" ${room.pauses >= 2 && !room.pause ? "disabled" : ""} onclick="hostAction('${room.pause ? "resume" : "pause"}')">${room.pause ? "Resume" : "Pause"} Auction</button>
  <p>Applies next lot · drop duration</p>
  ${join([10500, 6500, 3500], (ms) => `<button aria-pressed="${ms === (g.nextSpeed || g.fall)}" onclick="hostAction('pace',${ms})">${speedLabel(ms)}</button>`)}
- <form onsubmit="event.preventDefault();hostAction('pace',Math.round(this.elements.seconds.value*1000))"><label>Custom seconds <input type="number" required name="seconds" min="3.5" max="10.5" step=".001" value="${(g.nextSpeed || g.fall) / 1000}"></label><button>Apply</button></form>`
+ <form onsubmit="event.preventDefault();hostAction('pace',Math.round(this.elements.seconds.value*1000))"><label>Custom seconds <input type="number" required data-lot="${esc(g.nonce || "")}" name="seconds" min="3.5" max="10.5" step=".001" value="${(g.nextSpeed || g.fall) / 1000}"></label><button>Apply</button></form>`
      : "Controls return when bidding opens."
  }
  ${join(g.actions || [], (a) => `<small>Lot ${a.lot} · ${a.action} ${a.ms ? speedLabel(a.ms) : ""}</small>`)}

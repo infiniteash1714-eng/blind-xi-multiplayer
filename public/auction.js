@@ -362,6 +362,9 @@ function renderAuction() {
  <div id="ra-price">${money(sale?.cost ?? g.floor)}</div>${decision}<div role="status" id="ra-feedback">${esc(indicator)}</div>
  <p>Group ${g.i + 1}/${slots.length} · Next ${g.next || "results"} · ${o.penalty === "Enabled" ? "Penalty" : "Completion"} ${money(g.floor)}</p>
  <small>First valid claim received by the server wins. Network delay counts.</small><div class="ra-credit">${credits(p)}</div>`;
+  // A room snapshot can arrive while the host is entering a duration.
+  const priorInput = document.querySelector('.ra-tools [name=seconds]');
+  const restoreFocus = priorInput && document.activeElement === priorInput;
   const picks = g.board.flatMap((b) => b.picks).sort((a, b) => b.lot - a.lot);
   document.querySelector("#app").innerHTML = `<div class="ra">
  <div class="ra-head"><b>${room.players.some((x) => x.ai) ? "PRACTICE" : "REVERSE AUCTION"}</b><span>${o.era} / ${o.squadFormat}</span><span>${room.code} ${me ? "" : ' · Spectating <a href="/">Exit</a>'} ${room.hostId === room.me ? '<button onclick="endRoom()">End room</button>' : ""}</span></div>
@@ -370,6 +373,15 @@ function renderAuction() {
  <section class="ra-squad"><h3>${esc(nameOf(team.id))} · Squad</h3>${ledger(g, team, slots, end)}${field(team, slots)}
  ${join(team.picks, (x) => `<div class="ra-row"><span>${x.slot} · ${esc(x.p.name)}<small>${x.kind} · ${x.p.rating} OVR ${x.loss ? "−2 secondary" : "· full fit"}</small></span><b>${money(x.cost)}</b></div>`)}
  <details><summary>Photo credits</summary>${join(team.picks, (x) => (credits(x.p) ? esc(x.p.name) + " · " + credits(x.p) + "<br>" : ""))}</details></section></div></div>`;
+  const seconds = document.querySelector('.ra-tools [name=seconds]');
+  if (
+    seconds && priorInput &&
+    seconds.dataset.lot === priorInput.dataset.lot &&
+    seconds.defaultValue === priorInput.defaultValue
+  ) {
+    seconds.value = priorInput.value;
+    if (restoreFocus) seconds.focus({ preventScroll: true });
+  }
   awardFeed(g, picks);
   tickAuction();
 }

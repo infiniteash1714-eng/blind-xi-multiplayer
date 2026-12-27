@@ -74,9 +74,14 @@ with sync_playwright() as pw:
   h.wait_for_selector('#ra-claim:enabled')
   h.click('.ra-tools summary')
   h.get_by_text('Pause Auction',exact=True).click()
+  until(h,"!!room.pause")
   until(x,"!!room.pause")
   assert x.locator('#ra-claim').is_disabled()
-  h.fill('[name=seconds]','4.5');h.get_by_text('Apply',exact=True).click()
+  h.fill('[name=seconds]','4.5')
+  # A room snapshot can arrive between editing the duration and pressing Apply.
+  h.evaluate("renderAuction()")
+  assert h.input_value('[name=seconds]')=='4.5'
+  h.get_by_text('Apply',exact=True).click()
   until(h,'room.game.nextSpeed===4500')
   snap(h,'controls')
   for p in (h,x,y):
