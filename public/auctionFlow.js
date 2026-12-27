@@ -158,13 +158,16 @@ function auctionPanel(g) {
   }`;
 }
 // Derive notices from committed, visible purchases. Catch up after a missed broadcast.
+let lastMatch, announced
 function awardFeed(g, picks) {
+  if(lastMatch!==g.match){lastMatch=g.match;announced=new Set()}
   const key = "ra-receipts:" + g.match;
   let seen = [];
   try {
-    seen = JSON.parse(sessionStorage.getItem(key) || "[]");
+    const local=JSON.parse(sessionStorage.getItem(key) || "[]")
+    if(Array.isArray(local))seen=local
   } catch {}
-  const fresh = picks.filter((x) => !seen.includes(x.id));
+  const fresh = picks.filter((x) => !announced.has(x.id)&&!seen.includes(x.id));
   if (!fresh.length) return;
   try {
     sessionStorage.setItem(
@@ -172,6 +175,7 @@ function awardFeed(g, picks) {
       JSON.stringify([...seen, ...fresh.map((x) => x.id)]),
     );
   } catch {}
+  for(const x of fresh)announced.add(x.id)
   let feed = document.querySelector("#ra-awards");
   if (!feed) {
     feed = document.createElement("div");

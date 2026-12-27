@@ -81,8 +81,8 @@ async function main() {
       };
       await Promise.all(Array.from({ length: size }, enter));
       for (let i = 0; i < size; i += 6) rooms.push(peers.slice(i, i + 6));
-      await Promise.all(
-        rooms.map(async (group) => {
+      for(let first=0;first<rooms.length;first+=6)await Promise.all(
+        rooms.slice(first,first+6).map(async (group) => {
           const host = group[0];
           const session = async (p, event, d) => {
             const { ok, code, secret } = await p.send(event, d);
@@ -114,6 +114,7 @@ async function main() {
         const result = await p.send(e, d);
         assert(result.ok, e + " " + result.error);
       };
+      console.error(size,"joined")
       const before = await metrics(),
         begin = Date.now();
       const together = (fn) => Promise.all(rooms.map(fn));
@@ -153,6 +154,7 @@ async function main() {
         await wait(() => group.every((p) => p.r.game.revision === 3));
         assert.equal(new Set(group.map((p) => p.r.game.deadline)).size, 1);
       });
+      console.error(size,"controls applied")
       const burst = Date.now();
       await Promise.all(
         peers.map(async (p) => {

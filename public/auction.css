@@ -872,3 +872,8 @@
     }
   }
 }
+.ra-dialog>.ra-row:first-child {gap:4px;flex-wrap:wrap}
+.ra-dialog>.ra-row:first-child strong {white-space:nowrap}
+.ra-dialog>.ra-row:first-child small {font-size:11px;letter-spacing:.04em}
+#ra-awards:has(article:nth-child(3)) {pointer-events:auto;overflow:auto;overscroll-behavior:contain}
+#ra-awards .ra-notice:has(article:nth-child(3)){max-height:none}

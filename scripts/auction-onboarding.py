@@ -5,6 +5,11 @@ import sys,os
 out=Path('/tmp/auction-onboarding')
 out.mkdir(exist_ok=True)
 base='http://127.0.0.1:'+os.getenv('PORT','3444')
+def until(p,expr):
+ for i in range(200):
+  if p.evaluate(expr):return
+  p.wait_for_timeout(50)
+ raise AssertionError(expr)
 with sync_playwright() as pw:
  for engine in sys.argv[1:] or ['chromium','firefox','webkit']:
   b=getattr(pw,engine).launch(**(dict(executable_path=os.environ['CHROME'],args=['--disable-gpu']) if engine=='chromium' and 'CHROME' in os.environ else {}))
@@ -26,20 +31,22 @@ with sync_playwright() as pw:
   h.wait_for_selector(chosen)
   assert h.locator(chosen).count()==1
   h.locator('.ra-presets button').nth(1).press('Enter')
-  h.wait_for_function("room.options.style==='Casual'")
+  until(h,"room.options.style==='Casual'")
   h.locator('.ra-config').filter(has_text='Casual').wait_for()
   h.locator('label').filter(has_text='Drop speed').locator('select').select_option('Normal')
   h.locator('.ra-config').filter(has_text='Custom settings').wait_for()
   assert h.locator(chosen).count()==0
   h.locator('.ra-presets button').last.tap()
-  h.wait_for_function("room.options.pace==='Rapid'")
+  until(h,"room.options.pace==='Rapid'")
   h.reload()
   h.locator('.ra-config').filter(has_text='Rapid selected').wait_for()
   snap(h,'presets')
+  h.locator('label').filter(has_text='Drop speed').locator('select').select_option('Relaxed')
+  until(h,"room.options.pace==='Relaxed'")
   for p,name in [(x,'East'),(y,'West')]:
    p.goto(h.url);p.fill('#joinName',name);p.get_by_text('Join room →').click()
    p.wait_for_selector('.manager-list')
-  h.wait_for_function('room.players.length===3')
+  until(h,'room.players.length===3')
   h.click('.start-v2')
   for p in (h,x,y):p.wait_for_selector('.ra-dialog')
   snap(h,'rules')
@@ -53,7 +60,7 @@ with sync_playwright() as pw:
    p.wait_for_selector('#ra-ready')
    if p==h:assert p.locator('#ra-launch').is_disabled()
    p.check('#ra-ready')
-   p.wait_for_function("room.brief.ready.includes(room.me)")
+   until(p,"room.brief.ready.includes(room.me)")
   y.reload();y.wait_for_selector('#ra-ready:checked')
   h.wait_for_selector('#ra-launch:enabled')
   snap(h,'ready')
@@ -63,10 +70,10 @@ with sync_playwright() as pw:
   h.wait_for_selector('#ra-claim:enabled')
   h.click('.ra-tools summary')
   h.get_by_text('Pause Auction',exact=True).click()
-  x.wait_for_function("!!room.pause")
+  until(x,"!!room.pause")
   assert x.locator('#ra-claim').is_disabled()
   h.fill('[name=seconds]','4.5');h.get_by_text('Apply',exact=True).click()
-  h.wait_for_function('room.game.nextSpeed===4500')
+  until(h,'room.game.nextSpeed===4500')
   snap(h,'controls')
   for p in (h,x,y):
    if p==h:p.click('.ra-tools summary')
@@ -74,9 +81,9 @@ with sync_playwright() as pw:
    box=p.locator('#ra-claim').bounding_box()
    assert box['y']+box['height']<=p.viewport_size['height'],box
   h.click('.ra-tools summary');h.get_by_text('Resume Auction',exact=True).click()
-  h.wait_for_function("!room.pause");h.click('.ra-tools summary')
+  until(h,"!room.pause");h.click('.ra-tools summary')
   h.tap('#ra-claim')
-  x.wait_for_function("room.game.round===2 && room.game.phase==='play'")
+  until(x,"room.game.round===2 && room.game.phase==='play'")
   assert x.evaluate('room.game.fall')==4500
   x.tap('#ra-claim')
   for p in (h,x,y):

@@ -189,6 +189,8 @@ function tickAuction() {
   const g = room.game,
     now = room.pause?.at ?? Date.now() + offset;
   const left = Math.max(0, g.deadline - now);
+  const resume=document.getElementById('autoResume')
+  if(resume&&room.pause)resume.textContent=Math.max(0,Math.ceil((room.pause.until-Date.now()-offset)/1000))
   const price = Math.max(
     g.floor,
     Math.ceil(
@@ -362,7 +364,7 @@ function renderAuction() {
  <small>First valid claim received by the server wins. Network delay counts.</small><div class="ra-credit">${credits(p)}</div>`;
   const picks = g.board.flatMap((b) => b.picks).sort((a, b) => b.lot - a.lot);
   document.querySelector("#app").innerHTML = `<div class="ra">
- <div class="ra-head"><b>${room.players.some((x) => x.ai) ? "PRACTICE" : "REVERSE AUCTION"}</b><span>${o.era} / ${o.squadFormat} / ${speedLabel(g.fall)}</span><span>${room.code} ${me ? "" : ' · Spectating <a href="/">Exit</a>'} ${room.hostId === room.me ? '<button onclick="endRoom()">End room</button>' : ""}</span></div>
+ <div class="ra-head"><b>${room.players.some((x) => x.ai) ? "PRACTICE" : "REVERSE AUCTION"}</b><span>${o.era} / ${o.squadFormat}</span><span>${room.code} ${me ? "" : ' · Spectating <a href="/">Exit</a>'} ${room.hostId === room.me ? '<button onclick="endRoom()">End room</button>' : ""}</span></div>
  ${auctionPanel(g)}<div class="ra-grid"><section class="ra-managers"><h3>${end ? "Standings" : "Managers"}</h3>${buttons}<h3>Sales log</h3>${join(picks.slice(0, 5), (x) => `<div class="ra-row"><span>${esc(x.p.name)}<small>${esc(nameOf(x.owner))} · ${x.kind}</small></span><b>${money(x.cost)}</b></div>`) || "No signings yet"}</section>
  <section class="ra-stage">${stage}</section>
  <section class="ra-squad"><h3>${esc(nameOf(team.id))} · Squad</h3>${ledger(g, team, slots, end)}${field(team, slots)}

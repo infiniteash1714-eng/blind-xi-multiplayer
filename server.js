@@ -194,7 +194,7 @@ function commitAuction(r, ack) {
     });
 }
 function publish(r, cb) {
-  if (r.options?.mode === "auction" && (r.game || r.brief))
+  if (r.options?.mode === "auction")
     return commitAuction(r, () => reply(cb, {}));
   if (r.options?.mode === "ttt") pending ??= setTimeout(flush, 40);
   else save();
@@ -791,6 +791,7 @@ io.on("connection", (socket) => {
     let found = identity(socket, data, cb, true);
     if (!found) return;
     joinSocket(socket, found.room, found.p);
+    if(found.room.options?.mode==='auction')return commitAuction(found.room,()=>reply(cb,{code:found.room.code,secret:found.p.secret}))
     save();
     reply(cb, { code: found.room.code, secret: found.p.secret });
     broadcast(found.room);
@@ -1066,6 +1067,7 @@ io.on("connection", (socket) => {
         flow.cancel(room);
         p.offlineSince = Date.now();
         if (!room.players.some((x) => x.online)) room.emptySince = Date.now();
+        if(room.options?.mode==='auction')return commitAuction(room,()=>{})
         save();
       }
       broadcast(room);
