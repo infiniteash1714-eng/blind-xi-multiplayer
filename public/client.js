@@ -153,6 +153,7 @@ function render() {
     landing();
     return;
   }
+  if (room.brief) return walkthrough();
   if (room.status === "lobby") {
     lobby();
     return;
@@ -263,6 +264,8 @@ socket.on("room", (r) => {
   )
     window.scrollTo(0, 0);
   room = r;
+  if (document.querySelector("#ra-awards")?.dataset.match !== r.game?.match)
+    document.querySelector("#ra-awards")?.remove();
   if (!synced) offset = r.now - Date.now();
   render();
   if (managing)
@@ -385,6 +388,8 @@ function selector(host) {
   );
 }
 function back() {
+  if (room.options.mode === "auction" && room.me === room.hostId)
+    return `<button onclick="request('hub')">← Back to hub</button><button onclick="request('again',{match:'${room.game.match}'})">Play Again</button>`;
   return room.hostId === room.me
     ? `<button onclick="request('hub')">← Back to hub</button><button onclick="startNow(true)">Play Again</button>`
     : "Waiting for host";

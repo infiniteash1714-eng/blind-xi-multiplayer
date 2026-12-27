@@ -1,9 +1,16 @@
 from playwright.sync_api import sync_playwright
 import sys,os,json,time
 from pathlib import Path
-out=Path("audit/auction-v11-ui")
+out=Path("audit/auction-v12-ui")
 out.mkdir(exist_ok=True)
 base="http://127.0.0.1:"+os.getenv("PORT","3444")
+def approve(*people,rematch=False):
+ for p in people:
+  if not rematch:
+   for page in range(1,6):
+    p.click(f'[data-step="{page}"] #ra-next')
+  p.check('#ra-ready')
+ people[0].click('#ra-launch')
 with sync_playwright() as pw:
  for engine in sys.argv[1:] or ["chromium","firefox","webkit"]:
   browser=getattr(pw,engine).launch(**(dict(executable_path=os.environ['CHROME'],args=['--disable-gpu']) if engine=='chromium' and 'CHROME' in os.environ else {}))
@@ -26,8 +33,8 @@ with sync_playwright() as pw:
    a.wait_for_timeout(400)
   snap('settings',full=True)
   b.goto(a.url);b.fill('#joinName','Rivals');b.get_by_text('Join room →').click()
-  b.click('.ready');a.wait_for_selector('.start-v2:enabled');snap('ready',b,True)
-  a.click('.start-v2');a.wait_for_selector('.ra-win');snap('intro')
+  b.wait_for_selector('.manager-list');a.wait_for_selector('.start-v2:enabled')
+  a.click('.start-v2');b.wait_for_selector('.ra-dialog');snap('ready',b,True);approve(a,b);snap('intro')
   a.wait_for_selector('#ra-claim:enabled');snap('live')
   a.focus('#ra-claim');a.keyboard.press('Enter');a.wait_for_selector('.ra-sold')
   assert b.locator('.ra-sold').text_content().endswith('Ashwin')
@@ -49,7 +56,7 @@ with sync_playwright() as pw:
    assert a.evaluate('room.game.board.every(b=>b.picks.length===11)')
    a.locator('.ra-squad').scroll_into_view_if_needed();snap('mobile-pitch')
    a.evaluate('clearInterval(auto)');b.evaluate('clearInterval(auto)')
-   a.on('dialog',lambda d:d.accept());a.get_by_text('Play Again').click();a.wait_for_selector('#ra-claim')
+   a.on('dialog',lambda d:d.accept());a.get_by_text('Play Again').click();approve(a,b,rematch=True);a.wait_for_selector('#ra-claim')
    a.evaluate("""room.game.board.find(x=>x.id===room.me).cash=room.game.hold+room.game.floor;renderAuction()""")
    snap('budget-fixture')
    a.evaluate("""room.game.player={tier:"Generational",name:'Lionel Messi',rating:99,club:'Barcelona',nation:'ARG',pos:'RW',period:'2009-15',secondary:['AM','ST'],photo:{url:'/portraits/3936.jpg',author:'www.realvalladolid.es',license:'CC BY-SA 4.0'}};renderAuction()""")

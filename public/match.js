@@ -90,7 +90,7 @@ function clock(now, left) {
 function controls() {
   const host = room?.hostId === room?.me;
   const active =
-    (room?.options.mode !== "auction" || room.game?.phase === "play") &&
+    room?.options.mode !== "auction" &&
     room?.deadline &&
     room.game?.phase !== "reveal";
   document.querySelector("#matchbar").innerHTML = room
@@ -106,6 +106,10 @@ function controls() {
 function readyPanel(host) {
   if (host && room.options.mode === "auction" && room.players.length === 1)
     return practicePanel();
+  if (room.options.mode === "auction")
+    return host
+      ? `<button class="action start-v2" onclick="request('start')" ${room.players.every((p) => p.online) ? "" : "disabled"}>Start Game</button><p>Everyone reviews the rules before kickoff.</p>`
+      : "Waiting for the host to open How to Play.";
   const me = room.players.find((x) => x.id === room.me);
   const online = room.players.filter((x) => x.online).length;
   const waiting = room.players.filter(

@@ -1,7 +1,7 @@
 name: Reverse Auction
 on:
   push:
-    branches: [feat/reverse-auction-game5]
+    branches: [feat/reverse-auction-game5, feat/reverse-auction-v1.2-onboarding-gameplay-ux]
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -32,18 +32,20 @@ jobs:
           python-version: '3.12'
       - run: |
           python -m pip install playwright
-          python -m playwright install --with-deps chromium
+          python -m playwright install --with-deps chromium firefox webkit
       - name: Private room browser smoke
         run: |
           DATA_DIR="$(mktemp -d)" PORT=3444 node server.js &
           pid=$!
           trap 'kill "$pid"' EXIT
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3444/health
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            python scripts/auction-practice.py
-          else
-            python scripts/auction-practice.py --smoke
-          fi
+          python scripts/auction-practice.py --smoke
+          python scripts/auction-onboarding.py
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: onboarding-captures
+          path: /tmp/auction-onboarding/
   release:
     needs: check
     if: github.event_name == 'workflow_dispatch' && inputs.release

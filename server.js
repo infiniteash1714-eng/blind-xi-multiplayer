@@ -43,6 +43,7 @@ app.get("/auction/:id.webp", (req, res) => {
     .pipe(res);
 });
 const auction = require("./games/auction");
+const flow = require("./games/auctionFlow");
 const seats = (r) =>
   r.game?.bots ? [...r.players, ...r.game.bots] : r.players;
 const rooms = storage.load();
@@ -56,6 +57,7 @@ for (const r of Object.values(rooms)) {
     )
       throw Error("Auction phase mismatch");
   }
+  flow.cancel(r);
   r.emptySince ??= Date.now();
   for (const p of r.players) {
     p.online = false;
@@ -140,6 +142,7 @@ app.get("/names", (_, res) =>
   res.json([...new Set(pools.players.map((p) => p.name))].sort()),
 );
 function hub(r) {
+  delete r.brief;
   r.players.forEach((p) => (p.ready = false));
   r.pause = null;
   r.pauses = 0;
@@ -184,14 +187,14 @@ function commitAuction(r, ack) {
       const batch = auctionQueue;
       auctionQueue = [];
       save();
-      for (const [room, done] of batch) {
-        done();
+      for (const [, done] of batch) done();
+      for (const room of new Set(batch.map(([r]) => r))) {
         if (rooms[room.code] === room) broadcast(room);
       }
     });
 }
 function publish(r, cb) {
-  if (r.options?.mode === "auction" && r.game)
+  if (r.options?.mode === "auction" && (r.game || r.brief))
     return commitAuction(r, () => reply(cb, {}));
   if (r.options?.mode === "ttt") pending ??= setTimeout(flush, 40);
   else save();
@@ -347,6 +350,8 @@ function view(room, viewer, projection) {
   };
   return {
     ...shared,
+    brief: flow.snapshot(room, viewer),
+    presets: options.mode === "auction" ? flow.presets : undefined,
     gridStats: options.mode === "ttt" ? room.gridStats : undefined,
     pause: room.pause || null,
     pauses: room.pauses || 0,
@@ -457,11 +462,18 @@ function autopick(room) {
 }
 setInterval(() => {
   for (const room of Object.values(rooms)) {
+    const wasPaused = room.pause;
     const change = controls.maintain(room, Date.now());
     if (change === "expire") {
       notifyWatchers(room, true);
       delete rooms[room.code];
       save();
+      continue;
+    }
+    if (wasPaused && !room.pause && room.options?.mode === "auction")
+      flow.record(room.game, "auto-resume", wasPaused.until);
+    if (flow.tick(room, Date.now())) {
+      publish(room);
       continue;
     }
     if (change) publish(room);
@@ -486,7 +498,11 @@ setInterval(() => {
 function notifyWatchers(room, ended = false) {
   const key = "watch:" + room.code;
   if (!io.sockets.adapter.rooms.has(key)) return;
-  if (ended || room.options?.mode !== "auction" || !room.game) {
+  if (
+    ended ||
+    room.options?.mode !== "auction" ||
+    (!room.game && !room.brief)
+  ) {
     io.to(key).emit("watchEnded");
     io.in(key).socketsLeave(key);
   } else io.to(key).emit("room", view(room, { id: "spectator", sockets: [] }));
@@ -592,6 +608,25 @@ io.on("connection", (socket) => {
     reply(cb, {});
     socket.emit("room", view(f.room, f.p));
   });
+  for (const [event, fn] of [
+    ["auctionReview", flow.act],
+    ["auctionControl", flow.command],
+  ]) {
+    socket.on(event, (d, cb) => {
+      const f = identity(socket, d, cb);
+      if (!f) return;
+      const { room: r, p } = f;
+      if (
+        !p.sockets.includes(socket.id) ||
+        r.options?.mode !== "auction" ||
+        limited(event + p.id, 30, Date.now())
+      )
+        return error(cb, "Action unavailable");
+      const reason = fn(r, p, d, Date.now());
+      if (reason) return error(cb, reason);
+      publish(r, cb);
+    });
+  }
   socket.on("auctionPreset", (d, cb) => {
     const f = identity(socket, d, cb);
     if (!f) return;
@@ -603,15 +638,9 @@ io.on("connection", (socket) => {
       !["Video", "Casual", "Rapid"].includes(d.preset)
     )
       return error(cb, "Preset unavailable");
-    const casual = d.preset === "Casual",
-      rapid = d.preset === "Rapid";
-    Object.assign(r.options, {
-      budget: 1000,
-      penalty: "Enabled",
-      pace: rapid ? "Rapid" : casual ? "Relaxed" : "Normal",
-      style: casual ? "Casual" : "Competitive",
-      squadFormat: rapid ? "Quick 5" : "Full XI",
-    });
+    if (r.brief?.launch) return error(cb, "Countdown in progress");
+    Object.assign(r.options, flow.presets[d.preset]);
+    flow.reset(r);
     r.players.forEach((x) => (x.ready = false));
     publish(r, cb);
   });
@@ -621,8 +650,9 @@ io.on("connection", (socket) => {
     if (
       socket.data.pid ||
       r?.options?.mode !== "auction" ||
-      !r.game ||
-      r.game.bots
+      (!r.game && !r.brief) ||
+      r.brief?.bots.length ||
+      r.game?.bots
     )
       return error(cb, "Enter a live auction code");
     if (socket.data.watch) socket.leave("watch:" + socket.data.watch);
@@ -735,7 +765,7 @@ io.on("connection", (socket) => {
       room = rooms[code],
       name = clean(data?.name);
     if (!room) return error(cb, "Room not found");
-    if (room.status !== "lobby")
+    if (room.status !== "lobby" || room.brief)
       return error(
         cb,
         "Game already started. Reconnect with your original device/session.",
@@ -781,6 +811,13 @@ io.on("connection", (socket) => {
       if (!found) return;
       const { room: r, p } = found,
         now = Date.now();
+      if (
+        r.options?.mode === "auction" &&
+        ["pause", "resumeClock", "ready"].includes(event)
+      )
+        return error(cb, "Use auction controls");
+      if (r.brief?.launch && event !== "endRoom")
+        return error(cb, "Countdown in progress");
       if (event === "ready") {
         if (r.status !== "lobby" || typeof data.value !== "boolean")
           return error(cb, "Ready in the lobby only");
@@ -844,6 +881,8 @@ io.on("connection", (socket) => {
         const targets = end
           ? r.players
           : r.players.filter((x) => x.id === data.playerId && x !== p);
+        if (!end && r.brief && targets.some((x) => x.online))
+          return error(cb, "Only unavailable managers can be removed");
         if (!targets.length) return error(cb, "Invalid manager");
         for (const x of targets)
           for (const sid of x.sockets) {
@@ -869,6 +908,7 @@ io.on("connection", (socket) => {
         if (r.starters)
           for (const k in r.starters)
             if (k.split(":").includes(id)) delete r.starters[k];
+        flow.reset(r);
         if (r.players.length < 2) hub(r);
         else if (r.game && r.options.mode === "ttt") {
           if (r.game.order.slice(0, 2).includes(id)) hub(r);
@@ -908,6 +948,10 @@ io.on("connection", (socket) => {
         )
           return error(cb, "Invalid setting");
         if (settings(r)[k] !== v) r.players.forEach((x) => (x.ready = false));
+        if (r.brief && settings(r)[k] !== v) {
+          if (k === "mode") delete r.brief;
+          else flow.reset(r);
+        }
         r.options = { ...settings(r), [k]: v };
       }
       publish(r, cb);
@@ -918,55 +962,11 @@ io.on("connection", (socket) => {
       if (!found) return;
       let { room, p } = found;
       if (room.hostId !== p.id) return error(cb, "Host only");
-      if (
-        room.options?.mode === "auction" &&
-        (data.practice || room.game?.bots)
-      ) {
-        if (room.status !== (action === "again" ? "finished" : "lobby"))
-          return error(cb, "Wrong game phase");
-        const count = room.game?.bots?.length ?? data.practice;
-        const style = room.game?.botStyle ?? data.strategy;
-        if (
-          room.players.length !== 1 ||
-          !Number.isInteger(count) ||
-          count < 1 ||
-          count > 5 ||
-          !["Mixed", "Patient", "Balanced", "Stars"].includes(style)
-        )
-          return error(cb, "Practice requires a solo room and 1–5 AI managers");
-        const bots = Array.from({ length: count }, (_, i) => ({
-          id: crypto.randomUUID(),
-          name:
-            "AI " +
-            (i + 1) +
-            " · " +
-            (style === "Mixed"
-              ? ["Balanced", "Stars", "Patient"][i % 3]
-              : style),
-          online: true,
-          ai:
-            style === "Mixed" ? ["Balanced", "Stars", "Patient"][i % 3] : style,
-        }));
-        try {
-          const game = auction.start(
-            room.options,
-            [p, ...bots],
-            Date.now(),
-            undefined,
-            undefined,
-            room.game,
-          );
-          game.ai = Object.fromEntries(bots.map((b) => [b.id, b.ai]));
-          game.bots = bots;
-          game.botStyle = style;
-          hub(room);
-          room.game = game;
-          room.status = "playing";
-          room.deadline = game.deadline;
-          return publish(room, cb);
-        } catch (e) {
-          return error(cb, e.message);
-        }
+      if (room.options?.mode === "auction") {
+        room.options = settings(room);
+        const reason = flow.begin(room, data, action === "again");
+        if (reason) return error(cb, reason);
+        return publish(room, cb);
       }
       if (room.status !== (action === "again" ? "finished" : "lobby"))
         return error(cb, "Wrong game phase");
@@ -1063,6 +1063,7 @@ io.on("connection", (socket) => {
       p.online = p.sockets.length > 0;
       if (!p.online) {
         p.ready = false;
+        flow.cancel(room);
         p.offlineSince = Date.now();
         if (!room.players.some((x) => x.online)) room.emptySince = Date.now();
         save();
