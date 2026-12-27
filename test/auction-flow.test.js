@@ -99,3 +99,48 @@ test("Seeded XI scheduler separates the two CB groups without separating their o
     );
   }
 });
+test("Settings reset confirmation, host loss cancels countdown and transfers authority",()=>{
+ const r=structuredClone(room())
+ const [host,second]=r.players
+ const id=r.brief.id
+ for(const p of r.players){
+  for(let page=2;page<=6;page++)assert(!flow.act(r,p,{id,action:'page',page},1))
+  assert(!flow.act(r,p,{id,action:'ready',value:true},1))
+ }
+ const spectator=flow.snapshot(r,{id:'spectator'})
+ assert.equal(spectator.page,undefined)
+ assert.equal(spectator.ready.length,3)
+ assert(!flow.act(r,host,{id,action:'launch'},100))
+ host.online=false;host.offlineSince=101
+ assert(flow.tick(r,3101))
+ assert(!r.game&&!r.brief.launch)
+ assert(require('../controls').maintain(r,60102))
+ assert.equal(r.hostId,second.id)
+ host.online=true
+ assert(flow.act(r,host,{id:r.brief.id,action:'launch'},60103))
+ r.options.budget=500
+ flow.reset(r)
+ assert.equal(flow.snapshot(r,second).ready.length,0)
+ assert(flow.act(r,second,{id,action:'ready',value:true},60104))
+ assert(!flow.act(r,second,{id:r.brief.id,action:'edit'},60105))
+ assert(!flow.tick(r,70000))
+})
+test('Speed and claim ordering, replay actions and unique award projection',()=>{
+ for(const first of ['pace','claim']){
+ const r=room(),g=launch(r)
+ const cmd={action:'pace',match:g.token,nonce:g.nonce,revision:0,ms:3500}
+ const now=g.start+100
+ const before=a.price(g,now)
+ if(first==='pace')assert(!flow.command(r,people[0],cmd,now))
+ assert(!a.claim(g,people[0].id,{player:a.current(g).lots[g.j],nonce:g.nonce},now))
+ assert.equal(g.sale.cost,before)
+ assert(flow.command(r,people[0],cmd,now))
+ a.advance(g,g.deadline)
+ assert.equal(a.view(g).fall,first==='pace'?3500:6500)
+ assert(flow.command(r,people[0],cmd,g.start))
+ while(g.phase!=='finished')a.advance(g,g.deadline)
+ const replay=a.view(g).replay
+ assert.equal(replay.actions?.length||0,first==='pace'?1:0)
+ assert.equal(replay.events[0].sale.cost,before)
+ }
+})

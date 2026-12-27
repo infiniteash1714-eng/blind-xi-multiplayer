@@ -40,7 +40,11 @@ with sync_playwright() as pw:
   until(h,"room.options.pace==='Rapid'")
   h.reload()
   h.locator('.ra-config').filter(has_text='Rapid selected').wait_for()
-  snap(h,'presets')
+  for w in [375,1440]:
+   h.set_viewport_size({'width':w,'height':667 if w==375 else 900})
+   h.locator('.ra-presets').scroll_into_view_if_needed()
+   assert h.evaluate("Array.from(document.querySelectorAll('.ra-presets button')).every(b=>b.scrollWidth<=b.clientWidth+1)")
+   snap(h,'presets'+str(w))
   h.locator('label').filter(has_text='Drop speed').locator('select').select_option('Relaxed')
   until(h,"room.options.pace==='Relaxed'")
   for p,name in [(x,'East'),(y,'West')]:

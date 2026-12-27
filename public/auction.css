@@ -877,3 +877,7 @@
 .ra-dialog>.ra-row:first-child small {font-size:11px;letter-spacing:.04em}
 #ra-awards:has(article:nth-child(3)) {pointer-events:auto;overflow:auto;overscroll-behavior:contain}
 #ra-awards .ra-notice:has(article:nth-child(3)){max-height:none}
+.lobby-v2 .ra-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.lobby-v2 .ra-presets button{display:grid;grid-template-rows:auto 1fr auto;align-items:start;justify-content:stretch;gap:5px;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.lobby-v2 .ra-presets button small,.lobby-v2 .ra-config {margin:0;letter-spacing:normal;text-transform:none;line-height:1.45;font-weight:500;font-size:13px}
+.lobby-v2 .ra-presets button small:last-child {color:#86dcca}
