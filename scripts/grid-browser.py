@@ -32,6 +32,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     a.set_viewport_size(dict(width=w,height=h))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll(".criterion")].every(e=>e.scrollWidth<=e.clientWidth)'),w
    a.set_viewport_size(dict(width=390,height=844))
+   if os.getenv('GRID_SCREEN'): a.screenshot(path=os.getenv('GRID_SCREEN')+engine+'-live.png')
    a.click('text=Pause ·')
    a.get_by_role('button',name='Resume',exact=True).click()
    a.get_by_role("button",name="Resume",exact=True).wait_for(state="hidden")

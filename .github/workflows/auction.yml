@@ -1,9 +1,9 @@
-name: Reverse Auction
+name: Footy Rumble
 on:
   push:
-    branches: [feat/reverse-auction-game5, feat/reverse-auction-v1.2-onboarding-gameplay-ux]
+    branches: [feat/reverse-auction-game5, feat/reverse-auction-v1.2-onboarding-gameplay-ux, feat/footy-rumble-phase1-engineering-foundation, feat/footy-rumble-phase2-design-revolution]
   pull_request:
-    branches: [main]
+    branches: [main, feat/footy-rumble-phase1-engineering-foundation]
   workflow_dispatch:
     inputs:
       release:
@@ -41,6 +41,9 @@ jobs:
           curl --retry 10 --retry-connrefused -fsS http://127.0.0.1:3444/health
           python scripts/auction-practice.py --smoke
           python scripts/auction-onboarding.py
+          export CAPTURES=/tmp/auction-onboarding
+          python scripts/hub-browser.py
+          GRID_SCREEN=/tmp/auction-onboarding/grid- python scripts/grid-browser.py chromium
       - uses: actions/upload-artifact@v4
         if: always()
         with:

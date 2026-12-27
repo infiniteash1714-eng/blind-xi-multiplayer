@@ -101,6 +101,28 @@ function gridArena() {
     esc(nameOf(id)) +
     (id === room.me ? " (you)" : "") +
     (room.players.find((p) => p.id === id)?.online ? "" : " · offline");
+  const count = (id) => g.board.filter((c) => c?.owner === id).length;
+  const score = g.order
+    .slice(0, 2)
+    .map(count)
+    .sort((a, b) => b - a)
+    .join("–");
+  const reason = g.line
+    ? "three in a row"
+    : g.misses >= 12
+      ? "12 consecutive misses" +
+        (g.events?.at(-1)?.type === "timeout" ? " (last turn timed out)" : "")
+      : g.board.every(Boolean)
+        ? "full-board majority"
+        : "no eligible moves left";
+  const verdict = end
+    ? (s?.done ? manager(s.winner) + " wins the series · " : "") +
+      (g.winner ? (s?.done ? "Board" : manager(g.winner) + " wins") : "Draw") +
+      " " +
+      score +
+      " — " +
+      reason
+    : "";
   const header = (s, i) => {
     const badge = g.badges[i],
       lit =
@@ -141,7 +163,7 @@ function gridArena() {
      : ""
  }</div>
  <div class="duel">${join(g.order.slice(0, 2), (id, i) => `<div class="${i ? "O" : "X"} ${!end && i === g.turn ? "current" : ""}">${i ? "O" : "X"} · ${manager(id)} <b>${g.board.filter((x) => x?.owner === id).length}</b></div>`)}</div>
- <div class="timer-pill" role="status">${end ? (s?.done ? manager(s.winner) + " wins the series!" : g.winner ? manager(g.winner) + " wins!" : "Draw") : room.pause ? "Paused" : mine ? "Your turn" : manager(g.order[g.turn]) + " to play"} <b id="pick-clock"></b></div>
+ <div class="timer-pill" role="status">${end ? verdict : room.pause ? "Paused" : mine ? "Your turn" : manager(g.order[g.turn]) + " to play"} <b id="pick-clock"></b></div>
  <div class="matrix"><div class="criterion corner">${g.board.filter((x) => !x).length} open</div>${join(g.cols, (c, i) => header(c, i + 3))}${matrix}</div>
  <p role="status" class="${g.feedback && !g.feedback.endsWith("!") ? "miss" : ""}">${esc(g.feedback || "Match both teams · countries mean international caps")}${!end && g.misses >= 8 ? "<br>" + (12 - g.misses) + " misses until the square count decides" : ""}</p>
  <div class="standby">${next ? "Next challenger · " + manager(next) : "Queue · No challenger online"}${queue.length ? "<br>Watching · " + queue.map(manager).join(" → ") : ""}<br>Streak · ${(end && (!s || s.done) ? g.winner : g.lastWinner) ? manager(end && (!s || s.done) ? g.winner : g.lastWinner) + " " + (end ? g.streak : g.prior) : "0"} / 3</div>

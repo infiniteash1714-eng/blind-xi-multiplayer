@@ -23,7 +23,9 @@ app.use(
 );
 app.get("/grid-photo/:id/:version", require("./games/gridPhotos").send);
 app.use(express.static(path.join(__dirname, "public")));
-app.get("/health", (_, res) => res.json({ ok: true }));
+app.get("/health", (_, res) =>
+  res.status(failed ? 503 : 200).json({ ok: !failed }),
+);
 const store = process.env.DATA_DIR || path.join(__dirname, "data");
 
 const controls = require("./controls");
@@ -47,6 +49,7 @@ const flow = require("./games/auctionFlow");
 const seats = (r) =>
   r.game?.bots ? [...r.players, ...r.game.bots] : r.players;
 const rooms = storage.load();
+let failed = false;
 for (const r of Object.values(rooms)) {
   if (r.options?.mode === "auction" && r.game) {
     auction.validate(r.game, seats(r));
@@ -57,6 +60,7 @@ for (const r of Object.values(rooms)) {
     )
       throw Error("Auction phase mismatch");
   }
+  if (r.status !== "lobby") r.generation ??= crypto.randomUUID();
   flow.cancel(r);
   r.emptySince ??= Date.now();
   for (const p of r.players) {
@@ -142,6 +146,7 @@ app.get("/names", (_, res) =>
   res.json([...new Set(pools.players.map((p) => p.name))].sort()),
 );
 function hub(r) {
+  delete r.generation;
   delete r.brief;
   r.players.forEach((p) => (p.ready = false));
   r.pause = null;
@@ -165,43 +170,30 @@ function step(r, now) {
     }
   }
 }
-let pending;
+// One atomic replacement per event-loop batch. Never acknowledge a failed batch.
+let queue = [];
 function flush() {
-  if (pending) {
-    clearTimeout(pending);
-    pending = null;
-    save();
-  }
+  const batch = queue;
+  queue = [];
+  if (!batch.length) return;
+  save();
+  for (const [, done] of batch) done();
+  if (!failed)
+    for (const r of new Set(batch.map(([r]) => r)))
+      if (rooms[r.code] === r) broadcast(r);
 }
-for (const signal of ["SIGINT", "SIGTERM"])
-  process.once(signal, () => {
-    flush();
-    process.exit(0);
-  });
-// Coalesce same-turn auction writes. A claim acknowledgement follows the atomic rename.
-let auctionQueue = [];
-function commitAuction(r, ack) {
-  auctionQueue.push([r, ack]);
-  if (auctionQueue.length === 1)
-    setImmediate(() => {
-      const batch = auctionQueue;
-      auctionQueue = [];
-      save();
-      for (const [, done] of batch) done();
-      for (const room of new Set(batch.map(([r]) => r))) {
-        if (rooms[room.code] === room) broadcast(room);
-      }
-    });
+function commitRoom(r, done) {
+  queue.push([r, done]);
+  if (queue.length === 1) setImmediate(flush);
 }
 function publish(r, cb) {
-  if (r.options?.mode === "auction")
-    return commitAuction(r, () => reply(cb, {}));
-  if (r.options?.mode === "ttt") pending ??= setTimeout(flush, 40);
-  else save();
-  reply(cb, {});
-  broadcast(r);
+  commitRoom(r, () => reply(cb, {}));
 }
-
+for (const signal of ["SIGTERM", "SIGINT"])
+  process.once(signal, () => {
+    flush();
+    process.exit(failed ? 1 : 0);
+  });
 const clean = (s) =>
   (typeof s === "string" ? s : "")
     .trim()
@@ -210,7 +202,15 @@ const clean = (s) =>
     .trim();
 const save = () => {
   const begin = performance.now();
-  storage.save(rooms);
+  if (failed) return;
+  try {
+    storage.save(rooms);
+  } catch (err) {
+    failed = true;
+    console.error("Room storage unavailable", err.code);
+    io.emit("storageUnavailable");
+    return;
+  }
   if (process.env.RA_CHILD && process.send)
     process.send({ persistence: performance.now() - begin });
   if (process.send && process.env.GRID_BENCH)
@@ -223,7 +223,9 @@ const save = () => {
 const error = (cb, msg) =>
   typeof cb === "function" && cb({ ok: false, error: msg });
 const reply = (cb, payload) =>
-  typeof cb === "function" && cb({ ok: true, ...payload });
+  failed
+    ? error(cb, "Storage unavailable")
+    : typeof cb === "function" && cb({ ok: true, ...payload });
 function newCode() {
   let code;
   do {
@@ -358,6 +360,7 @@ function view(room, viewer, projection) {
     multiple: viewer.sockets.length > 1,
     hostAway: !room.players.find((p) => p.id === room.hostId).online,
 
+    generation: room.generation,
     code: room.code,
     status: room.status,
     hostId: room.hostId,
@@ -461,6 +464,7 @@ function autopick(room) {
   broadcast(room);
 }
 setInterval(() => {
+  if (failed) return;
   for (const room of Object.values(rooms)) {
     const wasPaused = room.pause;
     const change = controls.maintain(room, Date.now());
@@ -508,6 +512,7 @@ function notifyWatchers(room, ended = false) {
   } else io.to(key).emit("room", view(room, { id: "spectator", sockets: [] }));
 }
 function broadcast(room) {
+  if (failed) return;
   notifyWatchers(room);
   const projection =
     room.options?.mode === "auction" && room.game
@@ -565,6 +570,7 @@ setInterval(() => {
 const claimTimes = new WeakMap();
 io.on("connection", (socket) => {
   socket.use(([event, data, cb, ...extra], next) => {
+    if (failed) return error(cb, "Storage unavailable");
     if (
       !data ||
       typeof data !== "object" ||
@@ -728,7 +734,7 @@ io.on("connection", (socket) => {
     r.deadline = r.game.deadline;
     const sale = r.game.sale;
     g.receipt = data.requestId;
-    commitAuction(r, () => reply(cb, { sale, requestId: data.requestId }));
+    commitRoom(r, () => reply(cb, { sale, requestId: data.requestId }));
   });
   socket.on("sync", (_, cb) => reply(cb, { now: Date.now() }));
   socket.on("create", (data, cb) => {
@@ -753,9 +759,7 @@ io.on("connection", (socket) => {
     };
     rooms[code] = room;
     joinSocket(socket, room, p);
-    save();
-    reply(cb, { code, secret: p.secret });
-    broadcast(room);
+    commitRoom(room, () => reply(cb, { code, secret: p.secret }));
   });
   socket.on("join", (data, cb) => {
     if (socket.data.pid) return error(cb, "Already in a room");
@@ -783,18 +787,15 @@ io.on("connection", (socket) => {
     };
     room.players.push(p);
     joinSocket(socket, room, p);
-    save();
-    reply(cb, { code, secret: p.secret });
-    broadcast(room);
+    commitRoom(room, () => reply(cb, { code, secret: p.secret }));
   });
   socket.on("resume", (data, cb) => {
     let found = identity(socket, data, cb, true);
     if (!found) return;
     joinSocket(socket, found.room, found.p);
-    if(found.room.options?.mode==='auction')return commitAuction(found.room,()=>reply(cb,{code:found.room.code,secret:found.p.secret}))
-    save();
-    reply(cb, { code: found.room.code, secret: found.p.secret });
-    broadcast(found.room);
+    return commitRoom(found.room, () =>
+      reply(cb, { code: found.room.code, secret: found.p.secret }),
+    );
   });
   for (const event of [
     "ready",
@@ -822,6 +823,7 @@ io.on("connection", (socket) => {
       if (event === "ready") {
         if (r.status !== "lobby" || typeof data.value !== "boolean")
           return error(cb, "Ready in the lobby only");
+        if (!!p.ready === data.value) return reply(cb, {});
         p.ready = data.value;
         return publish(r, cb);
       }
@@ -930,13 +932,21 @@ io.on("connection", (socket) => {
             if (r.game.board.filter((x) => x.lives).length <= 1) {
               if (!r.game.board.some((x) => x.lives)) hub(r);
               else {
+                if (r.game.phase === "play") {
+                  // A removal can settle survival without scoring an unfinished comparison.
+                  const g = r.game;
+                  g.correct = Number(
+                    g.values[1] > g.values[0] === (g.direction === "HIGHER"),
+                  );
+                  g.walkover = true;
+                }
                 r.status = "finished";
                 r.game.phase = "finished";
                 r.deadline = r.game.deadline = null;
               }
             }
           }
-          step(r, now);
+          if (r.game) step(r, now);
         }
       } else {
         const k = event === "timer" ? "pickSeconds" : data.key,
@@ -948,6 +958,7 @@ io.on("connection", (socket) => {
           !choices[k].includes(v)
         )
           return error(cb, "Invalid setting");
+        if (settings(r)[k] === v && r.options) return reply(cb, {});
         if (settings(r)[k] !== v) r.players.forEach((x) => (x.ready = false));
         if (r.brief && settings(r)[k] !== v) {
           if (k === "mode") delete r.brief;
@@ -977,6 +988,12 @@ io.on("connection", (socket) => {
         data.board !== room.game.id
       )
         return error(cb, "This result is out of date");
+      if (
+        action === "again" &&
+        room.options?.mode !== "ttt" &&
+        data.generation !== room.generation
+      )
+        return error(cb, "Stale result");
       if (room.players.filter((x) => x.online).length < 2)
         return error(cb, "Two online managers required");
       if (
@@ -1000,6 +1017,7 @@ io.on("connection", (socket) => {
             data.rotate === true,
           );
           hub(room);
+          room.generation = crypto.randomUUID();
           room.game = game;
         } catch (e) {
           return error(cb, e.message);
@@ -1010,6 +1028,7 @@ io.on("connection", (socket) => {
       }
       const rounds = generate(room.players);
       hub(room);
+      room.generation = crypto.randomUUID();
       room.rounds = rounds;
       room.status = "draft";
       room.index = 0;
@@ -1057,6 +1076,7 @@ io.on("connection", (socket) => {
     broadcast(room);
   });
   socket.on("disconnect", () => {
+    if (failed) return;
     let room = rooms[socket.data.room],
       p = room?.players.find((x) => x.id === socket.data.pid);
     if (p) {
@@ -1067,8 +1087,7 @@ io.on("connection", (socket) => {
         flow.cancel(room);
         p.offlineSince = Date.now();
         if (!room.players.some((x) => x.online)) room.emptySince = Date.now();
-        if(room.options?.mode==='auction')return commitAuction(room,()=>{})
-        save();
+        return publish(room);
       }
       broadcast(room);
     }

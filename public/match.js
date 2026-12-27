@@ -100,7 +100,9 @@ function controls() {
     : "";
   if (room?.pause)
     document
-      .querySelectorAll(".stat-card,.versus,#guess,.arena form button")
+      .querySelectorAll(
+        ".stat-card,.versus,#guess,.arena form button,.next-btn,#suggest button",
+      )
       .forEach((x) => (x.disabled = true));
 }
 function readyPanel(host) {
@@ -128,7 +130,10 @@ function startNow(again) {
         " Offline managers stay in play and may time out.",
     )
   )
-    request(again ? "again" : "start", { override: true });
+    request(again ? "again" : "start", {
+      override: true,
+      generation: room.generation,
+    });
 }
 function guide(host) {
   if (room.options.mode === "auction") return auctionGuide(room.options);

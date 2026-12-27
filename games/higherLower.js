@@ -134,8 +134,9 @@ function view(g, id) {
   const result = {
     round,
     phase,
-    outcome:
-      phase === "play"
+    outcome: g.walkover
+      ? "Round cancelled"
+      : phase === "play"
         ? undefined
         : !g.answers[id]
           ? g.board.find((p) => p.id === id)?.out < round
@@ -166,8 +167,9 @@ function view(g, id) {
     board: g.board
       .map((p) => ({
         ...p,
-        outcome:
-          phase === "play" || p.out < round
+        outcome: g.walkover
+          ? "Round cancelled"
+          : phase === "play" || p.out < round
             ? undefined
             : !g.answers[p.id]
               ? "Timeout"

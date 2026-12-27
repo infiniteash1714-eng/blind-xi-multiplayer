@@ -14,3 +14,4 @@ data/*.tmp
 !data/careers.json
 !data/grid-evidence.json
 !data/grid-photos/index.json
+data/rooms.json.rejected-*
