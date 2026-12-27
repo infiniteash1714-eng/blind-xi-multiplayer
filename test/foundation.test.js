@@ -161,9 +161,20 @@ test("O starts and wins a 5–4 majority without a line. Timeout ties and leads 
     );
   };
   const g = game();
-  for (const cell of [0, 1, 2, 4, 3, 5, 7, 6, 8]) play(g, cell);
+  for (const cell of [0, 1, 2, 5, 3, 6, 4, 8, 7]) play(g, cell);
   assert.equal(g.winner, g.order[1]);
   assert(!g.line);
+  const restored = JSON.parse(JSON.stringify(g));
+  const r = {
+    game: restored,
+    players: members,
+    status: "finished",
+    deadline: null,
+    options: { mode: "ttt", difficulty: "Standard" },
+  };
+  assert(t.validSnapshot(r));
+  restored.winner = g.order[0];
+  assert(!t.validSnapshot(r));
   assert.match(g.reason, /Full board/);
   const v = t.view(JSON.parse(JSON.stringify(g)));
   assert.equal(v.events.filter((e) => e.actor === v.winner).length, 5);

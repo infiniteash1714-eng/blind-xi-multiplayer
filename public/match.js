@@ -72,7 +72,7 @@ function clock(now, left) {
   );
   const urgent = left <= 5 && phase !== "reveal" && !room.pause;
   el.parentElement.classList.toggle("last-five", urgent);
-  if (room.pause)
+  if (room.pause && document.querySelector("#autoResume"))
     document.querySelector("#autoResume").textContent = Math.max(
       0,
       Math.ceil((room.pause.until - Date.now() - offset) / 1000),

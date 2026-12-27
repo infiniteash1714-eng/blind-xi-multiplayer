@@ -84,6 +84,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
      p.reload()
      p.wait_for_selector('.matrix strong')
    a.wait_for_selector('.won')
+   assert "three in a row" in a.locator(".timer-pill").first.inner_text().lower()
    if os.getenv('GRID_SCREEN'): a.screenshot(path=os.getenv('GRID_SCREEN')+engine+'.png',timeout=10000)
    assert a.locator('.won').count()==3 and not errors,errors
    a.locator('.matrix button').first.click()

@@ -40,7 +40,7 @@ Serve the entire public directory including match.js and match.css. render.yaml 
 
 See [audit notes and reproduction commands](audit/README.md). Higher / Lower now draws from one to five candidates, increasing every two rounds. Immediate player and metric repeats are avoided when possible. Results lock before a host can remove the winner. Managers eliminated on the same round share rank. The final survivors all losing their last life together is a draw. Kicks are administrative removals and do not cost the remaining managers a life.
 
-Club solves always earn exactly 100. The importer treats out-of-range percentages and unknown playing time as missing. Render Free has ephemeral storage and cannot guarantee room recovery after a restart.
+Club solves always earn exactly 100. The importer treats out-of-range percentages and unknown playing time as missing. [Render Free](https://render.com/docs/free) has ephemeral storage and cannot guarantee room recovery after a restart.
 
 ## Running a v2.1 match night
 
@@ -62,7 +62,7 @@ Higher / Lower accuracy counts expired rounds as misses. A correct answer increa
 
 ## Storage and operations
 
-The JSON adapter in storage.js saves a private temporary file then renames it over the snapshot. Game 04 coalesces publish writes for up to 40 ms and acknowledges before that flush. One process owns the store. A complete temporary snapshot is recoverable when the main file is absent. A corrupt main file stops startup. Preserve both files privately, restore a verified backup and restart. Never put room snapshots in source control or expose them under public. The current adapter uses synchronous full snapshots. It is intended for small private rooms. There is no managed database provisioned.
+The JSON adapter in storage.js saves a private temporary file then renames it over the snapshot. Same-turn publishes share a snapshot. Mutation success follows atomic replacement. This covers a process restart with intact storage, without guaranteeing survival of a power loss or disk replacement. A failed write stops play and returns HTTP 503 on /health. Restore disk access, verify the snapshot and restart. One process owns the store. A complete temporary snapshot is recoverable when the main file is absent. Unreadable JSON stops startup. Individual malformed rooms are excluded and copied into a private rooms.json.rejected-* file. Treat those files as credentials and remove them after recovery. Preserve both files privately, restore a verified backup and restart. Never put room snapshots in source control or expose them under public. The current adapter uses synchronous full snapshots. It is intended for small private rooms. There is no managed database provisioned.
 
 For durable hosting, first mount persistent storage at DATA_DIR or replace the adapter with a PostgreSQL repository. For PostgreSQL, drain games and back up the JSON privately. Use one row per code with a version, JSONB state and expiry timestamp. Import and validate each room, protect bearer secrets at rest, and make event handlers await transactions before acknowledgement. Serialize writes per room and use version checks. Rehearse restart, pause recovery, expiry and rollback on an isolated instance. Keep a single clock owner until distributed locking and broadcast routing have been tested. Switch only during a maintenance window. Retain the backup for rollback.
 

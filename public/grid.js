@@ -101,6 +101,7 @@ function gridArena() {
     esc(nameOf(id)) +
     (id === room.me ? " (you)" : "") +
     (room.players.find((p) => p.id === id)?.online ? "" : " · offline");
+  const s = g.series;
   const count = (id) => g.board.filter((c) => c?.owner === id).length;
   const score = g.order
     .slice(0, 2)
@@ -117,9 +118,12 @@ function gridArena() {
         : "no eligible moves left";
   const verdict = end
     ? (s?.done ? manager(s.winner) + " wins the series · " : "") +
-      (g.winner ? (s?.done ? "Board" : manager(g.winner) + " wins") : "Draw") +
-      " " +
-      score +
+      (g.winner
+        ? s?.done
+          ? "Deciding board"
+          : manager(g.winner) + " wins"
+        : "Draw") +
+      (g.line ? "" : " " + score) +
       " — " +
       reason
     : "";
@@ -144,8 +148,7 @@ function gridArena() {
           .join(""),
     )
     .join("");
-  const s = g.series,
-    queue = g.order.slice(2),
+  const queue = g.order.slice(2),
     next = queue.find((id) =>
       room.players.some((p) => p.id === id && p.online),
     );
