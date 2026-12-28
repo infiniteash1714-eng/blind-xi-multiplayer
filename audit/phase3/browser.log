@@ -1,0 +1,35 @@
+[p3decode]
+Chromium decoded 1363 local images
+[p3chromium]
+chromium 478 fallbacks and 440 local profiles passed
+chromium 158.0.8127.0 passed
+[p3firefox]
+firefox 478 fallbacks and 440 local profiles passed
+firefox 153.0 passed
+[p3webkit]
+webkit 478 fallbacks and 440 local profiles passed
+webkit 26.5 passed
+[p3fixed]
+chromium 478 fallbacks and 440 local profiles passed
+chromium 158.0.8127.0 passed
+[p3grid]
+chromium PASS
+firefox PASS
+webkit PASS
+[p3practice]
+Practice, claims, recovery, replay, rematch passed
+[p3hub2]
+{'load': 172.10000000009313, 'shift': 0.060407271798844205, 'bytes': 363877, 'medianFrame': 16.600000000093132}
+xi passed
+higher passed
+who passed
+[freshauction]
+chromium 478 fallbacks and 440 local profiles passed
+chromium 158.0.8127.0 passed
+[freshhub]
+{'load': 3458.2000000000116, 'shift': 0.060407271798844205, 'bytes': 364307, 'medianFrame': 16.399999999965075}
+xi passed
+higher passed
+who passed
+[freshgrid]
+chromium PASS
