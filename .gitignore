@@ -21,3 +21,4 @@ __pycache__/
 
 !data/portrait-pack.json
 !data/portrait-routes.json
+!data/auctionRatingsV4.json

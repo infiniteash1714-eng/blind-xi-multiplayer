@@ -1,0 +1,689 @@
+era,id,name,position,old,benchmark,new,change,confidence,tier
+Current,kylian-mbappe,Kylian Mbappé,ST,96,91.06,91,-5,high,World-class
+Current,erling-haaland,Erling Haaland,ST,93,91.06,91,-2,high,World-class
+Current,thibaut-courtois,Thibaut Courtois,GK,86,90.41,89,3,high,Elite
+Current,harry-kane,Harry Kane,ST,96,90.63,91,-5,high,World-class
+Current,ousmane-dembele,Ousmane Dembélé,ST,91,89.92,90,-1,medium,World-class
+Current,rodri,Rodri,DM,86,90.15,90,4,medium,World-class
+Current,michael-olise,Michael Olise,RW,95,90.12,90,-5,high,World-class
+Current,pedri,Pedri,CM,94,90.96,91,-3,high,World-class
+Current,jude-bellingham,Jude Bellingham,AM,83,90.53,90,7,high,World-class
+Current,vitinha,Vitinha,DM,88,90.55,91,3,medium,World-class
+Current,lamine-yamal,Lamine Yamal,RW,93,90.64,91,-2,high,World-class
+Current,tm-28003,Lionel Messi,RW,,89.92,90,,limited,World-class
+Current,bruno-fernandes,Bruno Fernandes,AM,87,89.46,88,1,high,Elite
+Current,gianluigi-donnarumma,Gianluigi Donnarumma,GK,86,88.92,89,3,high,Elite
+Current,gabriel-magalhaes,Gabriel Magalhães,CB,85,89.36,89,4,high,Elite
+Current,vinicius-junior,Vinícius Júnior,LW,90,89.52,90,0,high,World-class
+Current,khvicha-kvaratskhelia,Khvicha Kvaratskhelia,LW,86,89.09,89,3,medium,Elite
+Current,nuno-mendes,Nuno Mendes,LB,89,89.2,90,1,medium,World-class
+Current,willian-pacho,Willian Pacho,CB,84,88.81,88,4,high,Elite
+Current,jan-oblak,Jan Oblak,GK,88,88.31,88,0,high,Elite
+Current,virgil-van-dijk,Virgil van Dijk,CB,89,88.85,89,0,high,Elite
+Current,joshua-kimmich,Joshua Kimmich,DM,90,88.56,89,-1,high,Elite
+Current,david-raya,David Raya,GK,86,88.79,87,1,high,Elite
+Current,raphinha,Raphinha,LW,91,88.54,89,-2,high,Elite
+Current,declan-rice,Declan Rice,CM,86,88.17,88,2,medium,Elite
+Current,achraf-hakimi,Achraf Hakimi,RB,85,88.64,89,4,high,Elite
+Current,luis-diaz,Luis Díaz,LW,92,88.11,89,-3,high,Elite
+Current,william-saliba,William Saliba,CB,86,88.16,88,2,high,Elite
+Current,joao-neves,João Neves,CM,84,88.45,89,5,medium,Elite
+Current,marquinhos,Marquinhos,CB,86,87.41,88,2,medium,Elite
+Current,tm-148455,Mohamed Salah,RW,,87.0,86,,high,Elite
+Current,alisson,Alisson,GK,81,87.41,86,5,high,Elite
+Current,jonathan-tah,Jonathan Tah,CB,85,86.86,87,2,high,Elite
+Current,tm-182906,Mike Maignan,GK,,87.24,87,,high,Elite
+Current,nicolo-barella,Nicolò Barella,CM,85,87.15,87,2,high,Elite
+Current,dayot-upamecano,Dayot Upamecano,CB,86,86.86,87,1,high,Elite
+Current,lautaro-martinez,Lautaro Martínez,ST,87,87.18,87,0,high,Elite
+Current,gregor-kobel,Gregor Kobel,GK,88,86.53,87,-1,high,Elite
+Current,federico-valverde,Federico Valverde,CM,85,87.15,88,3,high,Elite
+Current,ruben-dias,Rúben Dias,CB,81,87.09,87,6,high,Elite
+Current,bukayo-saka,Bukayo Saka,RW,87,87.14,87,0,high,Elite
+Current,nico-schlotterbeck,Nico Schlotterbeck,CB,84,87.41,87,3,high,Elite
+Current,jamal-musiala,Jamal Musiala,AM,86,87.22,88,2,medium,Elite
+Current,martin-degaard,Martin Ødegaard,AM,78,86.04,85,7,medium,Strong
+Current,federico-dimarco,Federico Dimarco,LB,85,85.7,86,1,high,Elite
+Current,fabian-ruiz,Fabián Ruiz,CM,86,85.9,87,1,medium,Elite
+Current,frenkie-de-jong,Frenkie de Jong,CM,89,86.31,87,-2,medium,Elite
+Current,alexander-isak,Alexander Isak,ST,83,85.9,85,2,medium,Strong
+Current,diogo-costa,Diogo Costa,GK,86,86.4,86,0,limited,Elite
+Current,dominik-szoboszlai,Dominik Szoboszlai,AM,79,85.77,85,6,high,Strong
+Current,tm-315969,Scott McTominay,CM,,85.44,85,,medium,Strong
+Current,alessandro-bastoni,Alessandro Bastoni,CB,86,86.02,86,0,high,Elite
+Current,marc-cucurella,Marc Cucurella,LB,83,85.47,85,2,high,Strong
+Current,tm-516716,Bremer,CB,,85.79,85,,medium,Strong
+Current,viktor-gyokeres,Viktor Gyökeres,ST,80,85.54,85,5,medium,Strong
+Current,julian-alvarez,Julián Alvarez,ST,81,85.66,85,4,high,Strong
+Current,enzo-fernandez,Enzo Fernández,CM,83,86.22,85,2,high,Strong
+Current,bruno-guimaraes,Bruno Guimarães,CM,83,86.4,85,2,high,Strong
+Current,rayan-cherki,Rayan Cherki,AM,89,85.78,86,-3,medium,Elite
+Current,tm-459763,Marco Carnesecchi,GK,,86.1,87,,high,Elite
+Current,moises-caicedo,Moisés Caicedo,DM,88,86.0,86,-2,high,Elite
+Current,florian-wirtz,Florian Wirtz,AM,86,86.28,87,1,high,Elite
+Current,tm-561613,Joan García,GK,,86.34,87,,high,Elite
+Current,desire-doue,Désiré Doué,RW,88,85.78,87,-1,medium,Elite
+Current,pau-cubarsi,Pau Cubarsí,CB,85,86.11,86,1,high,Elite
+Current,tm-27992,Luka Modrić,CM,,85.24,86,,high,Elite
+Current,tm-88755,Kevin De Bruyne,AM,,85.49,85,,medium,Strong
+Current,tm-111455,Granit Xhaka,DM,,84.86,85,,high,Strong
+Current,emiliano-martinez,Emiliano Martínez,GK,85,85.14,85,0,high,Strong
+Current,jordan-pickford,Jordan Pickford,GK,88,85.5,85,-3,high,Strong
+Current,hakan-calhanoglu,Hakan Çalhanoğlu,DM,86,84.99,85,-1,high,Strong
+Current,tm-182913,Adrien Rabiot,CM,,84.92,84,,high,Strong
+Current,alejandro-grimaldo,Alejandro Grimaldo,LB,86,84.26,85,-1,medium,Strong
+Current,tm-206050,Paulo Dybala,ST,,84.98,84,,medium,Strong
+Current,serhou-guirassy,Serhou Guirassy,ST,91,85.26,86,-5,high,Elite
+Current,youri-tielemans,Youri Tielemans,CM,84,85.01,85,1,high,Strong
+Current,tm-223967,Konrad Laimer,RB,,84.57,85,,high,Strong
+Current,tm-282411,Marcos Llorente,RB,,85.37,86,,high,Elite
+Current,marcus-thuram,Marcus Thuram,ST,83,84.25,85,2,high,Strong
+Current,tm-262396,Unai Simón,GK,,84.67,84,,high,Strong
+Current,tm-338670,Mile Svilar,GK,,84.73,86,,high,Elite
+Current,victor-osimhen,Victor Osimhen,ST,83,84.53,85,2,limited,Strong
+Current,sandro-tonali,Sandro Tonali,DM,79,85.03,84,5,high,Strong
+Current,marc-guehi,Marc Guéhi,CB,84,84.81,84,0,high,Strong
+Current,antoine-semenyo,Antoine Semenyo,RW,82,84.8,84,2,high,Strong
+Current,jules-kounde,Jules Koundé,RB,87,84.29,85,-2,high,Strong
+Current,tm-339314,Deniz Undav,ST,,84.7,86,,high,Elite
+Current,tm-466794,Eric García,CB,,84.9,85,,high,Strong
+Current,ryan-gravenberch,Ryan Gravenberch,DM,85,85.03,85,0,high,Strong
+Current,tm-406640,Felix Nmecha,CM,,84.32,85,,high,Strong
+Current,josko-gvardiol,Joško Gvardiol,CB,83,84.77,84,1,high,Strong
+Current,hugo-ekitike,Hugo Ekitike,ST,85,84.53,85,0,high,Strong
+Current,cole-palmer,Cole Palmer,AM,82,85.26,85,3,high,Strong
+Current,bradley-barcola,Bradley Barcola,LW,89,84.98,86,-3,high,Elite
+Current,fermin-lopez,Fermín López,AM,85,85.26,86,1,high,Elite
+Current,tm-8198,Cristiano Ronaldo,ST,,84.7,85,,limited,Strong
+Current,yan-diomande,Yan Diomandé,LW,91,84.24,85,-6,medium,Strong
+Current,yann-sommer,Yann Sommer,GK,84,84.18,84,0,high,Strong
+Current,tm-38253,Robert Lewandowski,ST,,84.22,85,,high,Strong
+Current,tm-55089,Oliver Baumann,GK,,84.01,82,,high,Strong
+Current,tm-125781,Antoine Griezmann,ST,,83.98,84,,high,Strong
+Current,tm-238537,Wladimiro Falcone,GK,,83.71,83,,high,Strong
+Current,tm-176553,Aymeric Laporte,CB,,84.29,85,,medium,Strong
+Current,tm-241641,Bernardo Silva,AM,,84.17,84,,medium,Strong
+Current,tm-265088,Manuel Locatelli,DM,,84.32,85,,high,Strong
+Current,ezri-konsa,Ezri Konsa,CB,84,83.56,84,0,high,Strong
+Current,tm-261504,Aleix García,CM,,84.08,85,,high,Strong
+Current,tm-193004,Waldemar Anton,CB,,84.02,85,,high,Strong
+Current,tm-256448,Gianluca Mancini,CB,,83.79,83,,high,Strong
+Current,tm-351478,Mikel Oyarzabal,ST,,83.69,82,,high,Strong
+Current,trent-alexander-arnold,Trent Alexander-Arnold,RB,84,83.73,84,0,medium,Strong
+Current,tm-416090,Julián Quiñones,ST,,83.08,83,,limited,Strong
+Current,tm-479999,Eberechi Eze,AM,,84.04,84,,high,Strong
+Current,boubacar-kamara,Boubacar Kamara,DM,78,83.97,83,5,medium,Strong
+Current,ibrahima-konate,Ibrahima Konaté,CB,87,83.97,85,-2,high,Strong
+Current,phil-foden,Phil Foden,AM,85,84.23,84,-1,high,Strong
+Current,reece-james,Reece James,RB,87,83.16,84,-3,high,Strong
+Current,alexis-mac-allister,Alexis Mac Allister,CM,80,83.62,83,3,medium,Strong
+Current,eder-militao,Éder Militão,CB,84,83.79,84,0,medium,Strong
+Current,matheus-cunha,Matheus Cunha,LW,84,83.66,83,-1,high,Strong
+Current,ferran-torres,Ferrán Torres,ST,89,83.57,85,-4,high,Strong
+Current,aurelien-tchouameni,Aurélien Tchouaméni,DM,87,83.97,85,-2,high,Strong
+Current,bryan-mbeumo,Bryan Mbeumo,RW,84,84.52,83,-1,high,Strong
+Current,tm-412363,Rodrygo,RW,,84.04,84,,medium,Strong
+Current,dani-olmo,Dani Olmo,AM,84,84.09,84,0,high,Strong
+Current,jeremy-doku,Jérémy Doku,LW,84,84.18,85,1,high,Strong
+Current,martin-zubimendi,Martín Zubimendi,DM,81,84.15,84,3,high,Strong
+Current,jurrien-timber,Jurriën Timber,RB,85,83.26,84,-1,high,Strong
+Current,elliot-anderson,Elliot Anderson,DM,84,83.97,83,-1,high,Strong
+Current,piero-hincapie,Piero Hincapié,CB,84,83.19,84,0,medium,Strong
+Current,tm-709187,Nico Williams,LW,,84.33,85,,high,Strong
+Current,morgan-rogers,Morgan Rogers,AM,76,84.23,83,7,high,Strong
+Current,nicolas-paz,Nicolás Paz,AM,83,83.71,83,0,high,Strong
+Current,tm-845654,Kenan Yıldız,LW,,83.81,85,,medium,Strong
+Current,tm-59377,David de Gea,GK,,82.87,83,,high,Strong
+Current,tm-16306,Casemiro,DM,,81.94,82,,high,Strong
+Current,tm-93740,Willi Orbán,CB,,82.95,83,,high,Strong
+Current,antonio-rudiger,Antonio Rüdiger,CB,82,83.09,84,2,high,Strong
+Current,serge-gnabry,Serge Gnabry,ST,83,83.2,84,1,medium,Strong
+Current,tm-124502,Matthias Ginter,CB,,83.13,83,,high,Strong
+Current,john-mcginn,John McGinn,CM,77,81.94,81,4,medium,Rotation
+Current,tm-255901,Rodrigo De Paul,CM,,83.06,83,,medium,Strong
+Current,tm-225083,N'Golo Kanté,DM,,83.0,83,,limited,Strong
+Current,stanislav-lobotka,Stanislav Lobotka,DM,82,82.78,83,1,medium,Strong
+Current,alexander-s-rloth,Alexander Sørloth,ST,82,82.94,83,1,high,Strong
+Current,tm-324358,Ollie Watkins,ST,,82.49,82,,high,Strong
+Current,tm-314875,Jarrod Bowen,RW,,82.52,81,,high,Rotation
+Current,tm-338424,Mikel Merino,CM,,82.05,81,,medium,Rotation
+Current,tm-282660,Maximilian Mittelstädt,LB,,82.67,84,,high,Strong
+Current,tm-315779,Christian Pulisic,RW,,83.01,83,,medium,Strong
+Current,tm-284730,Manuel Akanji,CB,,82.99,83,,high,Strong
+Current,tm-406040,Ademola Lookman,ST,,82.29,83,,medium,Strong
+Current,tm-326029,Donyell Malen,ST,,82.45,83,,medium,Strong
+Current,tm-401578,Exequiel Palacios,CM,,82.09,83,,medium,Strong
+Current,denzel-dumfries,Denzel Dumfries,RB,74,82.94,82,8,high,Strong
+Current,tm-242086,Patrik Schick,ST,,83.18,84,,high,Strong
+Current,morgan-gibbs-white,Morgan Gibbs-White,AM,80,83.06,82,2,high,Strong
+Current,tm-371149,Evan Ndicka,CB,,82.63,82,,high,Strong
+Current,tm-318204,David Raum,LB,,82.9,83,,high,Strong
+Current,minjae-kim,Minjae Kim,CB,87,82.63,84,-3,high,Strong
+Current,tm-318470,Matvey Safonov,GK,,82.93,84,,medium,Strong
+Current,rafael-leao,Rafael Leão,LW,83,83.06,83,0,high,Strong
+Current,tm-462250,João Félix,ST,,83.06,83,,limited,Strong
+Current,pedro-porro,Pedro Porro,RB,86,82.84,83,-3,high,Strong
+Current,tm-257732,Amir Rrahmani,CB,,82.63,83,,high,Strong
+Current,tm-461496,Morten Hjulmand,DM,,82.87,83,,limited,Strong
+Current,mason-greenwood,Mason Greenwood,RW,90,83.08,84,-6,high,Strong
+Current,tm-404418,Dávid Hancko,CB,,82.76,83,,medium,Strong
+Current,tm-443710,Angelo Stiller,DM,,82.96,84,,high,Strong
+Current,joao-pedro,João Pedro,ST,82,82.89,82,0,high,Strong
+Current,tm-601883,Matheus Nunes,RB,,82.98,84,,high,Strong
+Current,tm-548111,Álex Baena,LW,,82.35,81,,high,Rotation
+Current,giorgi-mamardashvili,Giorgi Mamardashvili,GK,73,82.69,82,9,medium,Strong
+Current,gavi,Gavi,CM,82,82.46,83,1,medium,Strong
+Current,arda-guler,Arda Güler,AM,87,82.47,84,-3,medium,Strong
+Current,lewis-hall,Lewis Hall,LB,87,82.48,83,-4,high,Strong
+Current,warren-zaire-emery,Warren Zaïre-Emery,CM,86,82.87,84,-2,high,Strong
+Current,tm-775605,Pablo Barrios,CM,,82.78,83,,high,Strong
+Current,aleksandar-pavlovic,Aleksandar Pavlović,DM,86,83.0,84,-2,medium,Strong
+Current,tm-743413,Nico O'Reilly,LB,,82.67,82,,medium,Strong
+Current,tm-46413,Ante Budimir,ST,,81.93,81,,high,Rotation
+Current,romelu-lukaku,Romelu Lukaku,ST,80,81.77,81,1,medium,Rotation
+Current,tm-93128,Kalidou Koulibaly,CB,,81.42,81,,limited,Rotation
+Current,harry-maguire,Harry Maguire,CB,82,82.66,83,1,high,Strong
+Current,tm-186590,John Stones,CB,,81.88,82,,medium,Strong
+Current,florian-thauvin,Florian Thauvin,AM,86,81.44,82,-4,medium,Strong
+Current,jack-grealish,Jack Grealish,LW,76,81.27,81,5,medium,Rotation
+Current,tm-200512,Sadio Mané,LW,,81.84,82,,limited,Strong
+Current,tm-207834,Yassine Bounou,GK,,81.97,82,,limited,Strong
+Current,tm-238223,Ederson,GK,,82.56,83,,limited,Strong
+Current,tm-181136,Piotr Zielinski,CM,,81.94,83,,high,Strong
+Current,tm-177843,Domenico Berardi,RW,,81.91,81,,medium,Rotation
+Current,tm-261927,Ricardo Horta,AM,,81.75,82,,limited,Strong
+Current,tm-242359,Juan Musso,GK,,81.62,81,,limited,Rotation
+Current,tm-250845,José María Giménez,CB,,81.79,81,,medium,Rotation
+Current,tm-169880,Giovanni Di Lorenzo,RB,,81.72,82,,high,Strong
+Current,corentin-tolisso,Corentin Tolisso,CM,78,81.67,82,4,high,Strong
+Current,tm-283735,Mattia Zaccagni,LW,,81.56,80,,high,Rotation
+Current,tm-243028,Jan Bednarek,CB,,81.97,82,,medium,Strong
+Current,tm-296622,Marco Asensio,AM,,81.94,82,,limited,Strong
+Current,tm-324503,Vangelis Pavlidis,ST,,81.29,81,,limited,Rotation
+Current,tm-257455,João Palhinha,DM,,81.33,81,,high,Rotation
+Current,julian-ryerson,Julian Ryerson,RB,83,81.77,82,-1,high,Strong
+Current,marcus-rashford,Marcus Rashford,LW,83,82.27,83,0,high,Strong
+Current,tm-339808,Theo Hernández,LB,,81.97,82,,medium,Strong
+Current,dean-henderson,Dean Henderson,GK,80,81.91,81,1,high,Rotation
+Current,tm-368482,Riccardo Orsolini,RW,,81.91,81,,high,Rotation
+Current,alphonso-davies,Alphonso Davies,LB,84,81.55,82,-2,medium,Strong
+Current,tm-326031,Matthijs de Ligt,CB,,82.06,82,,high,Strong
+Current,marcos-senesi,Marcos Senesi,CB,77,81.92,81,4,high,Rotation
+Current,tm-364135,Moise Kean,ST,,81.69,81,,high,Rotation
+Current,daniel-munoz,Daniel Muñoz,RB,82,81.39,81,-1,high,Rotation
+Current,tm-480762,Lisandro Martínez,CB,,81.42,81,,medium,Rotation
+Current,tm-426620,Pedro Gonçalves,LW,,81.51,82,,limited,Strong
+Current,tm-324278,Christoph Baumgartner,AM,,82.27,81,,high,Rotation
+Current,cody-gakpo,Cody Gakpo,LW,82,81.74,81,-1,high,Rotation
+Current,anthony-gordon,Anthony Gordon,LW,79,81.89,82,3,high,Strong
+Current,tm-454567,Orkun Kökçü,CM,,82.22,82,,limited,Strong
+Current,james-garner,James Garner,DM,86,82.03,82,-4,high,Strong
+Current,maxence-lacroix,Maxence Lacroix,CB,81,81.6,81,0,high,Rotation
+Current,tm-333647,Jonathan Burkardt,ST,,81.33,82,,high,Strong
+Current,tm-571020,Oihan Sancet,AM,,82.08,81,,high,Rotation
+Current,tm-424784,Luis Suárez,ST,,81.05,81,,limited,Rotation
+Current,tm-564545,Edmond Tapsoba,CB,,82.2,82,,high,Strong
+Current,tm-524000,Dani Vivian,CB,,81.24,80,,high,Rotation
+Current,tm-606752,Rodrigo Zalazar,AM,,81.75,82,,limited,Strong
+Current,karim-adeyemi,Karim Adeyemi,LW,85,82.05,83,-2,medium,Strong
+Current,giuliano-simeone,Giuliano Simeone,RW,76,81.86,82,6,high,Strong
+Current,senne-lammens,Senne Lammens,GK,79,81.97,82,3,medium,Strong
+Current,tm-445939,Omar Marmoush,ST,,81.84,82,,medium,Strong
+Current,tm-451677,Christos Tzolis,LW,,81.98,82,,limited,Strong
+Current,riccardo-calafiori,Riccardo Calafiori,LB,80,80.9,81,1,medium,Rotation
+Current,adam-wharton,Adam Wharton,DM,76,81.94,81,5,medium,Rotation
+Current,benjamin-sesko,Benjamin Šeško,ST,79,81.69,81,2,high,Rotation
+Current,iliman-ndiaye,Iliman Ndiaye,LW,80,81.93,82,2,high,Strong
+Current,alejandro-balde,Alejandro Balde,LB,84,81.64,83,-1,high,Strong
+Current,tm-733576,Alberto Moleiro,LW,,81.56,81,,high,Rotation
+Current,tm-425918,Jakub Kiwior,CB,,81.92,82,,medium,Strong
+Current,tm-607854,Éderson,CM,,82.08,82,,limited,Strong
+Current,igor-thiago,Igor Thiago,ST,82,81.81,81,-1,medium,Rotation
+Current,tm-763079,Abdukodir Khusanov,CB,,81.24,82,,medium,Strong
+Current,murillo,Murillo,CB,80,81.97,81,1,high,Rotation
+Current,tm-926993,Victor Froholdt,CM,,81.57,82,,limited,Strong
+Current,manuel-neuer,Manuel Neuer,GK,78,81.25,82,4,high,Strong
+Current,tm-42460,Ivan Perišić,LW,,80.43,80,,limited,Rotation
+Current,tm-108725,Chris Wood,ST,,80.89,80,,medium,Rotation
+Current,tm-72047,Iago Aspas,RW,,80.93,81,,medium,Rotation
+Current,tm-74229,Koke,CM,,80.83,82,,high,Strong
+Current,matz-sels,Matz Sels,GK,84,80.95,81,-3,high,Rotation
+Current,tm-137576,Hans Vanaken,AM,,81.9,82,,limited,Strong
+Current,tm-106987,Marcel Sabitzer,CM,,80.5,80,,high,Rotation
+Current,tm-199248,Bryan Cristante,DM,,80.87,80,,medium,Rotation
+Current,tm-234811,Rui Silva,GK,,80.95,81,,medium,Rotation
+Current,tm-258626,Talisca,AM,,80.87,81,,limited,Rotation
+Current,harry-wilson,Harry Wilson,RW,78,80.6,80,2,high,Rotation
+Current,tm-318077,Lucas Torreira,DM,,81.1,81,,limited,Rotation
+Current,alex-meret,Alex Meret,GK,80,80.6,80,0,medium,Rotation
+Current,tm-291200,Moussa Niakhaté,CB,,80.53,82,,high,Strong
+Current,tm-343052,Nicolas Pépé,RW,,80.84,82,,high,Strong
+Current,nordi-mukiele,Nordi Mukiele,RB,82,79.75,80,-2,high,Rotation
+Current,tm-357885,Pablo Fornals,CM,,81.01,81,,high,Rotation
+Current,matty-cash,Matty Cash,RB,81,80.41,80,-1,high,Rotation
+Current,tm-346551,Kamil Grabara,GK,,81.13,80,,high,Rotation
+Current,tm-334526,Denis Zakaria,DM,,80.58,81,,medium,Rotation
+Current,tm-281769,Mario Hermoso,CB,,80.72,80,,medium,Rotation
+Current,brahim-diaz,Brahim Díaz,RW,78,80.37,80,2,medium,Rotation
+Current,tm-223367,Fredrik Aursnes,CM,,80.87,81,,limited,Rotation
+Current,ben-white,Ben White,RB,81,79.66,80,-1,medium,Rotation
+Current,tm-204069,Milan Škriniar,CB,,80.99,81,,limited,Rotation
+Current,tm-351809,Robin Le Normand,CB,,80.76,81,,high,Rotation
+Current,ismaila-sarr,Ismaïla Sarr,RW,76,80.79,80,4,high,Rotation
+Current,kai-havertz,Kai Havertz,ST,78,80.45,81,3,medium,Rotation
+Current,jean-philippe-mateta,Jean-Philippe Mateta,ST,81,80.81,80,-1,high,Rotation
+Current,kiernan-dewsbury-hall,Kiernan Dewsbury-Hall,CM,79,80.87,80,1,medium,Rotation
+Current,pedro-neto,Pedro Neto,RW,81,80.98,81,0,high,Rotation
+Current,tm-303219,Jeff Chabot,CB,,81.18,82,,high,Strong
+Current,omar-alderete,Omar Alderete,CB,77,80.21,79,2,high,Rotation
+Current,tm-399776,Pau Torres,CB,,80.81,81,,high,Rotation
+Current,tm-323910,Mauro Júnior,LB,,80.76,81,,limited,Rotation
+Current,tm-386446,Alessandro Buongiorno,CB,,80.63,81,,high,Rotation
+Current,mohammed-kudus,Mohammed Kudus,RW,77,81.07,81,4,medium,Rotation
+Current,tm-566931,Xavi Simons,AM,,80.77,81,,medium,Rotation
+Current,tm-463618,Khéphren Thuram,CM,,80.78,81,,high,Rotation
+Current,eduardo-camavinga,Eduardo Camavinga,CM,83,80.5,82,-1,medium,Strong
+Current,tm-435772,Charles De Ketelaere,AM,,81.01,82,,high,Strong
+Current,tm-361093,Sven Botman,CB,,80.81,81,,medium,Rotation
+Current,jeremie-frimpong,Jeremie Frimpong,RB,79,80.64,81,2,medium,Rotation
+Current,maximilian-beier,Maximilian Beier,ST,79,80.87,81,2,medium,Rotation
+Current,tm-572675,Maxi Araújo,LB,,80.48,80,,limited,Rotation
+Current,tm-602105,Antony,RW,,80.93,81,,medium,Rotation
+Current,kaoru-mitoma,Kaoru Mitoma,LW,78,81.05,81,3,high,Rotation
+Current,tm-585949,Pierre Kalulu,CB,,79.75,80,,high,Rotation
+Current,malick-thiaw,Malick Thiaw,CB,82,80.9,82,0,high,Strong
+Current,tm-485706,Amadou Onana,DM,,80.22,81,,high,Rotation
+Current,tm-404950,Nicolas Seiwald,DM,,80.75,81,,high,Rotation
+Current,bart-verbruggen,Bart Verbruggen,GK,84,81.01,80,-4,high,Rotation
+Current,jan-paul-van-hecke,Jan Paul van Hecke,CB,83,80.9,81,-2,high,Rotation
+Current,milos-kerkez,Milos Kerkez,LB,82,80.57,81,-1,high,Rotation
+Current,tm-316884,Dominik Greif,GK,,80.89,81,,high,Rotation
+Current,robin-roefs,Robin Roefs,GK,80,80.89,80,0,medium,Rotation
+Current,tm-724520,Abde Ezzalzouli,LW,,80.9,81,,limited,Rotation
+Current,micky-van-de-ven,Micky van de Ven,CB,77,80.44,80,3,high,Rotation
+Current,tm-844637,Marc Pubill,CB,,80.72,81,,medium,Rotation
+Current,tm-811778,Álvaro Carreras,LB,,80.94,82,,medium,Strong
+Current,kobbie-mainoo,Kobbie Mainoo,CM,79,80.36,80,1,medium,Rotation
+Current,tm-974982,Ousmane Diomande,CB,,80.76,81,,limited,Rotation
+Current,tm-743515,Robin Risser,GK,,81.07,82,,medium,Strong
+Current,luka-vuskovic,Luka Vušković,CB,80,81.18,81,1,medium,Rotation
+Current,michael-kayode,Michael Kayode,RB,82,80.69,80,-2,medium,Rotation
+Current,tm-890290,Dean Huijsen,CB,,80.95,81,,high,Rotation
+Current,tm-964580,Wesley,RB,,79.69,80,,limited,Rotation
+Current,danny-welbeck,Danny Welbeck,ST,77,79.85,80,3,high,Rotation
+Current,tm-84301,Benjamin André,DM,,79.69,81,,high,Rotation
+Current,james-tarkowski,James Tarkowski,CB,83,79.97,80,-3,high,Rotation
+Current,tm-133179,Marten de Roon,DM,,79.85,81,,medium,Rotation
+Current,tm-195332,Salem Al-Dawsari,LW,,79.35,79,,limited,Rotation
+Current,tm-167799,Pierre-Emile Højbjerg,DM,,79.69,81,,high,Rotation
+Current,alex-iwobi,Alex Iwobi,LW,78,78.74,78,0,high,Rotation
+Current,tm-229604,Gerónimo Rulli,GK,,79.88,81,,high,Rotation
+Current,andrew-robertson,Andrew Robertson,LB,85,78.94,80,-5,high,Rotation
+Current,tm-341429,Davinson Sánchez,CB,,79.83,80,,limited,Rotation
+Current,leroy-sane,Leroy Sané,RW,86,79.86,81,-5,medium,Rotation
+Current,tm-333241,Joelinton,CM,,79.62,79,,high,Rotation
+Current,tm-332889,Valentin Rongier,CM,,79.52,80,,medium,Rotation
+Current,tm-226012,David Soria,GK,,79.64,81,,high,Rotation
+Current,tm-278359,Borja Iglesias,ST,,80.13,80,,high,Rotation
+Current,tm-257474,Vanja Milinković-Savić,GK,,79.99,81,,high,Rotation
+Current,tm-232454,Nadiem Amiri,CM,,79.8,80,,high,Rotation
+Current,tm-321247,Emiliano Buendía,LW,,79.26,79,,medium,Rotation
+Current,tm-292199,Uğurcan Çakır,GK,,79.94,80,,limited,Rotation
+Current,benjamin-pavard,Benjamin Pavard,CB,83,79.83,80,-3,medium,Rotation
+Current,tm-403151,Robert Sánchez,GK,,79.82,80,,high,Rotation
+Current,antonee-robinson,Antonee Robinson,LB,84,79.78,80,-4,high,Rotation
+Current,tm-358504,Ritsu Doan,RW,,79.3,79,,high,Rotation
+Current,harvey-barnes,Harvey Barnes,LW,80,79.59,80,0,high,Rotation
+Current,tm-388165,Yoane Wissa,ST,,79.49,80,,medium,Rotation
+Current,tm-347900,Jerdy Schouten,DM,,79.28,79,,limited,Rotation
+Current,tm-433049,Youssef En-Nesyri,ST,,79.53,80,,limited,Rotation
+Current,ethan-ampadu,Ethan Ampadu,DM,79,79.6,79,0,medium,Rotation
+Current,federico-chiesa,Federico Chiesa,RW,80,79.86,80,0,limited,Rotation
+Current,tm-301238,Michele Di Gregorio,GK,,80.11,81,,high,Rotation
+Current,nikola-milenkovic,Nikola Milenković,CB,83,79.79,81,-2,high,Rotation
+Current,tm-332697,Weston McKennie,CM,,79.48,80,,high,Rotation
+Current,tm-335457,Ermedin Demirovic,ST,,79.21,80,,high,Rotation
+Current,caoimhin-kelleher,Caoimhín Kelleher,GK,84,79.88,79,-5,high,Rotation
+Current,tm-485963,Pape Gueye,CM,,79.34,79,,high,Rotation
+Current,neco-williams,Neco Williams,LB,86,79.36,80,-6,high,Rotation
+Current,lois-openda,Loïs Openda,ST,74,79.25,79,5,medium,Rotation
+Current,tm-521127,Ayoub El Kaabi,ST,,79.61,80,,limited,Rotation
+Current,jonathan-david,Jonathan David,ST,78,79.49,80,2,high,Rotation
+Current,kang-in-lee,Kang-in Lee,AM,85,79.53,81,-4,medium,Rotation
+Current,tm-157672,Vladimír Coufal,RB,,79.76,80,,high,Rotation
+Current,tm-361914,Nayef Aguerd,CB,,79.74,81,,medium,Rotation
+Current,enzo-le-fee,Enzo Le Fée,CM,80,79.65,79,-1,medium,Rotation
+Current,tm-503770,Folarin Balogun,ST,,79.29,80,,medium,Rotation
+Current,tm-537844,Anatoliy Trubin,GK,,79.82,80,,limited,Rotation
+Current,chris-richards,Chris Richards,CB,76,79.23,78,2,high,Rotation
+Current,tm-483046,Josip Stanisic,RB,,79.14,81,,medium,Rotation
+Current,tm-655488,Gabriel Martinelli,LW,,80.02,80,,medium,Rotation
+Current,tm-463600,Lucas Chevalier,GK,,79.58,81,,high,Rotation
+Current,ronald-araujo,Ronald Araújo,CB,82,79.05,80,-2,medium,Rotation
+Current,tm-455661,Nick Woltemade,ST,,79.85,80,,medium,Rotation
+Current,noni-madueke,Noni Madueke,RW,81,79.9,80,-1,high,Rotation
+Current,adrien-truffert,Adrien Truffert,LB,86,79.87,80,-6,high,Rotation
+Current,tm-549006,Gonçalo Inácio,CB,,80.15,80,,limited,Rotation
+Current,anton-stach,Anton Stach,DM,79,79.43,79,0,medium,Rotation
+Current,tm-459658,Andrea Cambiaso,LB,,79.69,81,,high,Rotation
+Current,tm-689505,Johnny Cardoso,DM,,79.25,79,,medium,Rotation
+Current,tm-331505,Óscar Mingueza,RB,,79.33,80,,high,Rotation
+Current,tm-670103,Andreas Schjelderup,LW,,79.73,80,,limited,Rotation
+Current,tm-487474,Francisco Conceição,RW,,79.14,81,,medium,Rotation
+Current,levi-colwill,Levi Colwill,CB,80,79.37,79,-1,medium,Rotation
+Current,tm-541537,Barış Alper Yılmaz,LW,,79.45,79,,limited,Rotation
+Current,tm-668951,Matías Soulé,RW,,79.28,79,,medium,Rotation
+Current,tm-727089,Noah Sadiki,CM,,79.56,79,,medium,Rotation
+Current,tm-553469,Gabriel Sara,CM,,79.94,80,,limited,Rotation
+Current,mateus-fernandes,Mateus Fernandes,DM,85,79.57,80,-5,medium,Rotation
+Current,yankuba-minteh,Yankuba Minteh,RW,80,80.18,80,0,medium,Rotation
+Current,tm-973085,Carlos Baleba,DM,,79.34,78,,high,Rotation
+Current,tm-905011,Ibrahim Maza,AM,,79.65,80,,medium,Rotation
+Current,tm-918969,Lamine Camara,CM,,79.57,81,,high,Rotation
+Current,tm-927353,Johan Manzambi,CM,,78.84,79,,medium,Rotation
+Current,tm-991268,Samu Aghehowa,ST,,79.25,79,,limited,Rotation
+Current,tm-955357,Junior Kroupi,ST,,79.37,79,,limited,Rotation
+Current,tm-1097139,Ayyoub Bouaddi,CM,,79.52,80,,medium,Rotation
+Current,tm-903693,Senny Mayulu,CM,,78.13,79,,medium,Rotation
+Current,pascal-gro-,Pascal Groß,CM,82,78.81,79,-3,medium,Rotation
+Current,bernd-leno,Bernd Leno,GK,76,78.62,78,2,high,Rotation
+Current,tm-128969,Mathew Ryan,GK,,78.74,80,,high,Rotation
+Current,luke-shaw,Luke Shaw,LB,82,78.1,78,-4,medium,Rotation
+Current,dominic-calvert-lewin,Dominic Calvert-Lewin,ST,78,78.57,78,0,high,Rotation
+Current,joachim-andersen,Joachim Andersen,CB,80,79.27,80,0,high,Rotation
+Current,ola-aina,Ola Aina,RB,80,78.4,78,-2,high,Rotation
+Current,joe-gomez,Joe Gomez,CB,79,78.35,78,-1,medium,Rotation
+Current,dominic-solanke,Dominic Solanke,ST,70,78.53,78,8,medium,Rotation
+Current,daichi-kamada,Daichi Kamada,AM,70,78.04,77,7,medium,Fallback
+Current,tyler-adams,Tyler Adams,DM,77,78.37,78,1,high,Rotation
+Current,tm-284270,Moritz Nicolas,GK,,79.04,81,,high,Rotation
+Current,marcus-tavernier,Marcus Tavernier,AM,79,78.42,78,-1,medium,Rotation
+Current,tm-361256,Berke Özer,GK,,78.33,80,,medium,Rotation
+Current,tyrick-mitchell,Tyrick Mitchell,LB,83,78.75,79,-4,high,Rotation
+Current,jarrad-branthwaite,Jarrad Branthwaite,CB,81,78.44,79,-2,medium,Rotation
+Current,ian-maatsen,Ian Maatsen,LB,81,78.15,79,-2,medium,Rotation
+Current,nathan-collins,Nathan Collins,CB,77,78.3,78,1,high,Rotation
+Current,mats-wieffer,Mats Wieffer,RB,78,77.74,78,0,high,Rotation
+Current,amad-diallo,Amad Diallo,RW,80,78.78,79,-1,high,Rotation
+Current,georges-mikautadze,Georges Mikautadze,ST,83,78.37,79,-4,high,Rotation
+Current,evanilson,Evanilson,ST,75,78.45,78,3,high,Rotation
+Current,nicolas-jackson,Nicolas Jackson,ST,84,78.29,79,-5,medium,Rotation
+Current,kevin-schade,Kevin Schade,LW,77,78.75,78,1,high,Rotation
+Current,james-trafford,James Trafford,GK,87,78.68,79,-8,limited,Rotation
+Current,tm-849410,Valentín Barco,CM,,78.73,79,,medium,Rotation
+Current,conor-bradley,Conor Bradley,RB,79,78.3,78,-1,medium,Rotation
+Current,dango-ouattara,Dango Ouattara,RW,80,78.97,79,-1,high,Rotation
+Current,-or-e-petrovic,Đorđe Petrović,GK,81,78.5,78,-3,high,Rotation
+Current,tm-667457,Leon Avdullahu,DM,,79.2,79,,medium,Rotation
+Current,tm-945021,Anan Khalaili,RW,,77.48,77,,limited,Fallback
+Current,tm-1168219,Said El Mala,LW,,77.82,79,,medium,Rotation
+Current,bazoumana-toure,Bazoumana Touré,LW,81,77.82,78,-3,medium,Rotation
+Current,marc-bernal,Marc Bernal,DM,82,77.18,78,-4,medium,Rotation
+Current,nick-pope,Nick Pope,GK,76,76.84,77,1,high,Fallback
+Current,kenny-tete,Kenny Tete,RB,82,76.76,77,-5,high,Fallback
+Current,tm-284430,Aarón Escandell,GK,,77.31,79,,medium,Rotation
+Current,diogo-dalot,Diogo Dalot,RB,83,77.04,78,-5,high,Rotation
+Current,vitaly-janelt,Vitaly Janelt,DM,75,77.49,77,2,high,Fallback
+Current,gabriel-gudmundsson,Gabriel Gudmundsson,LB,80,77.91,78,-2,high,Rotation
+Current,callum-hudson-odoi,Callum Hudson-Odoi,LW,75,77.29,77,2,high,Fallback
+Current,calvin-bassey,Calvin Bassey,CB,80,76.91,77,-3,high,Fallback
+Current,chris-fuhrich,Chris Führich,LW,82,77.39,79,-3,high,Rotation
+Current,sepp-van-den-berg,Sepp van den Berg,CB,77,77.19,77,0,high,Fallback
+Current,dan-ballard,Dan Ballard,CB,78,77.46,77,-1,medium,Fallback
+Current,james-hill,James Hill,CB,80,76.87,77,-3,medium,Fallback
+Current,jamie-leweling,Jamie Leweling,RW,77,77.38,78,1,high,Rotation
+Current,julio-enciso,Julio Enciso,AM,78,77.13,78,0,medium,Rotation
+Current,tm-654982,Bilal El Khannouss,AM,,77.04,77,,high,Fallback
+Current,rasmus-h-jlund,Rasmus Højlund,ST,73,77.25,77,4,high,Fallback
+Current,tm-894914,Antonio Nusa,LW,,77.58,79,,high,Rotation
+Current,romeo-lavia,Roméo Lavia,DM,83,76.65,77,-6,medium,Fallback
+Current,tm-912902,Guillaume Restes,GK,,77.84,77,,high,Fallback
+Current,trai-hume,Trai Hume,RB,81,76.9,77,-4,medium,Fallback
+Current,mathys-tel,Mathys Tel,LW,77,77.53,78,1,medium,Rotation
+Current,tm-923831,Leny Yoro,CB,,76.45,77,,medium,Fallback
+Current,diego-gomez,Diego Gómez,CM,77,77.25,77,0,medium,Fallback
+Current,yehor-yarmoliuk,Yehor Yarmoliuk,DM,73,77.22,77,4,high,Fallback
+Current,tm-834397,Mike Penders,GK,,77.72,79,,medium,Rotation
+Current,tm-655217,Samson Baidoo,CB,,76.87,77,,medium,Fallback
+Current,joao-gomes,João Gomes,CM,79,77.27,77,-2,medium,Fallback
+Current,tm-724129,Matias Fernandez-Pardo,ST,,76.64,77,,high,Fallback
+Current,tm-1018938,Jon Martín,CB,,77.23,78,,high,Rotation
+Current,tm-926952,Patrick Dorgu,LW,,77.15,77,,medium,Fallback
+Current,tm-895937,Marco Palestra,RB,,77.79,78,,medium,Rotation
+Current,antonin-kinsky,Antonín Kinský,GK,79,76.47,76,-3,medium,Fallback
+Current,martin-dubravka,Martin Dúbravka,GK,76,76.47,76,0,high,Fallback
+Current,joe-rodon,Joe Rodon,CB,78,75.71,76,-2,medium,Fallback
+Current,nahuel-molina,Nahuel Molina,RB,81,76.3,78,-3,medium,Rotation
+Current,vitalii-mykolenko,Vitalii Mykolenko,LB,80,76.19,76,-4,high,Fallback
+Current,liam-delap,Liam Delap,ST,72,76.12,76,4,medium,Fallback
+Current,alejandro-garnacho,Alejandro Garnacho,LW,75,76.64,77,2,high,Fallback
+Current,antonio-silva,António Silva,CB,82,76.49,76,-6,limited,Fallback
+Current,archie-gray,Archie Gray,CM,69,76.21,76,7,medium,Fallback
+Current,jeremy-jacquet,Jérémy Jacquet,CB,82,76.07,77,-5,medium,Fallback
+Current,karl-darlow,Karl Darlow,GK,79,74.98,75,-4,medium,Fallback
+Current,michael-keane,Michael Keane,CB,76,75.37,76,0,high,Fallback
+Current,james-justin,James Justin,RB,80,74.8,75,-5,high,Fallback
+Current,pascal-struijk,Pascal Struijk,CB,78,75.09,75,-3,medium,Fallback
+Current,zian-flemming,Zian Flemming,ST,77,75.36,75,-2,medium,Fallback
+Current,dwight-mcneil,Dwight McNeil,LW,72,74.95,75,3,medium,Fallback
+Current,jaidon-anthony,Jaidon Anthony,LW,78,75.09,75,-3,medium,Fallback
+Current,jayden-bogle,Jayden Bogle,RB,80,75.17,75,-5,medium,Fallback
+Current,jake-o-brien,Jake O'Brien,RB,75,74.37,74,-1,high,Fallback
+Current,tim-iroegbunam,Tim Iroegbunam,DM,77,74.84,75,-2,medium,Fallback
+Current,thierno-barry,Thierno Barry,ST,77,74.96,75,-2,high,Fallback
+Current,timothy-castagne,Timothy Castagne,RB,82,73.77,75,-7,high,Fallback
+Current,ethan-pinnock,Ethan Pinnock,CB,78,73.98,74,-4,medium,Fallback
+Current,leif-davis,Leif Davis,LB,80,74.32,75,-5,medium,Fallback
+Current,abdul-fatawu,Abdul Fatawu,RW,79,74.25,74,-5,limited,Fallback
+Current,harrison-armstrong,Harrison Armstrong,CM,78,71.62,72,-6,limited,Fallback
+Current,adam-smith,Adam Smith,RB,70,70.96,72,2,medium,Fallback
+Current,james-mcatee,James McAtee,AM,76,71.69,72,-4,limited,Fallback
+All-Time,lev-yashin,Lev Yashin,GK,96,,92,-4,high,World-class
+All-Time,manuel-neuer,Manuel Neuer,GK,99,,98,-1,high,Generational
+All-Time,gianluigi-buffon,Gianluigi Buffon,GK,98,,96,-2,high,Generational
+All-Time,iker-casillas,Iker Casillas,GK,99,,98,-1,high,Generational
+All-Time,peter-schmeichel,Peter Schmeichel,GK,93,,93,0,high,World-class
+All-Time,dino-zoff,Dino Zoff,GK,93,,91,-2,high,World-class
+All-Time,gordon-banks,Gordon Banks,GK,94,,91,-3,medium,World-class
+All-Time,edwin-van-der-sar,Edwin van der Sar,GK,95,,92,-3,high,World-class
+All-Time,sepp-maier,Sepp Maier,GK,94,,93,-1,high,World-class
+All-Time,thibaut-courtois,Thibaut Courtois,GK,97,,87,-10,medium,Elite
+All-Time,alisson,Alisson,GK,95,,89,-6,medium,Elite
+All-Time,ederson,Ederson,GK,95,,91,-4,high,World-class
+All-Time,cafu,Cafu,RB,89,,88,-1,medium,Elite
+All-Time,philipp-lahm,Philipp Lahm,RB,94,,91,-3,high,World-class
+All-Time,carlos-alberto-torres,Carlos Alberto Torres,RB,89,,88,-1,medium,Elite
+All-Time,dani-alves,Dani Alves,RB,92,,90,-2,high,World-class
+All-Time,djalma-santos,Djalma Santos,RB,91,,88,-3,limited,Elite
+All-Time,lilian-thuram,Lilian Thuram,RB,91,,89,-2,high,Elite
+All-Time,berti-vogts,Berti Vogts,RB,95,,92,-3,high,World-class
+All-Time,giuseppe-bergomi,Giuseppe Bergomi,RB,91,,88,-3,limited,Elite
+All-Time,manfred-kaltz,Manfred Kaltz,RB,95,,90,-5,limited,World-class
+All-Time,wim-suurbier,Wim Suurbier,RB,90,,88,-2,medium,Elite
+All-Time,dani-carvajal,Dani Carvajal,RB,93,,85,-8,medium,Strong
+All-Time,kyle-walker,Kyle Walker,RB,87,,84,-3,medium,Strong
+All-Time,paolo-maldini,Paolo Maldini,LB,94,,92,-2,high,World-class
+All-Time,roberto-carlos,Roberto Carlos,LB,96,,93,-3,high,World-class
+All-Time,giacinto-facchetti,Giacinto Facchetti,LB,96,,93,-3,high,World-class
+All-Time,nilton-santos,Nílton Santos,LB,92,,89,-3,limited,Elite
+All-Time,marcelo,Marcelo,LB,95,,92,-3,high,World-class
+All-Time,andreas-brehme,Andreas Brehme,LB,96,,92,-4,medium,World-class
+All-Time,ruud-krol,Ruud Krol,LB,91,,90,-1,medium,World-class
+All-Time,paul-breitner,Paul Breitner,LB,96,,93,-3,high,World-class
+All-Time,antonio-cabrini,Antonio Cabrini,LB,94,,90,-4,limited,World-class
+All-Time,junior,Júnior,LB,93,,90,-3,high,World-class
+All-Time,alphonso-davies,Alphonso Davies,LB,90,,85,-5,medium,Strong
+All-Time,david-alaba,David Alaba,LB,91,,88,-3,high,Elite
+All-Time,franz-beckenbauer,Franz Beckenbauer,CB,99,,96,-3,high,Generational
+All-Time,franco-baresi,Franco Baresi,CB,94,,92,-2,high,World-class
+All-Time,bobby-moore,Bobby Moore,CB,93,,90,-3,high,World-class
+All-Time,sergio-ramos,Sergio Ramos,CB,94,,92,-2,high,World-class
+All-Time,fabio-cannavaro,Fabio Cannavaro,CB,99,,92,-7,medium,World-class
+All-Time,daniel-passarella,Daniel Passarella,CB,89,,87,-2,medium,Elite
+All-Time,gaetano-scirea,Gaetano Scirea,CB,89,,88,-1,limited,Elite
+All-Time,matthias-sammer,Matthias Sammer,CB,96,,91,-5,high,World-class
+All-Time,marcel-desailly,Marcel Desailly,CB,89,,87,-2,medium,Elite
+All-Time,ronald-koeman,Ronald Koeman,CB,90,,89,-1,medium,Elite
+All-Time,virgil-van-dijk,Virgil van Dijk,CB,93,,90,-3,high,World-class
+All-Time,john-terry,John Terry,CB,90,,89,-1,high,Elite
+All-Time,carles-puyol,Carles Puyol,CB,91,,89,-2,high,Elite
+All-Time,rio-ferdinand,Rio Ferdinand,CB,91,,89,-2,high,Elite
+All-Time,nemanja-vidic,Nemanja Vidić,CB,92,,89,-3,high,Elite
+All-Time,gerard-pique,Gerard Piqué,CB,91,,89,-2,high,Elite
+All-Time,thiago-silva,Thiago Silva,CB,90,,88,-2,high,Elite
+All-Time,giorgio-chiellini,Giorgio Chiellini,CB,90,,88,-2,high,Elite
+All-Time,leonardo-bonucci,Leonardo Bonucci,CB,91,,89,-2,high,Elite
+All-Time,ruben-dias,Rúben Dias,CB,91,,89,-2,high,Elite
+All-Time,john-stones,John Stones,CB,89,,85,-4,medium,Strong
+All-Time,antonio-rudiger,Antonio Rüdiger,CB,94,,86,-8,medium,Elite
+All-Time,alessandro-nesta,Alessandro Nesta,CB,90,,88,-2,high,Elite
+All-Time,claudio-gentile,Claudio Gentile,CB,94,,90,-4,limited,World-class
+All-Time,lothar-matthaus,Lothar Matthäus,DM,98,,96,-2,high,Generational
+All-Time,frank-rijkaard,Frank Rijkaard,DM,91,,90,-1,high,World-class
+All-Time,sergio-busquets,Sergio Busquets,DM,90,,90,0,high,World-class
+All-Time,andrea-pirlo,Andrea Pirlo,DM,92,,88,-4,medium,Elite
+All-Time,fernando-redondo,Fernando Redondo,DM,91,,90,-1,high,World-class
+All-Time,xabi-alonso,Xabi Alonso,DM,91,,89,-2,high,Elite
+All-Time,pep-guardiola,Pep Guardiola,DM,89,,88,-1,medium,Elite
+All-Time,casemiro,Casemiro,DM,87,,84,-3,medium,Strong
+All-Time,n-golo-kante,N’Golo Kanté,DM,92,,88,-4,high,Elite
+All-Time,rodri,Rodri,DM,98,,90,-8,high,World-class
+All-Time,jorginho,Jorginho,DM,90,,89,-1,medium,Elite
+All-Time,joshua-kimmich,Joshua Kimmich,DM,92,,89,-3,high,Elite
+All-Time,xavi,Xavi,CM,95,,92,-3,high,World-class
+All-Time,andres-iniesta,Andrés Iniesta,CM,94,,91,-3,high,World-class
+All-Time,luka-modric,Luka Modrić,CM,94,,89,-5,high,Elite
+All-Time,toni-kroos,Toni Kroos,CM,91,,88,-3,high,Elite
+All-Time,steven-gerrard,Steven Gerrard,CM,94,,91,-3,high,World-class
+All-Time,clarence-seedorf,Clarence Seedorf,CM,89,,87,-2,medium,Elite
+All-Time,didi,Didi,CM,92,,89,-3,limited,Elite
+All-Time,johan-neeskens,Johan Neeskens,CM,92,,90,-2,medium,World-class
+All-Time,jean-tigana,Jean Tigana,CM,94,,91,-3,medium,World-class
+All-Time,marco-tardelli,Marco Tardelli,CM,92,,91,-1,high,World-class
+All-Time,pedri,Pedri,CM,93,,86,-7,medium,Elite
+All-Time,vitinha,Vitinha,CM,94,,88,-6,medium,Elite
+All-Time,diego-maradona,Diego Maradona,AM,98,,95,-3,high,Generational
+All-Time,pele,Pelé,AM,96,,91,-5,limited,World-class
+All-Time,zinedine-zidane,Zinedine Zidane,AM,96,,92,-4,high,World-class
+All-Time,michel-platini,Michel Platini,AM,99,,97,-2,high,Generational
+All-Time,zico,Zico,AM,98,,95,-3,high,Generational
+All-Time,bobby-charlton,Bobby Charlton,AM,98,,92,-6,high,World-class
+All-Time,kevin-de-bruyne,Kevin De Bruyne,AM,90,,87,-3,high,Elite
+All-Time,francesco-totti,Francesco Totti,AM,92,,90,-2,high,World-class
+All-Time,gheorghe-hagi,Gheorghe Hagi,AM,92,,90,-2,high,World-class
+All-Time,socrates,Sócrates,AM,95,,92,-3,high,World-class
+All-Time,jude-bellingham,Jude Bellingham,AM,94,,88,-6,medium,Elite
+All-Time,cole-palmer,Cole Palmer,AM,94,,87,-7,medium,Elite
+All-Time,lionel-messi,Lionel Messi,RW,99,,98,-1,high,Generational
+All-Time,garrincha,Garrincha,RW,97,,91,-6,high,World-class
+All-Time,george-best,George Best,RW,96,,92,-4,high,World-class
+All-Time,jairzinho,Jairzinho,RW,93,,88,-5,limited,Elite
+All-Time,luis-figo,Luís Figo,RW,94,,91,-3,high,World-class
+All-Time,stanley-matthews,Stanley Matthews,RW,89,,86,-3,medium,Elite
+All-Time,arjen-robben,Arjen Robben,RW,93,,90,-3,high,World-class
+All-Time,david-beckham,David Beckham,RW,92,,90,-2,high,World-class
+All-Time,mohamed-salah,Mohamed Salah,RW,91,,89,-2,high,Elite
+All-Time,gareth-bale,Gareth Bale,RW,88,,88,0,high,Elite
+All-Time,lamine-yamal,Lamine Yamal,RW,92,,86,-6,medium,Elite
+All-Time,ousmane-dembele,Ousmane Dembélé,RW,97,,88,-9,medium,Elite
+All-Time,cristiano-ronaldo,Cristiano Ronaldo,LW,99,,98,-1,high,Generational
+All-Time,ronaldinho,Ronaldinho,LW,98,,95,-3,high,Generational
+All-Time,thierry-henry,Thierry Henry,LW,98,,95,-3,high,Generational
+All-Time,rivaldo,Rivaldo,LW,99,,93,-6,high,World-class
+All-Time,ryan-giggs,Ryan Giggs,LW,90,,88,-2,high,Elite
+All-Time,hristo-stoichkov,Hristo Stoichkov,LW,98,,94,-4,high,Generational
+All-Time,dragan-dzajic,Dragan Džajić,LW,91,,88,-3,limited,Elite
+All-Time,neymar,Neymar,LW,92,,89,-3,high,Elite
+All-Time,eden-hazard,Eden Hazard,LW,90,,88,-2,high,Elite
+All-Time,franck-ribery,Franck Ribéry,LW,90,,87,-3,medium,Elite
+All-Time,vinicius-junior,Vinícius Júnior,LW,96,,89,-7,high,Elite
+All-Time,kylian-mbappe,Kylian Mbappé,LW,98,,91,-7,high,World-class
+All-Time,johan-cruyff,Johan Cruyff,ST,98,,95,-3,high,Generational
+All-Time,ronaldo-nazario,Ronaldo Nazário,ST,98,,94,-4,medium,Generational
+All-Time,marco-van-basten,Marco van Basten,ST,97,,95,-2,high,Generational
+All-Time,eusebio,Eusébio,ST,97,,94,-3,high,Generational
+All-Time,gerd-muller,Gerd Müller,ST,99,,95,-4,high,Generational
+All-Time,romario,Romário,ST,99,,93,-6,medium,World-class
+All-Time,george-weah,George Weah,ST,94,,89,-5,medium,Elite
+All-Time,kenny-dalglish,Kenny Dalglish,ST,93,,90,-3,high,World-class
+All-Time,robert-lewandowski,Robert Lewandowski,ST,96,,92,-4,high,World-class
+All-Time,karim-benzema,Karim Benzema,ST,97,,89,-8,medium,Elite
+All-Time,erling-haaland,Erling Haaland,ST,98,,89,-9,medium,Elite
+All-Time,luis-suarez,Luis Suárez,ST,95,,90,-5,medium,World-class
+All-Time,petr-cech,Petr Čech,GK,93,,90,-3,medium,World-class
+All-Time,tim-howard,Tim Howard,GK,87,,87,0,high,Elite
+All-Time,guillermo-ochoa,Guillermo Ochoa,GK,86,,87,1,high,Elite
+All-Time,keylor-navas,Keylor Navas,GK,91,,89,-2,high,Elite
+All-Time,claudio-bravo,Claudio Bravo,GK,92,,88,-4,medium,Elite
+All-Time,hugo-lloris,Hugo Lloris,GK,86,,84,-2,medium,Strong
+All-Time,vincent-enyeama,Vincent Enyeama,GK,89,,85,-4,limited,Strong
+All-Time,pablo-zabaleta,Pablo Zabaleta,RB,88,,88,0,high,Elite
+All-Time,glen-johnson,Glen Johnson,RB,84,,82,-2,limited,Strong
+All-Time,alvaro-arbeloa,Álvaro Arbeloa,RB,86,,84,-2,medium,Strong
+All-Time,bacary-sagna,Bacary Sagna,RB,85,,84,-1,medium,Strong
+All-Time,stephan-lichtsteiner,Stephan Lichtsteiner,RB,87,,85,-2,medium,Strong
+All-Time,maicon,Maicon,RB,92,,89,-3,high,Elite
+All-Time,darijo-srna,Darijo Srna,RB,84,,83,-1,medium,Strong
+All-Time,ashley-cole,Ashley Cole,LB,87,,87,0,high,Elite
+All-Time,patrice-evra,Patrice Evra,LB,90,,87,-3,high,Elite
+All-Time,fabio-grosso,Fabio Grosso,LB,86,,84,-2,medium,Strong
+All-Time,leighton-baines,Leighton Baines,LB,90,,88,-2,high,Elite
+All-Time,daley-blind,Daley Blind,LB,91,,88,-3,medium,Elite
+All-Time,fabio-coentrao,Fábio Coentrão,LB,85,,85,0,medium,Strong
+All-Time,yuto-nagatomo,Yuto Nagatomo,LB,84,,83,-1,medium,Strong
+All-Time,vincent-kompany,Vincent Kompany,CB,90,,88,-2,high,Elite
+All-Time,pepe,Pepe,CB,87,,88,1,high,Elite
+All-Time,diego-godin,Diego Godín,CB,90,,86,-4,high,Elite
+All-Time,mats-hummels,Mats Hummels,CB,91,,88,-3,high,Elite
+All-Time,per-mertesacker,Per Mertesacker,CB,84,,84,0,medium,Strong
+All-Time,gary-cahill,Gary Cahill,CB,87,,88,1,high,Elite
+All-Time,kolo-toure,Kolo Touré,CB,85,,85,0,high,Strong
+All-Time,diego-lugano,Diego Lugano,CB,85,,83,-2,medium,Strong
+All-Time,winston-reid,Winston Reid,CB,84,,83,-1,medium,Strong
+All-Time,joseph-yobo,Joseph Yobo,CB,84,,83,-1,limited,Strong
+All-Time,daniel-agger,Daniel Agger,CB,84,,83,-1,medium,Strong
+All-Time,martin-demichelis,Martín Demichelis,CB,84,,83,-1,medium,Strong
+All-Time,robert-huth,Robert Huth,CB,84,,83,-1,medium,Strong
+All-Time,philippe-senderos,Philippe Senderos,CB,82,,83,1,medium,Strong
+All-Time,claude-makelele,Claude Makélélé,DM,86,,88,2,high,Elite
+All-Time,gilberto-silva,Gilberto Silva,DM,84,,82,-2,medium,Strong
+All-Time,nigel-de-jong,Nigel de Jong,DM,84,,83,-1,medium,Strong
+All-Time,javier-mascherano,Javier Mascherano,DM,83,,82,-1,medium,Strong
+All-Time,john-obi-mikel,John Obi Mikel,DM,86,,83,-3,medium,Strong
+All-Time,kyle-beckerman,Kyle Beckerman,DM,85,,83,-2,limited,Strong
+All-Time,gennaro-gattuso,Gennaro Gattuso,DM,89,,88,-1,high,Elite
+All-Time,frank-lampard,Frank Lampard,CM,91,,89,-2,high,Elite
+All-Time,michael-essien,Michael Essien,CM,88,,86,-2,high,Elite
+All-Time,sami-khedira,Sami Khedira,CM,83,,82,-1,medium,Strong
+All-Time,bastian-schweinsteiger,Bastian Schweinsteiger,CM,89,,87,-2,high,Elite
+All-Time,michael-bradley,Michael Bradley,CM,84,,82,-2,limited,Strong
+All-Time,sulley-muntari,Sulley Muntari,CM,87,,84,-3,medium,Strong
+All-Time,jermaine-jones,Jermaine Jones,CM,82,,81,-1,limited,Rotation
+All-Time,kaka,Kaká,AM,93,,88,-5,high,Elite
+All-Time,wesley-sneijder,Wesley Sneijder,AM,91,,85,-6,medium,Strong
+All-Time,mesut-ozil,Mesut Özil,AM,88,,86,-2,high,Elite
+All-Time,keisuke-honda,Keisuke Honda,AM,83,,82,-1,medium,Strong
+All-Time,tim-cahill,Tim Cahill,AM,83,,82,-1,medium,Strong
+All-Time,clint-dempsey,Clint Dempsey,AM,89,,87,-2,high,Elite
+All-Time,hakan-yakin,Hakan Yakin,AM,86,,84,-2,limited,Strong
+All-Time,angel-di-maria,Ángel Di María,RW,88,,87,-1,high,Elite
+All-Time,jesus-navas,Jesús Navas,RW,84,,82,-2,medium,Strong
+All-Time,aaron-lennon,Aaron Lennon,RW,83,,82,-1,limited,Strong
+All-Time,joaquin,Joaquín,RW,83,,82,-1,medium,Strong
+All-Time,landon-donovan,Landon Donovan,RW,90,,88,-2,high,Elite
+All-Time,shaun-wright-phillips,Shaun Wright-Phillips,RW,84,,85,1,high,Strong
+All-Time,dirk-kuyt,Dirk Kuyt,RW,84,,83,-1,limited,Strong
+All-Time,salomon-kalou,Salomon Kalou,LW,84,,82,-2,medium,Strong
+All-Time,luis-garcia,Luis García,LW,84,,83,-1,medium,Strong
+All-Time,florent-malouda,Florent Malouda,LW,85,,83,-2,medium,Strong
+All-Time,lukas-podolski,Lukas Podolski,LW,85,,84,-1,medium,Strong
+All-Time,andre-ayew,André Ayew,LW,88,,85,-3,high,Strong
+All-Time,gervinho,Gervinho,LW,85,,84,-1,medium,Strong
+All-Time,damien-duff,Damien Duff,LW,83,,82,-1,medium,Strong
+All-Time,didier-drogba,Didier Drogba,ST,89,,86,-3,high,Elite
+All-Time,miroslav-klose,Miroslav Klose,ST,90,,86,-4,high,Elite
+All-Time,hernan-crespo,Hernán Crespo,ST,87,,85,-2,medium,Strong
+All-Time,asamoah-gyan,Asamoah Gyan,ST,87,,83,-4,medium,Strong
+All-Time,peter-crouch,Peter Crouch,ST,83,,82,-1,limited,Strong
+All-Time,roque-santa-cruz,Roque Santa Cruz,ST,86,,85,-1,medium,Strong
+All-Time,emile-heskey,Emile Heskey,ST,84,,82,-2,limited,Strong
