@@ -1,7 +1,7 @@
 """Three independent browsers in one room. Run against disposable server on PORT."""
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import sys,os
+import sys,os,csv,json
 out=Path('/tmp/auction-onboarding')
 out.mkdir(exist_ok=True)
 base='http://127.0.0.1:'+os.getenv('PORT','3444')
@@ -24,6 +24,40 @@ with sync_playwright() as pw:
    assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),s
    p.screenshot(path=out/(engine+'-'+s+'.jpg'),quality=76)
   h.goto(base)
+  # Exercise every initials fallback and decode the real local files over HTTP.
+  root=Path(__file__).resolve().parents[1]
+  photos=json.loads((root/'data/auctionPhotos.json').read_text(encoding='utf8'))
+  with (root/'audit/v13/register.csv').open(encoding='utf8') as f:
+   profiles=list(csv.DictReader(f))
+  local=[dict(name=r['name'],photo=photos[r['id']]) for r in profiles if r['portrait']=='local']
+  assert h.evaluate("""async ([names,local])=>{
+    const el=document.createElement('div')
+    el.innerHTML=names.map(name=>face({name})).join('')
+    if(![...el.children].every(c=>c.textContent.trim()))return false
+    el.innerHTML=local.map(p=>face(p)).join('')
+    const images=[...el.querySelectorAll('img')]
+    await Promise.all(images.map(img=>img.decode()))
+    return images.length===local.length && images.every(img=>img.naturalWidth>0)
+  }""",[[r['name'] for r in profiles],local])
+  print(engine,len(profiles),'fallbacks and',len(local),'local profiles passed',flush=True)
+  # Hold a failed load so we can inspect both pending and final fallback.
+  pending=[]
+  h.route('**/missing-test.jpg',lambda route:pending.append(route))
+  h.evaluate("""() => {
+    const el=document.createElement('div')
+    el.id='portrait-test'
+    el.innerHTML=face({name:'Ángel Di María',photo:{url:'/missing-test.jpg'}})
+    document.body.append(el)
+  }""")
+  for _ in range(100):
+   if pending:break
+   h.wait_for_timeout(20)
+  assert pending and h.locator('#portrait-test img').is_hidden()
+  assert h.locator('#portrait-test').inner_text()=='ÁD'
+  pending[0].abort()
+  h.wait_for_selector('#portrait-test img',state='detached')
+  assert h.locator('#portrait-test').inner_text()=='ÁD'
+  h.evaluate("document.querySelector('#portrait-test').remove()")
   h.fill('#hostName','North')
   h.locator('.entry button').first.click()
   h.locator('.mode').filter(has_text='Reverse').click()
@@ -40,7 +74,7 @@ with sync_playwright() as pw:
   until(h,"room.options.pace==='Rapid'")
   h.reload()
   h.locator('.ra-config').filter(has_text='Rapid selected').wait_for()
-  for w in [375,1440]:
+  for w in [360,375,768,1440]:
    h.set_viewport_size({'width':w,'height':667 if w==375 else 900})
    h.locator('.ra-presets').scroll_into_view_if_needed()
    assert h.evaluate("Array.from(document.querySelectorAll('.ra-presets button')).every(b=>b.scrollWidth<=b.clientWidth+1)")
@@ -55,7 +89,7 @@ with sync_playwright() as pw:
   for p in (h,x,y):p.wait_for_selector('.ra-dialog')
   snap(h,'rules')
   assert not h.evaluate('room.game||room.deadline')
-  for p,w,height in [(h,375,667),(x,390,844),(y,430,932)]:
+  for p,w,height in [(h,360,667),(x,390,844),(y,430,932)]:
    p.set_viewport_size({'width':w,'height':height})
    for page in range(1,6):
     p.wait_for_selector('[data-step="'+str(page)+'"]')
@@ -76,6 +110,8 @@ with sync_playwright() as pw:
   h.get_by_text('Pause Auction',exact=True).click()
   until(h,"!!room.pause")
   until(x,"!!room.pause")
+  until(y,"!!room.pause")
+  assert len({p.evaluate('[room.game.player.id,room.game.nonce,room.game.open,room.game.deadline].join()') for p in (h,x,y)})==1
   assert x.locator('#ra-claim').is_disabled()
   h.fill('[name=seconds]','4.5')
   # A room snapshot can arrive between editing the duration and pressing Apply.
