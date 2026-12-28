@@ -25,6 +25,7 @@ app.use(
   "/portraits",
   express.static(path.join(__dirname, "public/portraits"), { maxAge: "1d" }),
 );
+require("./games/portraits")(app);
 app.get("/grid-photo/:id/:version", require("./games/gridPhotos").send);
 app.use(express.static(path.join(__dirname, "public")));
 app.get("/health", (_, res) =>

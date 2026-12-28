@@ -111,14 +111,10 @@ function reconcile(g) {
 }
 const money = (x) => "$" + fmt(x) + "M";
 function face(p) {
-  const initials = p.name
-    .split(" ")
-    .map((s) => s[0])
-    .slice(0, 2)
-    .join("");
-  return `<span class="ra-face" aria-hidden="true">${esc(initials)}${p.photo ? `<img alt="" referrerpolicy="no-referrer" decoding="async" style="visibility:hidden" onload="this.style.visibility='visible'" src="${esc(p.photo.url)}" onerror="this.remove()">` : ""}</span>`;
+  return playerImage(p.name, "ra-face", window.footballPhotos?.auction[p.id] || p.photo?.url);
 }
 function credits(p) {
+  if (window.footballPhotos?.auction[p.id]) return creditLink();
   const a = p.photo;
   return a
     ? `<a href="${esc(a.source)}" target="_blank" rel="noopener">Photo · ${esc(a.author)}</a> · <a target="_blank" rel="noopener" href="${esc(a.link)}">${esc(a.license)}</a>`
@@ -365,7 +361,7 @@ function renderAuction() {
  <div class="ra-tier">${esc(p.tier)} · ${esc(p.nation)} · ${p.pos}</div><h2>${esc(p.name)}</h2><div>${[p.pos, ...p.secondary].join(" / ")} · ${esc(p.nation)} · ${esc(p.club)} · ${p.period || p.era}${roles.includes(g.slot) && g.slot !== p.pos ? " · −2 fit" : ""}</div>
  <div id="ra-price">${money(sale?.cost ?? g.floor)}</div>${decision}<div role="status" id="ra-feedback">${esc(indicator)}</div>
  <p>Group ${g.i + 1}/${slots.length} · Next ${g.next || "results"} · ${o.penalty === "Enabled" ? "Penalty" : "Completion"} ${money(g.floor)}</p>
- <small>First valid claim received by the server wins. Network delay counts.</small>${p.photo ? `<details class="ra-credit"><summary>Photo credit</summary>${credits(p)}</details>` : ""}`;
+ <small>First valid claim received by the server wins. Network delay counts.</small>${credits(p) ? `<details class="ra-credit"><summary>Photo credit</summary>${credits(p)}</details>` : ""}`;
   // A room snapshot can arrive while the host is entering a duration.
   const priorInput = document.querySelector(".ra-tools [name=seconds]");
   const restoreFocus = priorInput && document.activeElement === priorInput;
