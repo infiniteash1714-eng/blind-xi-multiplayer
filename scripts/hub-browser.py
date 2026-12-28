@@ -36,6 +36,16 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
   sizes=[320,375,768,1440,390]
   snap(a,'home',sizes)
   print(a.evaluate("""async()=>{const ds=[];let t=performance.now();for(let i=0;i<21;i++){await new Promise(requestAnimationFrame);ds.push(performance.now()-t);t=performance.now()}return {load:performance.getEntriesByType('navigation')[0].loadEventEnd,shift:shiftSum,bytes:performance.getEntriesByType('resource').reduce((s,r)=>s+r.transferSize,0),medianFrame:ds.sort((a,b)=>a-b)[10]}}"""),flush=True)
+  previews=a.locator('.fixtures button')
+  assert previews.count()==5
+  for i in range(5):
+   item=previews.nth(i)
+   item.press('Enter');a.wait_for_selector('dialog.playbook')
+   assert a.evaluate("document.activeElement.closest('dialog')!==null")
+   if i==2:snap(a,'guide',(320,390))
+   a.keyboard.press('Escape')
+   a.wait_for_selector('dialog.playbook',state='detached')
+   assert item.evaluate("btn=>document.activeElement===btn")
   a.locator('.entry button').first.click();a.wait_for_selector('#error.show');snap(a,'error',(390,))
   a.fill('#hostName','Shadow');a.locator('.entry button').first.click();a.wait_for_selector('.mode')
   snap(a,'create')
@@ -46,6 +56,7 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
   a.reload();a.wait_for_selector('.mode')
   a.evaluate('socket.disconnect()');snap(a,'offline',(390,))
   a.evaluate('socket.connect()');wait(a,'socket.connected&&room.players.every(p=>p.online)')
+  assert not a.locator("#error.show").count()
   for i,key in enumerate(['xi','higher','who']):
    a.locator('.mode').nth(i).click()
    for p in (a,c):wait(p,f"room.options.mode==='{key}'")

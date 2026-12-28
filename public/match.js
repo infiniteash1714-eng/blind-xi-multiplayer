@@ -96,7 +96,7 @@ function controls() {
   document.querySelector("#matchbar").innerHTML = room
     ? `${room.multiple ? "Shared session · first answer counts" : ""} ${room.hostAway ? "Host offline · transfer after 60s" : ""}
  ${room.pause ? '<b>Paused · resumes in <span id="autoResume"></span>s</b>' : ""}
- ${active && host ? (room.pause ? "<button onclick=\"request('resumeClock')\">Resume</button>" : `<button onclick="request('pause')" ${room.pauses >= 2 ? "disabled" : ""}>Pause · ${2 - room.pauses} left</button>`) : ""}`
+ ${active && host ? (room.pause ? "<button onclick=\"request('resumeClock')\">Resume</button>" : `<button onclick="request('pause')" ${room.pauses >= 2 ? "disabled" : ""}>Pause · ${2 - room.pauses} left</button>`) : ""}`.trim()
     : "";
   if (room?.pause)
     document

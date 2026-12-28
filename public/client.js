@@ -71,21 +71,28 @@ socket.on("storageUnavailable", () => {
   document.querySelector("#app").inert = true;
   warn("Room saving unavailable. Play stopped. Reconnect after recovery.");
 });
+let noticeTimer;
+const disconnectedNotice = "Connection lost. Reconnecting…";
 function warn(msg) {
+  clearTimeout(noticeTimer);
   let e = document.querySelector("#error");
   e.textContent = msg;
   e.classList.add("show");
-  setTimeout(() => e.classList.remove("show"), 4500);
+  noticeTimer = setTimeout(() => e.classList.remove("show"), 4500);
 }
-function request(event, payload = {}) {
+function request(event, payload = {}, done) {
   if (!socket.connected) return warn("Reconnecting…");
   socket.emit(event, { ...payload, ...(session || {}) }, (res) => {
+    done?.();
     if (!res?.ok) {
       warn(res?.error || "Request failed");
       return;
     }
     if (event === "create" || event === "join") {
       session = { code: res.code, secret: res.secret };
+      if (event === "create" && preferredMode)
+        request("settings", { key: "mode", value: preferredMode });
+      preferredMode = null;
       safeSession.setItem("blindxi.session", JSON.stringify(session));
       safeLocal.setItem("blindxi.session", JSON.stringify(session));
       history.replaceState(null, "", "/?room=" + res.code);
@@ -214,16 +221,17 @@ function renderContent() {
     }<div class="game-grid"><aside class="team-panel"><div class="team-header"><div><small>Pick ${Math.min(n, r.picks.length + 1)} / ${n}</small><h2>${done ? "ROUND COMPLETE" : esc(nameOf(turn))}</h2></div><div class="team-count">${squad.length}/11</div></div><div class="team-tabs">${join(room.players, (p) => `<button onclick="activeTab='${p.id}';render()" class="${activeTab === p.id ? "selected" : ""}">${esc(p.name)}${p.id === room.me ? " (You)" : ""}</button>`)}</div>${pitch(activeTab)}<div class="team-panel-footer"><b>${esc(nameOf(activeTab))}</b><span>${squad.length} / 11 players</span></div></aside><div class="draft-panel"><div class="draft-hero"><div><div class="kicker">ROUND ${room.index + 1} OF 11 · 2025/26 · BIG FIVE</div><h1>${esc(r.title)}</h1><p>${done ? "All picks in" : r.order[r.picks.length + 1] ? "Up next · " + esc(nameOf(r.order[r.picks.length + 1])) : "Last pick"} · ${6 - r.picks.length} available</p></div><div class="top-info"><b>5 leagues</b><span>Shared live room</span></div></div><div class="pick-order">${join(r.order, (id, k) => `<span class="${!done && k === r.picks.length ? "now" : k < r.picks.length ? "completed" : ""}">${k + 1}. ${esc(nameOf(id))} ${k < r.picks.length ? "✓" : ""}</span>`)}</div><div class="draft-tools"><strong>${done ? "ALL SIX REVEALED · Unpicked players shown below" : turn === room.me ? "YOUR PICK" : esc(nameOf(turn)) + " IS PICKING"}</strong>${!done ? `<div class="timer-pill"><span>⏱ PICK TIMER</span><b id="pick-clock">${String(Math.floor((room.pickSeconds || 120) / 60)).padStart(2, "0")}:${String((room.pickSeconds || 120) % 60).padStart(2, "0")}</b><small>Auto-pick at zero</small></div>` : ""}<div class="rate-switch"><button class="${!per90 ? "on" : ""}" onclick="per90=false;render()">Totals</button><button class="${per90 ? "on" : ""}" onclick="per90=true;render()">Per 90</button></div></div><div class="draft-cards">${join(r.cards, (p, j) => card(p, j))}</div><div class="controls">${done && host ? `<button class="next-btn" onclick="request('next')">${room.index === 10 ? "See final teams" : "Next position"} →</button>` : done ? '<p class="draft-hint">Waiting for host to advance.</p>' : '<p class="draft-hint">Only the active manager can select. Revealed picks update for everyone.</p>'}</div><div class="footnote">Bars show each card's relative strength among these six options (0–100%). Green = high, amber = mid, red = low. They are not league-wide percentiles. Season dataset carried over from Big Five edition.</div></div></div>`;
 }
 function landing() {
+  document.querySelector("dialog.playbook")?.close();
   controls();
-  let pre = new URLSearchParams(location.search).get("room") || "";
-  document.querySelector("#app").innerHTML =
-    `<div class="landing"><div class="kicker">PRIVATE ROOMS / 2–6 MANAGERS</div><h1>FOOTY RUMBLE</h1><div class="game-subtitle">GAMES HUB · V2.1</div><p>Draft a team, compare real stats or identify a player. Invite friends with one link.</p><div class="games-hub">${join(Object.values(modes), (v, i) => `<div class="game-tile"><small>GAME 0${v === "Reverse Auction" ? 5 : i + 1}</small><b>${v}</b><small>${["Build your XI", "Last one standing", "Five clues, one name", "Connect three · 2–6", "Watch the price. Claim first."][i]}</small></div>`)}</div><div class="entry"><h2>Create a room</h2><input id="hostName" maxlength="28" placeholder="Your manager name"><button onclick="request('create',{name:document.querySelector('#hostName').value})">Create private room →</button></div><div class="entry"><h2>Join friends</h2><input id="joinName" maxlength="28" placeholder="Your manager name"><input id="joinCode" maxlength="6" value="${esc(pre)}" placeholder="6-character room code"><button onclick="request('join',{name:document.querySelector('#joinName').value,code:document.querySelector('#joinCode').value})">Join room →</button></div><div><button onclick="watchAuction(document.querySelector('#joinCode').value)">Watch live auction</button></div></div>`;
+  const pre = new URLSearchParams(location.search).get("room") || "";
+  document.querySelector("#app").innerHTML = club(pre);
+  if (pre) document.querySelector("#joinName").focus({ preventScroll: true });
 }
 function lobby() {
   let host = room.hostId === room.me,
     n = room.players.length;
   document.querySelector("#app").innerHTML =
-    `<div class="lobby-v2"><div class="lobby-top"><div class="brand-mark">◈</div><div><b>FOOTY RUMBLE <span>GAMES HUB</span></b><small>PRIVATE MULTIPLAYER</small></div><div class="lobby-live"><i></i> PRIVATE ROOM</div></div><div class="lobby-body"><section class="lobby-intro"><div class="kicker">CHOOSE A GAME</div>${selector(host)}${guide(host)}</section><section class="lobby-side"><div class="invite-box"><div class="invite-caption">YOUR PRIVATE ROOM CODE</div><div class="invite-code">${esc(room.code)}</div><button class="action invite-button" onclick="copyInvite()">⧉ Copy invitation link</button><small>Share the link or room code with your friends</small></div><div class="manager-box"><div class="manager-head"><h2>MANAGERS <span>${n}/6</span></h2><span class="ready-indicator">● ${room.players.filter((p) => p.online).length} online</span></div><div class="manager-list">${join(room.players, (p, i) => `<div class="manager-entry ${p.online ? "" : "offline"}"><span class="manager-avatar">${esc(p.name.charAt(0).toUpperCase())}</span><div class="manager-meta"><b>${esc(p.name)}</b><small>${p.id === room.hostId ? "♛ HOST" : `MANAGER ${i + 1}`}${p.id === room.me ? " · YOU" : ""}</small></div><span class="manager-status">${!p.online ? "Offline" : p.id === room.hostId ? "Host" : p.ready ? "✓ Ready" : "Preparing"}</span>${host && p.id !== room.me ? `<button class="kick-btn" onclick="kickManager('${p.id}')" title="Remove manager">Kick</button>` : ""}</div>`)}</div><div class="waiting-spots">${join(Array.from({ length: Math.max(0, Math.min(3, 6 - n)) }), () => "<span>+ Waiting for manager</span>")}</div></div>${readyPanel(host)}${host ? '<button class="end-room-btn" onclick="endRoom()">End room for everyone</button>' : ""}<p class="lobby-note">Minimum 2 managers · Switch games after the final whistle</p></section></div></div>`;
+    `<div class="lobby-v2"><div class="squad-head"><div><small>PRIVATE ROOM &nbsp; / &nbsp; ${host ? "HOST" : "GUEST"}</small><h1>Match setup</h1></div><button onclick="learn('${room.options.mode}')">How to play &nbsp; ?</button></div><div class="lobby-body"><section class="lobby-intro">${selector(host)}${guide(host)}</section><section class="lobby-side"><div class="invite-box"><div class="invite-caption">INVITE CODE</div><div class="invite-code">${esc(room.code)}</div><button class="action invite-button" onclick="copyInvite()">⧉ Copy invitation link</button><small>Share the link or room code with your friends</small></div><div class="manager-box"><div class="manager-head"><h2>MANAGERS <span>${n}/6</span></h2><span class="ready-indicator">● ${room.players.filter((p) => p.online).length} online</span></div><div class="manager-list">${join(room.players, (p, i) => `<div class="manager-entry ${p.online ? "" : "offline"}"><span class="manager-avatar">${esc(p.name.charAt(0).toUpperCase())}</span><div class="manager-meta"><b>${esc(p.name)}</b><small>${p.id === room.hostId ? "HOST" : `MANAGER ${i + 1}`}${p.id === room.me ? " · YOU" : ""}</small></div><span class="manager-status">${!p.online ? "Offline" : p.id === room.hostId ? "Host" : p.ready ? "✓ Ready" : "Preparing"}</span>${host && p.id !== room.me ? `<button class="kick-btn" onclick="kickManager('${p.id}')" title="Remove manager">Kick</button>` : ""}</div>`)}</div><div class="waiting-spots">${join(Array.from({ length: Math.max(0, Math.min(1, 6 - n)) }), () => "<span>+ Waiting for manager</span>")}</div></div>${readyPanel(host)}${host ? '<button class="end-room-btn" onclick="endRoom()">End room for everyone</button>' : ""}<p class="lobby-note">Minimum 2 managers · Switch games after the final whistle</p></section></div></div>`;
 }
 function results() {
   let ranks = room.teams
@@ -247,7 +255,7 @@ function results() {
             (x) => esc(nameOf(x.id)) + " ",
           )
         : esc(nameOf(ranks[0].id)) + " WINS THE DRAFT"
-    }</h1><p>Transparent XI Score / 100 · 80% quality · 15% positional fit · 5% team balance</p><details class="score-explain"><summary>How is the score calculated?</summary><p><b>Player quality (80 points):</b> Source rating scaled from 5.0–8.5, with low-minute performances gently regressed toward 6.5. <b>Positional fit (15 points):</b> Full credit for players selected from their drafted role's position pool. <b>Balance (5 points):</b> Small, capped bonus for defensive actions, midfield contribution and attacking output. No club or nationality chemistry bonuses. These are game scoring rules, not official football ratings.</p></details><div class="final-teams">${join(ranks, (t, i) => `<div class="final-team"><h2>${1 + ranks.findIndex((x) => x.score.total === t.score.total)}. ${esc(nameOf(t.id))}</h2><strong>${t.score.total.toFixed(2)} / 100</strong><div class="score-parts"><div><span>Player quality</span><b>${t.score.quality.toFixed(2)} / 80</b></div><div><span>Positional fit</span><b>${t.score.fit.toFixed(2)} / 15</b></div><div><span>Team balance</span><b>${t.score.balance.toFixed(2)} / 5</b></div></div>${pitch(t.id)}${join(t.picks, (b) => `<div class="list-entry"><span>${roles[b.slot]} · ${esc(b.player.name)} <small>${esc(b.player.club)} · ${esc(b.player.league)}</small></span><b>${Number(b.player.r || 0).toFixed(2)}</b></div>`)}</div>`)}</div></div>`;
+    }</h1><p>Transparent XI Score / 100 · 80% quality · 15% positional fit · 5% team balance</p><details class="score-explain"><summary>How is the score calculated?</summary><p><b>Player quality (80 points):</b> Source rating scaled from 5.0–8.5, with low-minute performances gently regressed toward 6.5. <b>Positional fit (15 points):</b> Full credit for players selected from their drafted role's position pool. <b>Balance (5 points):</b> Small, capped bonus for defensive actions, midfield contribution and attacking output. No club or nationality chemistry bonuses. These are game scoring rules, not official football ratings.</p></details><div class="final-teams">${join(ranks, (t, i) => `<div class="final-team"><h2>${1 + ranks.findIndex((x) => x.score.total === t.score.total)}. ${esc(nameOf(t.id))}</h2><strong>${t.score.total.toFixed(2)} / 100</strong><div class="score-parts"><div><span>Player quality</span><b>${t.score.quality.toFixed(2)} / 80</b></div><div><span>Positional fit</span><b>${t.score.fit.toFixed(2)} / 15</b></div><div><span>Team balance</span><b>${t.score.balance.toFixed(2)} / 5</b></div></div>${pitch(t.id)}<h3>Draft order</h3>${join(t.picks, (b, i) => `<div class="list-entry"><span>${i + 1}. ${roles[b.slot]} · ${esc(b.player.name)} <small>${esc(b.player.club)} · ${esc(b.player.league)}</small></span><b>${Number(b.player.r || 0).toFixed(2)}</b></div>`)}</div>`)}</div></div>`;
 }
 
 function toggleHostTools() {
@@ -289,7 +297,11 @@ socket.on("room", (r) => {
     (!room?.game || r.game.phase === "intro" || r.status !== room.status)
   )
     window.scrollTo(0, 0);
+  if (room?.options.mode !== r.options.mode || r.status !== "lobby")
+    document.querySelector("dialog.playbook")?.close();
   room = r;
+  recordRound(r);
+  if (r.options.mode === "who") loadNames();
   if (document.querySelector("#ra-awards")?.dataset.match !== r.game?.match)
     document.querySelector("#ra-awards")?.remove();
   if (!synced) offset = r.now - Date.now();
@@ -299,6 +311,9 @@ socket.on("room", (r) => {
   countdown();
 });
 socket.on("connect", () => {
+  const notice = document.querySelector("#error");
+  if (notice.textContent === disconnectedNotice)
+    notice.classList.remove("show");
   const watch = new URLSearchParams(location.search).get("watch");
   if (watch) return watchAuction(watch);
   const invite = new URLSearchParams(location.search)
@@ -330,7 +345,13 @@ socket.on("connect", () => {
     });
   else landing();
 });
-socket.on("disconnect", () => warn("Connection lost. Reconnecting…"));
+socket.on("disconnect", () => {
+  for (const b of document.querySelectorAll(".entry button")) {
+    b.disabled = false;
+    b.removeAttribute("aria-busy");
+  }
+  warn(disconnectedNotice);
+});
 
 socket.on("removed", (data) => {
   room = null;
@@ -400,12 +421,13 @@ function selector(host) {
     who: ["rounds", "interval", "min"],
   };
   return (
+    '<div class="mode-strip">' +
     join(
       Object.entries(modes),
       ([k, v], i) =>
-        `<button class="mode ${o.mode === k ? "chosen-mode" : ""}" ${host ? "" : "disabled"} onclick="request('settings',{key:'mode',value:'${k}'})"><small>0${k === "auction" ? 5 : i + 1}</small> ${v}</button>`,
+        `<button data-mode="${k}" aria-pressed="${k === o.mode}" class="mode ${o.mode === k ? "chosen-mode" : ""}" ${host ? "" : "disabled"} onclick="request('settings',{key:'mode',value:'${k}'})">${emblem(k)} ${v}</button>`,
     ) +
-    `<p>${{ auction: "Build the strongest team. First valid claim received by the server wins.", ttt: "Two play, up to four queue. Match both headers with a footballer. Three in a row wins.", xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Speed adds up to 50 on clues 1–4. Club is a flat 100." }[o.mode]}</p>` +
+    `</div><div class="choice-summary"><h2>${modes[o.mode]}</h2><p>${{ auction: "Build the strongest team. First valid claim received by the server wins.", ttt: "Two play, up to four queue. Match both headers with a footballer. Three in a row wins.", xi: "Draft eleven positions from six hidden cards each. Each paired round reverses the order.", higher: "Pick the higher or lower value. A miss costs a life. Last manager standing wins.", who: "Five clues, one guess each. Base points by clue · 500 / 400 / 300 / 200 / 100. Speed adds up to 50 on clues 1–4. Club is a flat 100." }[o.mode]}</p></div>` +
     (o.mode === "auction" ? auctionPresets(host) : "") +
     join(fields[o.mode], (k) => {
       const [label, ...values] = inputs[k];
@@ -456,7 +478,7 @@ function submitAnswer(value) {
 }
 function comparison(g, me) {
   const disabled = g.locked || !me.lives || g.phase !== "play";
-  return `<div class="kicker">OCT 2025 SNAPSHOT · ${g.unit}</div><h1>Who has the <span class="you">${g.direction}</span> value?</h1><h2>${metric(g.key)}</h2><p>${me.lives ? me.lives + (me.lives === 1 ? " life remaining" : " lives remaining") : "Spectating"} ${g.values ? " · Gap " + (100 * g.gap).toFixed(1) + "% · " + esc(g.pair[g.correct].name) + " wins" : ""}</p><div class="duel">${join(g.pair, (p, i) => `<button class="versus ${g.choice === i ? "chosen" : ""} ${g.correct === i ? "winner" : ""}" onclick="submitAnswer(${i})" ${disabled ? "disabled" : ""}><small>${g.choice === i ? "Your pick" : i + 1} · ${esc(p.pos)} · ${fmt(p.min)} min</small><strong>${esc(p.name)}</strong>${esc(p.club)} · ${esc(p.league)}${g.values ? `<strong>${g.values[i]}</strong><progress max="${Math.max(...g.values)}" value="${g.values[i]}"></progress>Top ${g.top[i]}% · Big Five ${g.correct === i ? "✓" : ""}` : ""}</button>`)}</div><p>${g.outcome ? g.outcome + (g.outcome === "Incorrect" || g.outcome === "No pick" ? '<span class="loss"> · Life lost</span>' : "") : !me.lives ? "Spectating" : g.locked ? "✓ Locked in" : "Tap a player or use 1 / 2 or arrow keys"}</p>`;
+  return `<div class="kicker">OCT 2025 SNAPSHOT · ${g.unit}</div><h1>Who has the <span class="you">${g.direction}</span> value?</h1><h2>${metric(g.key)}</h2><p><span class="lives" aria-hidden="true">${"♥ ".repeat(me.lives)}</span>${me.lives ? me.lives + (me.lives === 1 ? " life remaining" : " lives remaining") : "Spectating"} ${g.values ? " · Gap " + (100 * g.gap).toFixed(1) + "% · " + esc(g.pair[g.correct].name) + " wins" : ""}</p><div class="duel">${join(g.pair, (p, i) => `<button data-side="${i}" class="versus ${g.choice === i ? "chosen" : ""} ${g.correct === i ? "winner" : ""}" onclick="submitAnswer(${i})" ${disabled ? "disabled" : ""}><small>${g.choice === i ? "✓ Your pick" : "0" + (i + 1)} · ${esc(p.pos)} · ${fmt(p.min)} min</small><strong>${esc(p.name)}</strong>${esc(p.club)} · ${esc(p.league)}${g.values ? `<strong>${g.values[i]}</strong><progress max="${Math.max(...g.values)}" value="${g.values[i]}"></progress>Top ${g.top[i]}% · Big Five ${g.correct === i ? "✓" : ""}` : ""}</button>`)}</div><p>${g.outcome ? g.outcome + (g.outcome === "Incorrect" || g.outcome === "No pick" ? '<span class="loss"> · Life lost</span>' : "") : !me.lives ? "Spectating" : g.locked ? "✓ Locked in" : "Tap a player or use 1 / 2 or arrow keys"}</p>`;
 }
 document.addEventListener("keydown", (e) => {
   if (
@@ -483,17 +505,28 @@ const fold = (x) =>
     .replaceAll("ı", "i")
     .replaceAll("ß", "ss")
     .replace(/\s+/g, " ");
-let names = [];
-fetch("/names")
-  .then((r) => r.json())
-  .then(
-    (a) =>
-      (names = [...new Map(a.map((n) => [fold(n), n]))].map(([key, n]) => [
-        n,
-        key,
-      ])),
-  )
-  .catch(() => warn("Suggestions unavailable. Type the full name."));
+let names = [],
+  loadingNames;
+function loadNames() {
+  if (loadingNames) return;
+  loadingNames = fetch("/names")
+    .then((r) => r.json())
+    .then(
+      (a) =>
+        (names = [...new Map(a.map((n) => [fold(n), n]))].map(([key, n]) => [
+          n,
+          key,
+        ])),
+    )
+    .then(() => {
+      const field = document.querySelector("#guess");
+      if (field && !field.disabled) suggest(field);
+    })
+    .catch(() => {
+      loadingNames = null;
+      warn("Suggestions unavailable. Type the full name.");
+    });
+}
 function suggest(input) {
   const q = fold(input.value.trim());
   document.querySelector("#suggest").innerHTML = q
@@ -557,8 +590,8 @@ function arena() {
           )}<button onclick="endRoom()">End room</button></details>`
         : ""
     }</div>
-<main class="arena"><div class="timer-pill">Round ${g.round}${higher ? "" : " / " + room.options.rounds} · ${end ? "Full time" : g.phase === "reveal" ? "Reveal" : higher ? "Make your pick" : "Clue " + g.tier + " / 5"} <b id="pick-clock"></b></div>
-${end ? `<h1>${leaders.length === 1 ? esc(nameOf(leaders[0].id)) + " wins!" : higher ? "Draw · last survivors eliminated together" : "Draw · equal points"}</h1>` : higher ? comparison(g, me) : quiz(g, me)}
+<main class="arena ${higher ? "challenge" : "quiz-night"} ${end ? "final-score" : ""}"><div class="timer-pill">Round ${g.round}${higher ? "" : " / " + room.options.rounds} · ${end ? "Full time" : g.phase === "reveal" ? "Reveal" : higher ? "Make your pick" : "Clue " + g.tier + " / 5"} <b id="pick-clock"></b></div>
+${end ? `<h1>${leaders.length === 1 ? esc(nameOf(leaders[0].id)) + " wins!" : higher ? "Draw · last survivors eliminated together" : "Draw · equal points"}</h1><p>${higher ? (g.outcome === "Round cancelled" ? "Last manager remaining after a removal" : leaders.length === 1 ? "Last manager with a life remaining" : "No lives remaining") : "Most clue points, including speed bonuses"}</p>` : higher ? comparison(g, me) : quiz(g, me)}
 <section class="manager-box"><h2>${end ? "Final rankings" : "Live standings"}</h2>${join(
       g.board,
       (x, i) => {
@@ -568,7 +601,7 @@ ${end ? `<h1>${leaders.length === 1 ? esc(nameOf(leaders[0].id)) + " wins!" : hi
           ) + 1;
         return `<div class="clue"><b>${rank}. ${esc(nameOf(x.id))}</b><span>${higher ? `${x.lives ? "♥".repeat(x.lives) : "Out R" + x.out} ${x.locked && g.phase === "play" ? "✓ Locked" : ""}${end ? ` · ${x.hits || 0} correct / ${x.misses || 0} missed (${x.timeouts || 0} timeouts) · ${Math.round((100 * (x.hits || 0)) / Math.max(1, (x.hits || 0) + (x.misses || 0)))}% · ${x.out ? x.out - 1 : g.round} survived` : x.out < g.round ? " · Spectating" : x.outcome ? " · " + x.outcome : ""} · Best streak ${x.best}` : `${x.total} pts · ${x.hits} solved · ${end ? "Avg clue " + (x.hits ? (x.tiers / x.hits).toFixed(1) : "—") + " · Accuracy " + (x.guesses ? Math.round((100 * x.hits) / x.guesses) + "%" : "—") : g.player ? x.base + " + " + x.bonus + " speed" : ""}`} · Fastest ${x.fastest == null ? "—" : (x.fastest / 1000).toFixed(2) + "s"}</span></div>`;
       },
-    )}</section></main>`;
+    )}</section>${end ? highlights() : ""}</main>`;
   const next = document.querySelector("#guess");
   if (input && next) {
     next.value = value;

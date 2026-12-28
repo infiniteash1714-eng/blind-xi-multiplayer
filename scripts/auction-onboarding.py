@@ -89,6 +89,14 @@ with sync_playwright() as pw:
    snap(p,'live'+str(p.viewport_size['width']))
    box=p.locator('#ra-claim').bounding_box()
    assert box['y']+box['height']<=p.viewport_size['height'],box
+  if engine=='chromium':
+   for w,height in [(320,640),(768,1024),(1440,900)]:
+    x.set_viewport_size(dict(width=w,height=height))
+    x.evaluate("scrollTo(0,0)")
+    snap(x,'live'+str(w))
+    box=x.locator('#ra-claim').bounding_box()
+    assert box['y']>=0 and box['y']+box['height']<=height,box
+   x.set_viewport_size(dict(width=390,height=844))
   h.click('.ra-tools summary');h.get_by_text('Resume Auction',exact=True).click()
   until(h,"!room.pause");h.click('.ra-tools summary')
   h.tap('#ra-claim')
@@ -106,6 +114,7 @@ with sync_playwright() as pw:
   h.wait_for_selector('.ra-history',timeout=130000)
   assert h.evaluate('room.game.board.every(b=>b.picks.length===5)')
   snap(h,'results')
+  snap(x,'results390')
   h.reload();h.wait_for_selector('.ra-history')
   h.get_by_text('Play Again').click()
   h.wait_for_selector('#ra-ready')

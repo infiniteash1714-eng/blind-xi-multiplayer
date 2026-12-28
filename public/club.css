@@ -1,0 +1,1400 @@
+/* Matchday — club colours, typography and component states */
+:root {
+  --ink: #071421;
+  --surface: #102336;
+  --raised: #193249;
+  --edge: #31495c;
+  --type: #f9f7ec;
+  --muted: #b4c6d4;
+  --gold: #ffc344;
+  --mint: #56e6bc;
+  --bad: #ff998c;
+  --display: sport, Impact, sans-serif;
+  --gutter: clamp(14px, 4vw, 64px);
+  --radius: 14px;
+  --lift: 0 18px 52px #0006;
+  --step: 8px;
+  color-scheme: dark;
+}
+body {
+  background: var(--ink);
+  color: var(--type);
+  font:
+    15px/1.42 system-ui,
+    sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+  --edge: #31495c;
+  --mute: var(--muted);
+}
+body :is(button, select, input, summary) {
+  touch-action: manipulation;
+  min-height: 44px;
+}
+body button {
+  justify-content: center;
+  background: var(--raised);
+  border: 1px solid var(--edge);
+  font: 650 14px/1.25 system-ui;
+  border-radius: 9px;
+  transition:
+    transform 0.15s,
+    background 0.15s;
+}
+body :is(input, select) {
+  font: 16px system-ui;
+}
+body button:enabled:active {
+  transform: scale(0.98);
+}
+body button:disabled {
+  cursor: default;
+}
+body button[aria-busy="true"] {
+  cursor: progress;
+  opacity: 0.7;
+}
+body .action,
+body .entry .action,
+body .lobby-v2 button.action,
+body dialog .action {
+  background: var(--gold);
+  color: var(--ink);
+  border-color: transparent;
+  font-weight: 800;
+}
+body .action:disabled,
+body .lobby-v2 .action:disabled {
+  background: #344c60;
+  color: #cad7df;
+}
+body button.action:enabled:hover,
+body .entry button.action:enabled:hover {
+  background: #ffdb84;
+  color: var(--ink);
+}
+body :focus-visible {
+  outline: 3px solid var(--mint) !important;
+  outline-offset: 3px;
+}
+body .rail {
+  min-height: 62px;
+  margin: auto;
+  padding: 8px max(var(--gutter), calc((100% - 1220px) / 2));
+  background: var(--ink);
+  border-bottom: 1px solid #253747;
+  gap: 16px;
+  justify-content: start;
+}
+.rail .wordmark {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font: 25px/1 var(--display);
+  text-transform: uppercase;
+  color: var(--type);
+  letter-spacing: -0.02em;
+}
+.wordmark svg {
+  width: 32px;
+  height: 34px;
+  color: var(--gold);
+}
+.wordmark em,
+.headline em {
+  color: var(--gold);
+  font-style: normal;
+}
+.rail #connection {
+  color: var(--mint);
+  font-weight: 600;
+  margin-left: auto;
+}
+.rail #matchbar {
+  margin: 0;
+}
+.rail #matchbar:empty {
+  display: none;
+}
+.rail button,
+.lineup button,
+.squad-head button {
+  background: none;
+  border: 1px solid var(--edge);
+  padding: 8px 14px;
+  font-size: 13px;
+}
+body #error {
+  background: #f8eee1;
+  color: #401b18;
+  box-shadow: var(--lift);
+  border-left: 5px solid #ee644e;
+  left: 50%;
+  right: auto;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  max-width: 450px;
+  width: 90%;
+  font-weight: 650;
+  pointer-events: none;
+}
+body .club,
+body .lobby-v2 {
+  width: min(1220px, 100% - 2 * var(--gutter));
+  margin: 0 auto;
+  padding: 0 0 36px;
+  background: none;
+  min-height: 0;
+}
+.marquee {
+  display: flex;
+  align-items: center;
+  position: relative;
+  min-height: clamp(340px, 30vw, 418px);
+  isolation: isolate;
+}
+.poster {
+  position: absolute;
+  inset: 0 -2% 0 39%;
+  background: url("/matchday.webp") center / contain no-repeat;
+  z-index: -1;
+  mask-image:
+    linear-gradient(90deg, transparent, #000 14%, #000 88%, transparent),
+    linear-gradient(transparent, #000 4%, #000 85%, transparent);
+  mask-composite: intersect;
+}
+.headline {
+  padding: 32px 0;
+}
+.eyebrow,
+.squad-head small,
+.playbook small,
+.ticket label,
+.club .poster-icon small,
+.lobby-v2 .invite-caption {
+  font: 750 11px/1.4 system-ui;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--mint);
+}
+.eyebrow:before {
+  content: "";
+  width: 32px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    115deg,
+    transparent 0 4px,
+    currentColor 4px 8px
+  );
+}
+.club h1,
+.club h2,
+.playbook h2,
+.squad-head h1,
+.choice-summary h2,
+.gridrow b,
+.arena h1,
+.finished h1,
+.draft-hero h1,
+.ra .ra-stage h2,
+.ra-dialog h2,
+.arena .manager-box h2,
+.ra h3 {
+  font: normal clamp(34px, 4vw, 62px)/1 var(--display);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  margin: 0;
+  color: var(--type);
+}
+.club h1 {
+  font-size: clamp(72px, 8.3vw, 118px);
+  line-height: 0.92;
+  margin: 21px 0 17px;
+  letter-spacing: -0.035em;
+}
+.headline p {
+  font-size: 16px;
+  color: #d0dde5;
+  margin: 0;
+  max-width: 440px;
+}
+.ticket {
+  display: grid;
+  grid-template-columns: 45% 1fr;
+  background: var(--surface);
+  padding: 20px;
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  gap: 22px;
+}
+.club .entry {
+  display: flex;
+  align-items: end;
+  gap: 12px;
+  min-width: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+}
+.club .entry + .entry {
+  padding-left: 22px;
+  border-left: 1px solid var(--edge);
+}
+.ticket label {
+  flex: 1;
+  min-width: 0;
+  letter-spacing: 0.09em;
+  display: block;
+}
+.club .entry input,
+body .host-settings select,
+.arena input,
+.gridpick input {
+  display: block;
+  margin: 6px 0 0;
+  border-radius: 8px;
+  background: var(--ink);
+  color: var(--type);
+  border: 1px solid #42596d;
+  padding: 10px;
+  min-width: 0;
+  font: 16px system-ui;
+}
+#joinCode {
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+}
+.club .entry button {
+  width: auto;
+  font-size: 14px;
+  white-space: nowrap;
+  padding: 10px 17px;
+}
+.club .entry:last-child button {
+  background: var(--mint);
+  color: var(--ink);
+  min-width: 132px;
+}
+.club .entry:last-child button:hover {
+  background: #a4f6dc;
+}
+.ticket.invited form:last-child {
+  order: -1;
+  border: none;
+  padding-left: 0;
+}
+.lineup,
+.squad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 32px 0 14px;
+}
+.club .lineup button {
+  border: 0;
+  color: var(--muted);
+  padding: 6px;
+}
+.club h2 {
+  font-size: 32px;
+}
+.fixtures {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+[data-mode="xi"] {
+  --accent: var(--mint);
+}
+[data-mode="higher"] {
+  --accent: #ff9775;
+}
+[data-mode="who"] {
+  --accent: #c4abff;
+}
+[data-mode="ttt"] {
+  --accent: #8dc9ff;
+}
+[data-mode="auction"] {
+  --accent: var(--gold);
+}
+.fixtures button {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  align-items: stretch;
+  justify-content: start;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.fixtures button:hover:enabled {
+  background: none;
+  color: var(--accent);
+}
+.fixtures button > b {
+  font: 25px/1.1 var(--display);
+  text-transform: uppercase;
+  margin-top: 6px;
+}
+.fixtures button > span:last-child {
+  color: var(--muted);
+  font: 14px/1.4 system-ui;
+}
+.poster-icon,
+.guide-art {
+  position: relative;
+  display: flex;
+  height: 112px;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--ink);
+  isolation: isolate;
+}
+.poster-icon:before,
+.guide-art:before {
+  content: "";
+  position: absolute;
+  inset: -30%;
+  background: repeating-linear-gradient(
+    120deg,
+    transparent 0 18px,
+    #0002 18px 20px
+  );
+  z-index: -1;
+}
+[data-mode="xi"] .poster-icon:before {
+  background: repeating-linear-gradient(
+    90deg,
+    #0001 0 28px,
+    transparent 28px 56px
+  );
+  transform: rotate(-19deg);
+}
+[data-mode="who"] .poster-icon:before {
+  background: radial-gradient(#1113 1.4px, transparent 1.5px) 0 0 / 8px 8px;
+}
+[data-mode="ttt"] .poster-icon:before {
+  background:
+    repeating-linear-gradient(45deg, transparent 0 21px, #0002 21px 22px),
+    repeating-linear-gradient(-45deg, transparent 0 21px, #0002 21px 22px);
+}
+[data-mode="auction"] .poster-icon:before {
+  background: repeating-radial-gradient(
+    circle,
+    #0002 0 1px,
+    transparent 2px 12px
+  );
+}
+.poster-icon svg,
+.guide-art svg {
+  width: 72px;
+  transform: rotate(-9deg);
+  transition: transform 0.22s;
+  filter: drop-shadow(2px 3px #fff6);
+}
+.fixtures button:is(:hover, :focus-visible) svg {
+  transform: rotate(0) scale(1.1);
+}
+.club .poster-icon small,
+.poster-icon > span {
+  position: absolute;
+  top: 12px;
+  left: 13px;
+  color: var(--ink);
+  font-weight: 850;
+}
+.poster-icon > span {
+  left: auto;
+  right: 13px;
+  font: 20px Arial;
+}
+.playbook,
+.gridpick,
+.ra-veil .ra-dialog {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: 18px;
+  color: var(--type);
+  box-shadow: var(--lift);
+}
+.playbook {
+  width: min(420px, 94vw);
+  padding: 0;
+  max-height: 92dvh;
+}
+.playbook::backdrop,
+.gridpick::backdrop {
+  background: #020e1bd9;
+  backdrop-filter: blur(5px);
+}
+.playbook > div:last-child {
+  padding: 22px;
+}
+.playbook h2 {
+  font-size: 36px;
+  margin-top: 8px;
+}
+.playbook .guide-art {
+  height: 128px;
+  border-radius: 0;
+}
+.guide-art button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  font-size: 22px;
+}
+.playbook p {
+  color: #d4e1ec;
+  line-height: 1.55;
+}
+.playbook .action {
+  width: 100%;
+}
+/* Setup */
+.lobby-v2 .lobby-body {
+  padding: 8px 0 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1.6fr) minmax(310px, 1fr);
+  gap: clamp(18px, 4vw, 55px) !important;
+}
+.lobby-v2 .lobby-intro {
+  padding: 0;
+  width: 100%;
+}
+.mode-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.mode-strip button.mode {
+  color: var(--type);
+  border: 1px solid var(--edge);
+  background: var(--surface);
+  padding: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: start;
+  gap: 8px;
+  font-size: 14px;
+}
+.mode-strip .mode svg {
+  width: 23px;
+  color: var(--accent);
+  flex: none;
+}
+.mode-strip button.mode.chosen-mode {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+  opacity: 1;
+}
+.mode-strip .chosen-mode svg {
+  color: inherit;
+}
+.choice-summary {
+  margin: 24px 0 12px;
+}
+.choice-summary h2 {
+  font-size: 36px;
+}
+.lobby-intro .choice-summary p,
+.lobby-v2 .guide p {
+  margin: 9px 0;
+  color: var(--muted);
+  font-size: 15px;
+  max-width: 600px;
+}
+.lobby-v2 .host-settings {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 0;
+  max-width: 100%;
+  border-bottom: 1px solid var(--edge);
+}
+.lobby-v2 .host-settings select {
+  max-width: 100%;
+  margin: 0;
+}
+.lobby-v2 :is(.manager-box, .invite-box, .ra-practice),
+body .arena .manager-box,
+body .final-team {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 18px;
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.lobby-v2 .invite-code {
+  font: normal 52px/1 var(--display);
+  letter-spacing: 0.13em;
+  color: var(--gold);
+}
+.lobby-v2 .manager-entry {
+  background: none;
+  border-width: 0 0 1px;
+  border-color: var(--edge);
+  padding: 10px 0;
+  border-radius: 0;
+}
+.lobby-v2 .manager-avatar {
+  background: var(--raised);
+  border-radius: 50%;
+  color: var(--mint);
+}
+.lobby-v2
+  :is(
+    .manager-status,
+    .manager-meta small,
+    .lobby-note,
+    .waiting-spots span,
+    .invite-box small
+  ) {
+  color: var(--muted);
+}
+.lobby-v2 .ra-presets button,
+.lobby-v2 .guide button {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 10px;
+}
+.lobby-v2 :is(.ra-presets, .guide) button[aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--ink);
+}
+.lobby-v2 .ra-presets button[aria-pressed="true"] small {
+  color: #122b32;
+}
+@media (max-width: 1050px) {
+  .ticket {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 15px;
+  }
+  .club .entry + .entry {
+    border-left: 0;
+    border-top: 1px solid var(--edge);
+    padding: 12px 0 0;
+  }
+  .club .entry button {
+    min-width: 184px !important;
+  }
+  .marquee {
+    min-height: 305px;
+  }
+  .club .poster {
+    inset: 0 -3% 0 47%;
+  }
+  .headline p {
+    max-width: 40vw;
+  }
+  .lobby-v2 .lobby-body {
+    grid-template-columns: 1fr;
+  }
+  .lobby-v2 .lobby-side {
+    max-width: none;
+  }
+}
+@media (max-width: 740px) {
+  body .rail {
+    padding: 7px 12px;
+    min-height: 52px;
+    gap: 8px;
+  }
+  .rail .wordmark {
+    font-size: 18px;
+    gap: 5px;
+  }
+  .wordmark svg {
+    width: 24px;
+    height: 26px;
+  }
+  .rail button {
+    padding: 6px 9px;
+    font-size: 12px;
+  }
+  .rail #connection {
+    font-size: 11px;
+  }
+  body .rail:has(#matchbar:not(:empty)) #matchbar {
+    order: 0;
+    width: auto;
+    flex-basis: auto;
+    margin-left: auto;
+    font-size: 11px;
+  }
+  body .rail:has(#matchbar:not(:empty)) .wordmark {
+    display: none;
+  }
+  body .rail:has(#matchbar:not(:empty)) #connection {
+    margin-left: 0;
+  }
+  body .rail:has(#matchbar:not(:empty)) {
+    gap: 5px;
+  }
+  .marquee {
+    min-height: 0;
+  }
+  .headline {
+    padding: 28px 0 19px;
+    width: 100%;
+  }
+  .eyebrow {
+    max-width: 45%;
+    line-height: 1.35;
+  }
+  .eyebrow:before {
+    display: none;
+  }
+  .club h1 {
+    font-size: clamp(34px, 10.2vw, 72px);
+    margin: 15px 0;
+  }
+  .headline p {
+    max-width: 100%;
+    font-size: 12px;
+  }
+  .club .poster {
+    inset: 0 -3% 25% 47%;
+  }
+  .club .entry {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .ticket label {
+    font-size: 11px;
+  }
+  .ticket .entry:first-child label,
+  .ticket .entry button {
+    grid-column: 1/-1;
+    width: 100%;
+  }
+  .ticket {
+    gap: 12px;
+    padding: 13px;
+  }
+  .lineup {
+    margin-top: 18px;
+  }
+  .club h2 {
+    font-size: 27px;
+  }
+  .club .lineup button {
+    font-size: 12px;
+  }
+  .fixtures {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .fixtures button {
+    display: grid;
+    grid-template-columns: 84px 1fr;
+    column-gap: 14px;
+    row-gap: 3px;
+  }
+  .fixtures button > b {
+    font-size: 22px;
+    margin: 0;
+    align-self: end;
+  }
+  .fixtures button > span:last-child {
+    font-size: 13px;
+  }
+  .poster-icon {
+    grid-row: span 2;
+    height: 72px;
+  }
+  .poster-icon svg {
+    width: 44px;
+  }
+  .poster-icon > span,
+  .club .poster-icon small {
+    display: none;
+  }
+  .mode-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+  }
+  .mode-strip button.mode {
+    min-width: 0;
+    padding: 9px 7px;
+    gap: 5px;
+    font-size: 12px;
+  }
+  .mode-strip button:last-child {
+    grid-column: 1/-1;
+  }
+  .squad-head {
+    margin: 22px 0;
+  }
+  .squad-head button {
+    padding: 8px;
+    font-size: 12px;
+  }
+  .squad-head h1 {
+    font-size: 32px;
+  }
+}
+/* Shared play, results and disclosure controls */
+body .topbar,
+.ra .ra-head {
+  background: var(--ink);
+  border-bottom: 1px solid var(--edge);
+  font-size: 13px;
+  color: var(--muted);
+  gap: 8px;
+  padding: 10px max(12px, 3vw);
+  flex-wrap: wrap;
+}
+body .topbar b,
+.ra .ra-head b {
+  color: var(--type);
+  letter-spacing: 0.04em;
+}
+body .topbar button,
+.ra .ra-head button,
+.gridgame .gridrow button {
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 8px 12px;
+}
+body .timer-pill,
+.gridgame .timer-pill {
+  background: var(--raised);
+  border: 0;
+  border-radius: 8px;
+  gap: 9px;
+  min-height: 48px;
+  color: var(--type);
+  padding: 10px 12px;
+  font-weight: 750;
+}
+body .timer-pill b {
+  color: var(--gold);
+  font: 800 20px system-ui;
+  font-variant-numeric: tabular-nums;
+}
+body .timer-pill b.urgent {
+  color: var(--bad);
+}
+body .finished {
+  max-width: 1330px;
+  margin: auto;
+  text-align: center;
+}
+body .finished h1,
+.arena.final-score h1 {
+  color: var(--gold);
+  margin: 20px 0 12px;
+}
+body .final-team {
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+body .final-team h2,
+.arena .manager-box h2,
+.ra h3 {
+  font: 28px/1.1 var(--display);
+  text-transform: uppercase;
+  color: var(--type);
+  margin: 0 0 12px;
+}
+body .score-explain,
+.highlights,
+.gridgame .recap {
+  background: var(--surface);
+  padding: 8px 18px;
+  text-align: left;
+  border-radius: var(--radius);
+  margin: 15px auto;
+}
+.highlights p,
+.arena .manager-box .clue {
+  border-top: 1px solid var(--edge);
+  padding: 12px 0;
+  margin: 0;
+  color: var(--muted);
+}
+.highlights b {
+  color: var(--mint);
+  margin-right: 8px;
+}
+/* Draft */
+body .game-grid,
+body .draft-panel,
+body .team-panel {
+  background: var(--ink);
+  color: var(--type);
+  min-width: 0;
+}
+body .draft-hero,
+body .draft-cards .stat-card,
+body .score-parts > div {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  color: var(--type);
+}
+body .draft-hero {
+  padding: 18px;
+}
+body .draft-hero h1 {
+  margin: 7px 0;
+}
+body .draft-hero p {
+  color: var(--muted);
+}
+body .draft-cards .stat-card:not(:disabled):hover {
+  background: var(--raised);
+  border-color: var(--gold);
+}
+body .draft-cards .stat-card.used {
+  border-color: var(--mint);
+}
+body .draft-cards {
+  scroll-snap-type: x proximity;
+}
+body .stat-card {
+  scroll-snap-align: center;
+}
+body .team-tabs button.selected,
+body .pick-order span.now {
+  background: var(--mint);
+  color: var(--ink);
+}
+body .team-tabs button,
+body .pick-order span {
+  background: var(--raised);
+  color: var(--type);
+}
+body .rate-switch .on,
+body .next-btn {
+  background: var(--gold);
+  color: var(--ink);
+}
+body .pitch-main,
+.ra .ra-field {
+  background: repeating-linear-gradient(#104537 0 11%, #125141 11% 22%);
+  border-radius: var(--radius);
+}
+/* Quiz and comparison */
+.arena h1 {
+  margin: 20px auto 12px;
+  overflow-wrap: anywhere;
+}
+.arena h2 {
+  font: clamp(27px, 3vw, 46px)/1.15 var(--display);
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+.arena .lives,
+.arena .loss {
+  color: var(--bad);
+  font-size: 18px;
+}
+.arena .duel {
+  position: relative;
+}
+.arena .duel:after {
+  content: "VS";
+  pointer-events: none;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: var(--ink);
+  font: 22px var(--display);
+  padding: 9px;
+}
+.arena .versus {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-top: 4px solid var(--mint);
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+}
+.arena .versus[data-side="1"] {
+  border-top-color: var(--bad);
+}
+.arena .versus:hover:enabled {
+  background: var(--raised);
+}
+.arena .versus.winner {
+  background: #104837;
+  border-color: var(--mint);
+}
+.arena .versus strong {
+  font: clamp(25px, 3vw, 44px)/1.05 var(--display);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+.arena .versus small {
+  color: var(--muted);
+}
+.arena .manager-box {
+  text-align: left;
+}
+.arena .manager-box .clue {
+  border-width: 1px 0 0;
+  background: none;
+  border-radius: 0;
+  font-size: 14px;
+}
+.arena .manager-box .clue b {
+  color: var(--type);
+}
+.arena.final-score .manager-box .clue:first-of-type,
+.arena.final-score .manager-box .clue:first-of-type b {
+  color: var(--mint);
+}
+.quiz-night .steps {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+}
+.quiz-night .steps span {
+  font-size: 13px;
+  padding: 10px 0;
+  border-radius: 6px;
+  background: var(--surface);
+  border: none;
+  color: var(--muted);
+}
+.quiz-night .steps span.open {
+  color: var(--ink);
+  background: #c4abff;
+  font-weight: 800;
+}
+.quiz-night > .clue {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-left: 4px solid #c4abff;
+}
+.quiz-night > .clue small {
+  text-transform: uppercase;
+  color: var(--muted);
+  letter-spacing: 0.1em;
+}
+.quiz-night form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px;
+}
+.quiz-night #guess {
+  width: 100%;
+  margin: 0;
+  padding: 14px;
+}
+.quiz-night #suggest {
+  grid-column: 1/-1;
+}
+.quiz-night #suggest button {
+  background: var(--surface);
+  color: var(--type);
+  width: 100%;
+  margin: 2px 0;
+}
+.quiz-night #suggest button:is(:hover, :focus-visible) {
+  background: var(--raised);
+}
+/* Grid */
+.gridgame .gridrow b {
+  font-size: 25px;
+}
+.gridgame .matrix {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  padding: 10px;
+  gap: 6px;
+  border-radius: 16px;
+}
+.gridgame .matrix button,
+.gridgame .duel div {
+  background: var(--raised);
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+}
+.gridgame .matrix .criterion {
+  color: var(--type);
+  background: none;
+}
+.gridgame .matrix .X,
+.gridgame .duel > div:first-child {
+  background: #342b1c;
+  color: var(--gold);
+  border-color: #986d2b;
+}
+.gridgame .matrix .O,
+.gridgame .duel > div:last-child {
+  background: #0a3739;
+  color: var(--mint);
+  border-color: #258471;
+}
+.gridgame .matrix .won,
+.gridgame .duel .current {
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+.gridgame .matrix .future {
+  background: var(--raised);
+  color: var(--muted);
+}
+.gridgame .matrix .face,
+.gridpick .face,
+.choice .face {
+  display: inline-grid;
+  place-items: center;
+  color: var(--type);
+  background: #203e54;
+  font: 700 14px system-ui;
+}
+.gridgame .matrix .face img {
+  background: #234257;
+}
+.gridgame .standby,
+.gridpick section button,
+.gridpick input {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+}
+.gridpick section button:is(:hover, :focus-visible) {
+  background: var(--raised);
+}
+.gridgame .outcome {
+  color: #ffcf68;
+  border-left: 4px solid currentColor;
+}
+.gridpick .source summary,
+.ra .ra-credit summary {
+  font: 600 12px system-ui;
+  min-height: 28px;
+  padding: 6px;
+  color: #b0cada;
+}
+.gridpick .source summary {
+  text-align: right;
+}
+.gridgame input[type="range"] {
+  accent-color: var(--mint);
+  width: 100%;
+}
+/* Auction */
+.ra .ra-grid section,
+.ra .ra-tools > div,
+.ra-notice {
+  background: var(--surface);
+  border: 1px solid var(--edge);
+  border-radius: var(--radius);
+  color: var(--type);
+  min-width: 0;
+}
+.ra .ra-grid .ra-stage {
+  border-top: 3px solid var(--gold);
+}
+.ra .ra-head {
+  padding: 9px 0;
+}
+.ra .ra-row {
+  border-color: var(--edge);
+}
+.ra .ra-art {
+  background: repeating-linear-gradient(
+    115deg,
+    #193249 0 16px,
+    #173046 16px 18px
+  );
+  border-radius: var(--radius);
+  margin: 10px 0;
+}
+.ra .ra-art .ra-face {
+  background: #224057;
+  border-radius: 48% 48% 10% 10%;
+  border: 2px solid #ffe3a1;
+}
+.ra .ra-art > b {
+  color: var(--ink);
+  background: var(--gold);
+}
+.ra .ra-stage h2 {
+  font-size: clamp(32px, 3.6vw, 52px);
+  margin: 9px 0;
+}
+.ra #ra-price,
+.ra .ra-win strong {
+  color: var(--gold);
+  font: 850 clamp(48px, 5vw, 75px)/1 system-ui;
+  letter-spacing: -0.055em;
+  margin: 12px auto;
+  font-variant-numeric: tabular-nums;
+}
+.ra .ra-funds {
+  background: var(--ink);
+  border-radius: 10px;
+  padding: 10px;
+  gap: 3px;
+}
+.ra .ra-funds span,
+.ra small {
+  color: var(--muted);
+}
+.ra .ra-funds b {
+  color: var(--type);
+}
+.ra .ra-funds span:nth-child(3) b,
+.ra .ra-tools summary {
+  color: var(--mint);
+}
+.ra #ra-claim:enabled,
+.ra-dialog .action {
+  background: var(--gold);
+  color: var(--ink);
+}
+.ra #ra-claim:enabled:hover {
+  background: #ffdf85;
+}
+.ra .ra-sold {
+  background: var(--mint);
+  color: var(--ink);
+}
+.ra .ra-stage.urgent #ra-time {
+  color: var(--bad);
+}
+.ra .ra-meter {
+  background: var(--ink);
+}
+.ra .ra-managers button {
+  background: var(--ink);
+  border: 1px solid var(--edge);
+}
+.ra .ra-managers button[aria-pressed="true"],
+.ra .ra-tools button[aria-pressed="true"] {
+  border-color: var(--mint);
+  background: #124139;
+}
+.ra-veil {
+  background: #050f1ce8;
+  backdrop-filter: blur(8px);
+}
+.ra-veil .ra-dialog {
+  padding: clamp(16px, 4vw, 32px);
+  border-radius: 20px;
+}
+.ra-dialog .primer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--gold);
+  letter-spacing: 0.07em;
+}
+.primer svg {
+  width: 26px;
+}
+.ra-dialog .ra-steps {
+  margin-block: 14px;
+}
+.ra-dialog .ra-steps i {
+  height: 5px;
+  border-radius: 1px;
+}
+.ra-dialog .ra-steps i.done {
+  background: var(--mint);
+}
+.ra-dialog #ra-title {
+  font-size: clamp(32px, 4.5vw, 48px);
+  margin: 14px 0;
+}
+.ra-dialog :is(aside, .ra-status, .ra-confirm) {
+  background: var(--ink);
+  border-radius: 10px;
+  padding: 12px;
+}
+.ra-dialog aside {
+  border-left: 3px solid var(--mint);
+  color: var(--type);
+  line-height: 1.5;
+}
+.ra-dialog .ra-confirm {
+  background: #17423e;
+  color: #e3fff6;
+}
+.ra-dialog .ra-confirm input {
+  accent-color: var(--mint);
+}
+.ra-dialog .ra-status .ra-row {
+  border-bottom: 1px solid var(--edge);
+}
+.ra-dialog .ra-launch .ra-count {
+  font: 116px/1.1 var(--display);
+  color: var(--gold);
+}
+.ra-notice .Penalty {
+  border-left: 4px solid var(--gold);
+}
+.ra-notice .Completion {
+  border-left: 4px solid #bca7ff;
+}
+@media (max-width: 740px) {
+  body .arena,
+  body .gridgame,
+  body .finished {
+    width: calc(100% - 24px);
+    padding: 14px 0;
+  }
+  body .topbar {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+  body .topbar > button {
+    width: auto;
+    flex: 1 0 40%;
+    padding-inline: 6px;
+  }
+  body .gridrow b {
+    font-size: 18px;
+  }
+  body .gridgame .matrix {
+    gap: 4px;
+    padding: 4px;
+  }
+  .gridgame .matrix button {
+    padding: 3px;
+    min-height: clamp(72px, 22vw, 110px);
+  }
+  .gridgame .duel div {
+    padding: 8px 6px;
+    font-size: 13px;
+  }
+  body .draft-hero {
+    padding: 14px;
+  }
+  .arena .versus {
+    min-height: 185px;
+    font-size: 13px;
+    padding: 12px;
+  }
+  .arena .duel:after {
+    font-size: 16px;
+    padding: 7px;
+  }
+  .quiz-night form {
+    grid-template-columns: 1fr;
+  }
+  .quiz-night form .action {
+    justify-self: start;
+  }
+  .quiz-night .steps span {
+    font-size: 11px;
+  }
+  .ra .ra-head {
+    font-size: 11px;
+    padding: 6px 0;
+    gap: 4px;
+  }
+  .ra .ra-head b {
+    font-size: 12px;
+  }
+  .ra .ra-head button {
+    margin-left: 4px;
+    font-size: 11px;
+    padding: 5px 7px;
+  }
+  .ra .ra-art {
+    padding: 5px 0;
+    margin: 6px auto;
+  }
+  .ra .ra-art .ra-face {
+    width: 102px;
+    height: 106px;
+    font-size: 35px;
+  }
+  .ra .ra-art > span:first-child {
+    font-size: 90px;
+  }
+  .ra .ra-stage h2 {
+    font-size: 29px;
+    margin: 6px 0;
+    overflow-wrap: anywhere;
+  }
+  .ra .ra-stage {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .ra .ra-funds {
+    padding: 8px 0;
+    font-size: 11px;
+  }
+  .ra #ra-price {
+    font-size: 44px;
+    margin: 8px auto;
+  }
+  .ra #ra-claim {
+    font-size: 20px;
+    padding: 12px;
+    min-height: 54px;
+  }
+}
+@media (max-width: 360px) {
+  .rail .wordmark span {
+    display: none;
+  }
+  .ticket label {
+    font-size: 10px;
+  }
+  .ra .ra-head b {
+    font-size: 10px;
+  }
+  .gridgame .matrix button span:last-child {
+    font-size: 10px;
+  }
+  .ra .ra-art .ra-face {
+    height: 81px;
+    width: 81px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes whistle {
+    from {
+      transform: translateY(6px);
+      opacity: 0.5;
+    }
+  }
+  .playbook[open],
+  .final-score h1,
+  .finished h1,
+  .ra-win,
+  .quiz-night > .clue:last-of-type,
+  .ra-steps + .step {
+    animation: whistle 0.2s ease-out;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
