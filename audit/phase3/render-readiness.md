@@ -1,0 +1,7 @@
+# Render readiness
+
+The checked-in blueprint is a single free Node web service. No disk or database is declared. No live dashboard, billing or production volume inspection was performed. [Render free service limitations](https://render.com/docs/free) include losing changed files on restart, spin-down and deploy. [Persistent disks](https://render.com/docs/disks) require paid compute. This blocks a durable-room guarantee.
+
+Start one Node 22 process using npm ci --omit=dev and npm start. PORT comes from Render. GET /health must return HTTP 200 and {"ok":true}. No session data belongs in logs. DATA_DIR defaults to the repository data directory for development. For durable operation use a separate absolute mount such as /var/data/rumble with REQUIRE_ROOM_VOLUME=1. Never mount over the immutable player files. The marker prevents accidental startup on an empty path, not deliberate misconfiguration. RA_CHILD and GRID_BENCH are local profiling switches.
+
+One writer with atomic snapshots is the smallest compatible change. Each batch still serializes all rooms and syncs the file and Linux directory on the event loop. Monitor write latency, disk space, heap and p95 claims on the target hardware. Synchronous I/O will limit capacity. SQLite can isolate incremental writes but still needs durable storage and schema migration. Managed Postgres adds service expense, connection management and transactional changes. Multiple instances would also need coordinated socket delivery and timers. Do not horizontally scale this build. A disk can introduce deployment downtime.

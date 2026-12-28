@@ -7,13 +7,17 @@ const express = require("express"),
 const pools = require("./players");
 const app = express(),
   server = http.createServer(app),
-  io = new Server(server, { cors: { origin: false } });
+  io = new Server(server, {
+    cors: { origin: false },
+    maxHttpBufferSize: 32768,
+  });
 app.disable("x-powered-by");
 app.use((_, res, next) => {
   res.setHeader(
     "Content-Security-Policy",
     "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' https://thumb.wikimedia.org https://upload.wikimedia.org; connect-src 'self' ws: wss:",
   );
+  res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "no-referrer");
   next();
 });
@@ -29,7 +33,9 @@ app.get("/health", (_, res) =>
 const store = process.env.DATA_DIR || path.join(__dirname, "data");
 
 const controls = require("./controls");
-const storage = require("./storage").jsonStore(store);
+const storage = require("./storage").jsonStore(store, {
+  requireVolume: process.env.REQUIRE_ROOM_VOLUME === "1",
+});
 const imageIndex = require("./data/auctionIndex.json");
 app.get("/auction/:id.webp", (req, res) => {
   const entry = imageIndex[req.params.id];
@@ -581,6 +587,8 @@ io.on("connection", (socket) => {
       error(typeof data === "function" ? data : cb, "Malformed request");
       return;
     }
+    if (limited("socket:" + socket.id, 80, Date.now()))
+      return error(cb, "Too many requests. Slow down.");
     next();
   });
 
@@ -1096,5 +1104,7 @@ io.on("connection", (socket) => {
 for (const room of Object.values(rooms))
   if (room.status === "draft" && !room.deadline) resetClock(room);
 const port = Number(process.env.PORT || 3000);
-server.listen(port, () => console.log("Footy Rumble listening on " + port));
+server.listen(port, () =>
+  console.log("Footy Rumble listening on " + server.address().port),
+);
 module.exports = { io, rooms };

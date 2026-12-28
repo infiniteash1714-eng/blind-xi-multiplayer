@@ -1,6 +1,27 @@
 const fs = require("node:fs");
 const path = require("node:path");
-function jsonStore(dir) {
+// Use a pre-existing volume marker to distinguish a mounted disk from an
+// empty directory created by the runtime after a failed mount.
+function jsonStore(dir, { requireVolume = false } = {}) {
+  if (
+    requireVolume &&
+    (!path.isAbsolute(dir) ||
+      !fs
+        .statSync(path.join(dir, ".rumble-volume"), { throwIfNoEntry: false })
+        ?.isFile())
+  )
+    throw Error("Room volume not mounted. Check DATA_DIR and .rumble-volume");
+  function replace() {
+    fs.renameSync(tmp, file);
+    if (process.platform === "linux") {
+      const fd = fs.openSync(dir, "r");
+      try {
+        fs.fsyncSync(fd);
+      } finally {
+        fs.closeSync(fd);
+      }
+    }
+  }
   fs.mkdirSync(dir, { recursive: true });
   const file = path.join(dir, "rooms.json"),
     tmp = file + ".tmp";
@@ -57,12 +78,28 @@ function jsonStore(dir) {
       if (fs.existsSync(file)) return read(file);
       if (!fs.existsSync(tmp)) return {};
       const data = read(tmp);
-      fs.renameSync(tmp, file);
+      replace();
       return data;
     },
     save(rooms) {
-      fs.writeFileSync(tmp, JSON.stringify(rooms), { mode: 0o600 });
-      fs.renameSync(tmp, file);
+      const bytes = JSON.stringify(rooms);
+      // A partial write must never replace the last committed snapshot.
+      const fd = fs.openSync(
+        tmp,
+        fs.constants.O_WRONLY |
+          fs.constants.O_CREAT |
+          fs.constants.O_TRUNC |
+          (fs.constants.O_NOFOLLOW || 0),
+        0o600,
+      );
+      try {
+        if (process.platform !== "win32") fs.fchmodSync(fd, 0o600);
+        fs.writeFileSync(fd, bytes);
+        fs.fsyncSync(fd);
+      } finally {
+        fs.closeSync(fd);
+      }
+      replace();
     },
   };
 }
