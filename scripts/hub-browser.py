@@ -48,6 +48,7 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
    assert item.evaluate("btn=>document.activeElement===btn")
   a.locator('.entry button').first.click();a.wait_for_selector('#error.show');snap(a,'error',(390,))
   a.fill('#hostName','Shadow');a.locator('.entry button').first.click();a.wait_for_selector('.mode')
+  assert not a.locator('#error.show').count()
   snap(a,'create')
   c.goto(a.url);c.fill('#joinName','arka');c.get_by_text('Join room →').click()
   c.wait_for_selector('.ready')

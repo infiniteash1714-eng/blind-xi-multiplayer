@@ -89,6 +89,7 @@ function request(event, payload = {}, done) {
       return;
     }
     if (event === "create" || event === "join") {
+      document.querySelector("#error").classList.remove("show");
       session = { code: res.code, secret: res.secret };
       if (event === "create" && preferredMode)
         request("settings", { key: "mode", value: preferredMode });

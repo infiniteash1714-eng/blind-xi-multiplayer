@@ -482,6 +482,9 @@ body .host-settings select,
   gap: 8px;
 }
 .mode-strip button.mode {
+  margin: 0;
+  width: auto;
+  flex: 1 0 28%;
   color: var(--type);
   border: 1px solid var(--edge);
   background: var(--surface);
@@ -525,11 +528,14 @@ body .host-settings select,
   justify-content: space-between;
   align-items: center;
   gap: 8px;
-  padding: 12px 0;
+  padding: 12px;
+  background: var(--surface);
+  border-color: var(--edge);
   max-width: 100%;
   border-bottom: 1px solid var(--edge);
 }
 .lobby-v2 .host-settings select {
+  width: auto;
   max-width: 100%;
   margin: 0;
 }
@@ -1132,6 +1138,9 @@ body .pitch-main,
   background: #224057;
   border-radius: 48% 48% 10% 10%;
   border: 2px solid #ffe3a1;
+}
+.ra .ra-art > b small {
+  color: inherit;
 }
 .ra .ra-art > b {
   color: var(--ink);
