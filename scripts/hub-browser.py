@@ -12,7 +12,7 @@ def wait(p,condition):
  raise AssertionError(condition)
 def snap(p,name,widths=(1440,390)):
  for w in widths:
-  p.set_viewport_size(dict(width=w,height={320:640,375:667,390:844,768:1024}.get(w,900)))
+  p.set_viewport_size(dict(width=w,height={320:640,360:800,375:667,390:844,430:932,768:1024,844:390}.get(w,900)))
   p.evaluate("scrollTo(0,0)")
   p.wait_for_timeout(200)
   if name=='higher':
@@ -40,7 +40,7 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
    p.on("dialog",lambda d:d.accept())
   c.add_init_script("for(const k of ['localStorage','sessionStorage']) Object.defineProperty(window,k,{get(){throw Error('unavailable')}})")
   a.goto('http://127.0.0.1:3515');a.wait_for_selector('#hostName')
-  sizes=[320,375,768,1440,390]
+  sizes=[320,360,375,430,768,844,1440,390]
   snap(a,'home',sizes)
   print(a.evaluate("""async()=>{const ds=[];let t=performance.now();for(let i=0;i<21;i++){await new Promise(requestAnimationFrame);ds.push(performance.now()-t);t=performance.now()}return {load:performance.getEntriesByType('navigation')[0].loadEventEnd,shift:shiftSum,bytes:performance.getEntriesByType('resource').reduce((s,r)=>s+r.transferSize,0),medianFrame:ds.sort((a,b)=>a-b)[10]}}"""),flush=True)
   previews=a.locator('.fixtures button')

@@ -30,6 +30,8 @@ with sync_playwright() as pw:
   with (root/'audit/v13/register.csv').open(encoding='utf8') as f:
    profiles=list(csv.DictReader(f))
   local=[dict(name=r['name'],photo=photos[r['id']]) for r in profiles if r['portrait']=='local']
+  routes=json.loads((root/'data/portrait-routes.json').read_text(encoding='utf8'))['keys']['auction']
+  local.extend(dict(name=r['name'],id=r['id']) for r in profiles if r['id'] in routes)
   assert h.evaluate("""async ([names,local])=>{
     const el=document.createElement('div')
     el.innerHTML=names.map(name=>face({name})).join('')
@@ -113,6 +115,15 @@ with sync_playwright() as pw:
   until(y,"!!room.pause")
   assert len({p.evaluate('[room.game.player.id,room.game.nonce,room.game.open,room.game.deadline].join()') for p in (h,x,y)})==1
   assert x.locator('#ra-claim').is_disabled()
+  if engine=='chromium':
+   watcher=make()
+   watcher.goto(base+'/?watch='+h.evaluate('room.code'))
+   watcher.wait_for_selector('#ra-claim')
+   assert watcher.locator('#ra-claim').is_disabled()
+   assert watcher.evaluate("room.me==='spectator' && !room.game.replay")
+   assert not watcher.evaluate("""async()=> (await socket.emitWithAck('claim',{code:room.code,nonce:room.game.nonce,player:room.game.player.id})).ok""")
+   snap(watcher,'spectator')
+   watcher.close()
   h.fill('[name=seconds]','4.5')
   # A room snapshot can arrive between editing the duration and pressing Apply.
   h.evaluate("renderAuction()")
@@ -126,10 +137,15 @@ with sync_playwright() as pw:
    box=p.locator('#ra-claim').bounding_box()
    assert box['y']+box['height']<=p.viewport_size['height'],box
   if engine=='chromium':
-   for w,height in [(320,640),(768,1024),(1440,900)]:
+   for w,height in [(320,640),(360,800),(375,667),(430,932),(768,1024),(1440,900)]:
     x.set_viewport_size(dict(width=w,height=height))
     x.evaluate("scrollTo(0,0)")
     snap(x,'live'+str(w))
+    assert x.evaluate('''()=>{
+     const face=document.querySelector('.ra-art .ra-face').getBoundingClientRect()
+     const tier=document.querySelector('.ra-stage .ra-tier').getBoundingClientRect()
+     return face.bottom<=tier.top && face.height>40
+    }'''),(w,height)
     box=x.locator('#ra-claim').bounding_box()
     assert box['y']>=0 and box['y']+box['height']<=height,box
    x.set_viewport_size(dict(width=390,height=844))

@@ -1619,3 +1619,20 @@ body :is(button, summary, input, select, a):focus-visible {
     height: 36px;
   }
 }
+/* A short viewport caps the art panel independently of the width breakpoints. */
+@media (max-height: 710px) {
+  .ra .ra-stage .ra-art {
+    padding-block: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .ra .ra-stage .ra-art .ra-face {
+    max-height: 100%;
+    width: min(78px, 30%);
+    font-size: 26px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .ra .ra-stage .ra-art .ra-face {
+    width: 52px;
+  }
+}
