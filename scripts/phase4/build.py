@@ -35,6 +35,16 @@ def write(file, records, columns=None):
 cur = read(a / "signals.json")
 old = {r["id"]: r for r in rows("current")}
 history = read(root / "audit/v14/historical-input.json")
+# An archived name alone is unsafe (two Edersons), and DOB alone also collides.
+archived = {(r["name"],r["dob"]):r["id"] for r in rows("alltime")}
+catalog = read(root/"data/portrait-routes.json")["keys"]["auction"]
+local = read(root/"data/auctionPhotos.json")
+for entry in cur.values():
+    if entry["reason"]=="incumbent" or entry["portrait"]:
+        continue
+    key = archived.get((entry["name"],entry["dob"]))
+    if key in catalog or local.get(key,{}).get("url","").startswith("/portraits/"):
+        entry["portrait"]="archive:"+key
 assert len(old) == 269 and old.keys() <= cur.keys()
 for k in ["ea", "tm", "name"]:
     assert len({p[k] for p in cur.values()}) == len(cur)
@@ -109,7 +119,7 @@ def compare(ids):
 
 
 calibration = compare([i for i in old if dev(i)])
-# Require both independent source types. Among hybrids prefer a compromise between usage and match grade.
+# Match grades share events with the model. Balance them with subsequent usage.
 winner = max(
     list(models)[2:], key=lambda x: calibration[x]["minutes"] + calibration[x]["grade"]
 )

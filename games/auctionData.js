@@ -243,7 +243,8 @@ function newPhoto(ref) {
     if (url) return { ...require("../data/player-images.json")[key], url };
     return;
   }
-  const url = portraits.keys.grid[key];
+  if (kind === "archive" && !portraits.keys.auction[key]) return photos[key];
+  const url = (kind === "archive" ? portraits.keys.auction : portraits.keys.grid)[key];
   const [, author, license, link, source] = portraits.credits[url];
   return { url, author, license, link, source };
 }
