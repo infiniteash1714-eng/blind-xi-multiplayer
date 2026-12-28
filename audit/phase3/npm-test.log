@@ -1,0 +1,81 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> blind-xi-multiplayer@2.1.0 test
+> node --test --test-concurrency=1
+
+✔ Third seat gets a single confirmed award, rematch invalidates old state (20.034528ms)
+✔ Next-lot speed preserves price, deadline, restored state and pause boundary (5.426215ms)
+✔ Seeded XI scheduler separates the two CB groups without separating their offers (1311.812563ms)
+✔ Settings reset confirmation, host loss cancels countdown and transfers authority (6.945923ms)
+✔ Speed and claim ordering, replay actions and unique award projection (15.171292ms)
+✔ all v3 identities, role samples, values and recalculated tiers agree with the audit (69.287489ms)
+✔ a pre-migration v2 saved room still scores and replays with the original profile set (41.329697ms)
+✔ new games and restored rematches score v3 acquisitions in both eras (178.445223ms)
+✔ Seeded separation, changed rematch and server-only draws (356.004715ms)
+✔ Completion stays sealed until final awards, replay survives serialization (249.524681ms)
+✔ Practice uses ordinary claims and exactly one purchase per slot (20.66875ms)
+Profiles verified: 478
+✔ frozen registry and 100k reach including reserves (120.390647ms)
+✔ one private same-format rematch, replay version and legacy recovery (49.16255ms)
+✔ ready recovery accepts legacy order but rejects malformed history (59.488217ms)
+✔ rematch suppression across eras and formats keeps alternatives reachable (2257.813366ms)
+✔ every profile can reach a live offer or actual reserve award (46.397184ms)
+✔ stable identities, coverage, supported secondary positions and profile provenance (24.095914ms)
+✔ all settings support all-pass completion, no duplicates and no preview leaks (5211.941407ms)
+✔ 1000 six-way races, stale and delayed claims, no mutated rejection (4189.318043ms)
+✔ reserve check blocks overspend and corrupted restores (22.138668ms)
+✔ live ready, watch, forged claims, pause, atomic restart and replay (20483.294449ms)
+✔ pause boundaries preserve active time, cap and expire (153.306285ms)
+✔ club scores 100 regardless of solve time (6.630032ms)
+✔ abandoned rooms expire after six hours, online rooms stay (0.731115ms)
+✔ JSON store recovers complete temporary file and refuses corrupt main without overwrite (7.577553ms)
+✔ XI windows close at the deadline for all presets, including resumed turns (0.571885ms)
+Isolated invalid rooms: 1
+Isolated invalid rooms: 1
+✔ higher isolates corrupted rooms and preserves valid legacy state (991.873679ms)
+✔ who isolates corrupted rooms and preserves valid legacy state (91.168727ms)
+✔ failed rename refuses mutation ACK and preserves last snapshot (6224.973328ms)
+✔ grid start ACK follows disk replacement (7628.343558ms)
+✔ removal leaves a single survivor without a free hit and rejects stale rematch (9228.715946ms)
+✔ O starts and wins a 5–4 majority without a line. Timeout ties and leads resolve by count (1652.01402ms)
+✔ seeded selection, difficulty bands, matching and recent combinations (2797.451662ms)
+✔ evidence aligns with careers, corrects conflated identities and preserves historic players (26.662516ms)
+✔ restore rejects corrupt turns, deadlines, ownership, claims and duplicate ids (5.300001ms)
+✔ packed WebP bytes, version and provenance bind to exactly one player (490.843707ms)
+✔ live restart and resume through search, pause, expiry, win and rotation (10883.657534ms)
+{ yes: 309, no: 5909 }
+✔ reviewed senior careers · positive and negative club pairs (11.184401ms)
+✔ aliases have boundaries, surnames, punctuation and disambiguated records (9.660036ms)
+✔ photo provenance, unique IDs, trusted HTTPS paths and flag registry (19.164637ms)
+✔ invalid transport, action races and private projection (9.809305ms)
+✔ Blitz, series clinch, alternation, leader totals and queue rotation (13.304558ms)
+✔ 2–6 players, 12 misses, host succession and frozen clock (4.562419ms)
+ms/grid 0.15272016850000086 mean answers [ 13.323135372925416, 8.482281561489483, 4.572923959062573 ]
+✔ career registry, aliases, identity and projections (21.159107ms)
+✔ 10000 seeded grids, exact matching and difficulty (1700.136374ms)
+✔ all eight lines, majority, invalid packets, duplicate players, timeouts (14.380832ms)
+✔ 2–6 seats, three wins and offline queue (12.451834ms)
+200 sync acknowledgements ms 50.28867299999956
+✔ live grid rooms, authentication, replay, search budget, pause and takeover sessions (3086.307994ms)
+✔ all 30 comparison pools, hidden values, spectators and draws (23.647596ms)
+✔ quiz windows, no repeats or future clues, scoring and normalization (416.604952ms)
+✔ two live sockets, XI through results, hub, survival, quiz and session resume (10897.371032ms)
+✔ source boundaries, missing minutes, impossible percentages and role-specific coverage (344.034405ms)
+✔ deadline boundary, invalid picks, shared elimination ranks and immutable result (3.534487ms)
+✔ club is flat, earlier clues include speed, with early reveal and no hidden profile (75.268603ms)
+✔ all 1800 higher configurations and simultaneous timeouts (2249.124453ms)
+✔ full quiz matrix and clue visibility (8350.193516ms)
+✔ strict mount refuses an empty directory and accepts a provisioned volume (6.956062ms)
+✔ failed sync preserves previous state, main wins over interrupted tmp (4.008218ms)
+✔ acknowledged room survives SIGKILL and SIGTERM, failed save makes health red (17546.245038ms)
+✔ quiz recap survives a snapshot and cannot announce the active player (14.932452ms)
+✔ every added portrait has complete credit, a unique content route and intact local bytes (14.179445ms)
+✔ independent dispositions cover the exact versioned roster (10.169634ms)
+ℹ tests 62
+ℹ suites 0
+ℹ pass 62
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 142644.586753
