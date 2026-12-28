@@ -81,7 +81,7 @@ function walkthrough() {
  ${b.bots ? `<small>+ ${b.bots} AI · automatically ready</small>` : ""}</div>`;
   document.querySelector("#app").innerHTML =
     `<div class="ra-veil"><section class="ra-dialog" data-step="${page}" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ra-title">
- <div class="ra-row"><strong>HOW TO PLAY</strong><small>REVERSE AUCTION · ${room.code}</small></div>
+ <div class="ra-row"><strong class="primer">${emblem("auction")} HOW TO PLAY</strong><small>REVERSE AUCTION · ${room.code}</small></div>
  ${
    b.launch
      ? `<div class="ra-launch"><h2 id="ra-title">Auction starts in</h2><b class="ra-count" role="timer"></b><p>${config}</p></div>`
@@ -158,16 +158,21 @@ function auctionPanel(g) {
   }`;
 }
 // Derive notices from committed, visible purchases. Catch up after a missed broadcast.
-let lastMatch, announced
+let lastMatch, announced;
 function awardFeed(g, picks) {
-  if(lastMatch!==g.match){lastMatch=g.match;announced=new Set()}
+  if (lastMatch !== g.match) {
+    lastMatch = g.match;
+    announced = new Set();
+  }
   const key = "ra-receipts:" + g.match;
   let seen = [];
   try {
-    const local=JSON.parse(sessionStorage.getItem(key) || "[]")
-    if(Array.isArray(local))seen=local
+    const local = JSON.parse(sessionStorage.getItem(key) || "[]");
+    if (Array.isArray(local)) seen = local;
   } catch {}
-  const fresh = picks.filter((x) => !announced.has(x.id)&&!seen.includes(x.id));
+  const fresh = picks.filter(
+    (x) => !announced.has(x.id) && !seen.includes(x.id),
+  );
   if (!fresh.length) return;
   try {
     sessionStorage.setItem(
@@ -175,7 +180,7 @@ function awardFeed(g, picks) {
       JSON.stringify([...seen, ...fresh.map((x) => x.id)]),
     );
   } catch {}
-  for(const x of fresh)announced.add(x.id)
+  for (const x of fresh) announced.add(x.id);
   let feed = document.querySelector("#ra-awards");
   if (!feed) {
     feed = document.createElement("div");

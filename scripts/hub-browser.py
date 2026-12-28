@@ -15,6 +15,13 @@ def snap(p,name,widths=(1440,390)):
   p.set_viewport_size(dict(width=w,height={320:640,375:667,390:844,768:1024}.get(w,900)))
   p.evaluate("scrollTo(0,0)")
   p.wait_for_timeout(200)
+  if name=='higher':
+   assert p.evaluate("""()=>{
+    const row=document.querySelector('.arena .duel')
+    const [a,b]=Array.from(row.children,el=>el.getBoundingClientRect())
+    return Math.abs(a.width-b.width)<1 && b.left>=a.right &&
+     (getComputedStyle(row,'::after').content==='none' || b.left-a.right>=46)
+   }"""),w
   p.screenshot(path=out/f"{name}-{w}.jpg",quality=82)
   if p.evaluate('document.documentElement.scrollWidth>innerWidth'):
    print('overflow',name,w,p.evaluate('document.documentElement.scrollWidth'),flush=True)
@@ -36,8 +43,19 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
   sizes=[320,375,768,1440,390]
   snap(a,'home',sizes)
   print(a.evaluate("""async()=>{const ds=[];let t=performance.now();for(let i=0;i<21;i++){await new Promise(requestAnimationFrame);ds.push(performance.now()-t);t=performance.now()}return {load:performance.getEntriesByType('navigation')[0].loadEventEnd,shift:shiftSum,bytes:performance.getEntriesByType('resource').reduce((s,r)=>s+r.transferSize,0),medianFrame:ds.sort((a,b)=>a-b)[10]}}"""),flush=True)
+  previews=a.locator('.fixtures button')
+  assert previews.count()==5
+  for i in range(5):
+   item=previews.nth(i)
+   item.press('Enter');a.wait_for_selector('dialog.playbook')
+   assert a.evaluate("document.activeElement.closest('dialog')!==null")
+   if i==2:snap(a,'guide',(320,390))
+   a.keyboard.press('Escape')
+   a.wait_for_selector('dialog.playbook',state='detached')
+   assert item.evaluate("btn=>document.activeElement===btn")
   a.locator('.entry button').first.click();a.wait_for_selector('#error.show');snap(a,'error',(390,))
   a.fill('#hostName','Shadow');a.locator('.entry button').first.click();a.wait_for_selector('.mode')
+  assert not a.locator('#error.show').count()
   snap(a,'create')
   c.goto(a.url);c.fill('#joinName','arka');c.get_by_text('Join room →').click()
   c.wait_for_selector('.ready')
@@ -46,6 +64,7 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
   a.reload();a.wait_for_selector('.mode')
   a.evaluate('socket.disconnect()');snap(a,'offline',(390,))
   a.evaluate('socket.connect()');wait(a,'socket.connected&&room.players.every(p=>p.online)')
+  assert not a.locator("#error.show").count()
   for i,key in enumerate(['xi','higher','who']):
    a.locator('.mode').nth(i).click()
    for p in (a,c):wait(p,f"room.options.mode==='{key}'")

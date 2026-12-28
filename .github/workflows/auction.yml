@@ -42,7 +42,7 @@ jobs:
           python scripts/auction-practice.py --smoke
           python scripts/auction-onboarding.py
           export CAPTURES=/tmp/auction-onboarding
-          python scripts/hub-browser.py
+          STRICT=1 python scripts/hub-browser.py
           GRID_SCREEN=/tmp/auction-onboarding/grid- python scripts/grid-browser.py chromium
       - uses: actions/upload-artifact@v4
         if: always()

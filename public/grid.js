@@ -9,7 +9,13 @@ function portrait(p) {
       : p.local && /^(cantona|[0-9]+)$/.test(p.id)
         ? "/portraits/" + p.id + ".jpg"
         : url;
-  return `<span class="face" role="img" aria-label="${esc(p.name || "Player")}">${/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\/thumb\//.test(url) ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(src)}" data-remote="${esc(url)}" onerror="if(this.src!==this.dataset.remote && this.dataset.remote){const remote=this.dataset.remote;delete this.dataset.remote;this.src=remote}else this.remove()">` : ""}</span>`;
+  return `<span class="face" role="img" aria-label="${esc(p.name || "Player")}">${esc(
+    (p.name || "?")
+      .split(" ")
+      .map((x) => x[0])
+      .slice(0, 2)
+      .join(""),
+  )}${/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\/thumb\//.test(url) ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(src)}" data-remote="${esc(url)}" onerror="if(this.src!==this.dataset.remote && this.dataset.remote){const remote=this.dataset.remote;delete this.dataset.remote;this.src=remote}else this.remove()">` : ""}</span>`;
 }
 function credit(p) {
   const a = p.photo;
@@ -270,7 +276,13 @@ function gridPick(cell, restored) {
               send.focus();
             };
             list.append(b);
-            if (p.photo) b.insertAdjacentHTML("afterend", credit(p));
+            if (p.photo)
+              b.insertAdjacentHTML(
+                "afterend",
+                '<details class="source"><summary>Photo credit</summary>' +
+                  credit(p) +
+                  "</details>",
+              );
           }
         }),
       160,

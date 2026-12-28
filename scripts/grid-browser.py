@@ -28,9 +28,11 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
    b.click('.ready')
    a.click('.start-v2')
    a.wait_for_selector('.matrix')
-   for w,h in [(360,740),(375,812),(390,844),(414,896),(430,932),(768,1024),(1440,900)]:
+   for w,h in [(320,640),(360,740),(375,667),(390,844),(414,896),(430,932),(768,1024),(1440,900)]:
     a.set_viewport_size(dict(width=w,height=h))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll(".criterion")].every(e=>e.scrollWidth<=e.clientWidth)'),w
+    if os.getenv('GRID_SCREEN') and w in (320,768,1440):
+     a.screenshot(path=os.getenv('GRID_SCREEN')+engine+'-live'+str(w)+'.png')
    a.set_viewport_size(dict(width=390,height=844))
    if os.getenv('GRID_SCREEN'): a.screenshot(path=os.getenv('GRID_SCREEN')+engine+'-live.png')
    a.click('text=Pause ·')
