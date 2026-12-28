@@ -1,6 +1,11 @@
 const fs = require("node:fs"),
   assert = require("node:assert/strict");
-const { poolsByEra, roles, key, eligible } = require("../games/auctionData");
+const {
+  archiveV2: poolsByEra,
+  roles,
+  key,
+  eligible,
+} = require("../games/auctionData");
 const registry = new Map(
   require("../data/tictactoe.json").players.map((p) => [p[0], p]),
 );

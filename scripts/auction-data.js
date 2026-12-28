@@ -1,5 +1,10 @@
 const assert = require("node:assert/strict");
-const { poolsByEra, roles, legacy, key } = require("../games/auctionData");
+const {
+  archiveV2: poolsByEra,
+  roles,
+  legacy,
+  key,
+} = require("../games/auctionData");
 const fs = require("node:fs");
 const rows = require("../data/auctionSeason.json");
 const previous = new Map(legacy.Current.map((x) => [x.id, x]));
