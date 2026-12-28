@@ -15,6 +15,13 @@ def snap(p,name,widths=(1440,390)):
   p.set_viewport_size(dict(width=w,height={320:640,375:667,390:844,768:1024}.get(w,900)))
   p.evaluate("scrollTo(0,0)")
   p.wait_for_timeout(200)
+  if name=='higher':
+   assert p.evaluate("""()=>{
+    const row=document.querySelector('.arena .duel')
+    const [a,b]=Array.from(row.children,el=>el.getBoundingClientRect())
+    return Math.abs(a.width-b.width)<1 && b.left>=a.right &&
+     (getComputedStyle(row,'::after').content==='none' || b.left-a.right>=46)
+   }"""),w
   p.screenshot(path=out/f"{name}-{w}.jpg",quality=82)
   if p.evaluate('document.documentElement.scrollWidth>innerWidth'):
    print('overflow',name,w,p.evaluate('document.documentElement.scrollWidth'),flush=True)

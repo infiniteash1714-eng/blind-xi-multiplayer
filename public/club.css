@@ -920,6 +920,11 @@ body .pitch-main,
   font-size: 18px;
 }
 .arena .duel {
+  /* The grid scoreboard also uses .duel, but comparison cards need equal columns. */
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 48px;
   position: relative;
 }
 .arena .duel:after {
@@ -1303,9 +1308,11 @@ body .pitch-main,
     font-size: 13px;
     padding: 12px;
   }
+  .arena .duel {
+    gap: 8px;
+  }
   .arena .duel:after {
-    font-size: 16px;
-    padding: 7px;
+    content: none;
   }
   .quiz-night form {
     grid-template-columns: 1fr;
