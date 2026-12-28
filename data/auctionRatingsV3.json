@@ -1,0 +1,3470 @@
+{
+ "Current": {
+  "martin-dubravka": [
+   76,
+   "medium",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "-or-e-petrovic": [
+   81,
+   "high",
+   "Strong",
+   "GK",
+   []
+  ],
+  "robin-roefs": [
+   80,
+   "medium",
+   "Strong",
+   "GK",
+   []
+  ],
+  "caoimhin-kelleher": [
+   84,
+   "high",
+   "Strong",
+   "GK",
+   []
+  ],
+  "dean-henderson": [
+   80,
+   "high",
+   "Strong",
+   "GK",
+   []
+  ],
+  "bart-verbruggen": [
+   84,
+   "high",
+   "Strong",
+   "GK",
+   []
+  ],
+  "jordan-pickford": [
+   88,
+   "high",
+   "Elite",
+   "GK",
+   []
+  ],
+  "bernd-leno": [
+   76,
+   "high",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "emiliano-martinez": [
+   85,
+   "high",
+   "World-class",
+   "GK",
+   []
+  ],
+  "matz-sels": [
+   84,
+   "high",
+   "Strong",
+   "GK",
+   []
+  ],
+  "nick-pope": [
+   76,
+   "high",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "senne-lammens": [
+   79,
+   "medium",
+   "Rotation",
+   "GK",
+   []
+  ],
+  "gianluigi-donnarumma": [
+   86,
+   "high",
+   "Elite",
+   "GK",
+   []
+  ],
+  "karl-darlow": [
+   79,
+   "medium",
+   "Rotation",
+   "GK",
+   []
+  ],
+  "david-raya": [
+   86,
+   "high",
+   "Elite",
+   "GK",
+   []
+  ],
+  "alisson": [
+   81,
+   "high",
+   "Strong",
+   "GK",
+   []
+  ],
+  "giorgi-mamardashvili": [
+   73,
+   "medium",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "thibaut-courtois": [
+   86,
+   "high",
+   "Elite",
+   "GK",
+   []
+  ],
+  "james-trafford": [
+   87,
+   "limited",
+   "Elite",
+   "GK",
+   []
+  ],
+  "antonin-kinsky": [
+   79,
+   "limited",
+   "Rotation",
+   "GK",
+   []
+  ],
+  "gregor-kobel": [
+   88,
+   "high",
+   "Elite",
+   "GK",
+   []
+  ],
+  "jan-oblak": [
+   88,
+   "high",
+   "Elite",
+   "GK",
+   []
+  ],
+  "manuel-neuer": [
+   78,
+   "high",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "yann-sommer": [
+   84,
+   "high",
+   "Strong",
+   "GK",
+   []
+  ],
+  "diogo-costa": [
+   86,
+   "medium",
+   "Elite",
+   "GK",
+   []
+  ],
+  "alex-meret": [
+   80,
+   "medium",
+   "Strong",
+   "GK",
+   []
+  ],
+  "pedro-porro": [
+   86,
+   "high",
+   "Elite",
+   "RB",
+   []
+  ],
+  "daniel-munoz": [
+   82,
+   "high",
+   "World-class",
+   "RB",
+   []
+  ],
+  "trai-hume": [
+   81,
+   "medium",
+   "Strong",
+   "RB",
+   []
+  ],
+  "nordi-mukiele": [
+   82,
+   "high",
+   "World-class",
+   "RB",
+   []
+  ],
+  "michael-kayode": [
+   82,
+   "high",
+   "World-class",
+   "RB",
+   []
+  ],
+  "matty-cash": [
+   81,
+   "high",
+   "Strong",
+   "RB",
+   []
+  ],
+  "jayden-bogle": [
+   80,
+   "medium",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "jurrien-timber": [
+   85,
+   "high",
+   "Elite",
+   "RB",
+   []
+  ],
+  "kenny-tete": [
+   82,
+   "high",
+   "World-class",
+   "RB",
+   []
+  ],
+  "jake-o-brien": [
+   75,
+   "high",
+   "Fallback",
+   "RB",
+   []
+  ],
+  "julian-ryerson": [
+   83,
+   "high",
+   "World-class",
+   "RB",
+   []
+  ],
+  "achraf-hakimi": [
+   85,
+   "medium",
+   "Elite",
+   "RB",
+   []
+  ],
+  "trent-alexander-arnold": [
+   84,
+   "medium",
+   "Elite",
+   "RB",
+   []
+  ],
+  "jules-kounde": [
+   87,
+   "high",
+   "Elite",
+   "RB",
+   []
+  ],
+  "james-justin": [
+   80,
+   "high",
+   "Rotation",
+   "RB",
+   [
+    "LB"
+   ]
+  ],
+  "mats-wieffer": [
+   78,
+   "medium",
+   "Fallback",
+   "RB",
+   [
+    "DM"
+   ]
+  ],
+  "ben-white": [
+   81,
+   "medium",
+   "Strong",
+   "RB",
+   []
+  ],
+  "adam-smith": [
+   70,
+   "medium",
+   "Fallback",
+   "RB",
+   []
+  ],
+  "reece-james": [
+   87,
+   "medium",
+   "Elite",
+   "RB",
+   []
+  ],
+  "timothy-castagne": [
+   82,
+   "high",
+   "World-class",
+   "RB",
+   []
+  ],
+  "conor-bradley": [
+   79,
+   "limited",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "diogo-dalot": [
+   83,
+   "high",
+   "World-class",
+   "RB",
+   []
+  ],
+  "ola-aina": [
+   80,
+   "high",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "denzel-dumfries": [
+   74,
+   "medium",
+   "Fallback",
+   "RB",
+   []
+  ],
+  "jeremie-frimpong": [
+   79,
+   "medium",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "nahuel-molina": [
+   81,
+   "medium",
+   "Strong",
+   "RB",
+   []
+  ],
+  "tyrick-mitchell": [
+   83,
+   "high",
+   "Strong",
+   "LB",
+   []
+  ],
+  "adrien-truffert": [
+   86,
+   "high",
+   "Elite",
+   "LB",
+   []
+  ],
+  "neco-williams": [
+   86,
+   "high",
+   "Elite",
+   "LB",
+   []
+  ],
+  "luke-shaw": [
+   82,
+   "medium",
+   "Rotation",
+   "LB",
+   []
+  ],
+  "gabriel-gudmundsson": [
+   80,
+   "high",
+   "Fallback",
+   "LB",
+   []
+  ],
+  "marc-cucurella": [
+   83,
+   "high",
+   "Strong",
+   "LB",
+   []
+  ],
+  "alejandro-grimaldo": [
+   86,
+   "high",
+   "Elite",
+   "LB",
+   []
+  ],
+  "federico-dimarco": [
+   85,
+   "high",
+   "World-class",
+   "LB",
+   []
+  ],
+  "nuno-mendes": [
+   89,
+   "medium",
+   "Elite",
+   "LB",
+   []
+  ],
+  "alejandro-balde": [
+   84,
+   "high",
+   "Strong",
+   "LB",
+   []
+  ],
+  "milos-kerkez": [
+   82,
+   "high",
+   "Rotation",
+   "LB",
+   []
+  ],
+  "riccardo-calafiori": [
+   80,
+   "medium",
+   "Fallback",
+   "LB",
+   []
+  ],
+  "ian-maatsen": [
+   81,
+   "medium",
+   "Rotation",
+   "LB",
+   []
+  ],
+  "vitalii-mykolenko": [
+   80,
+   "high",
+   "Fallback",
+   "LB",
+   []
+  ],
+  "antonee-robinson": [
+   84,
+   "high",
+   "Strong",
+   "LB",
+   []
+  ],
+  "leif-davis": [
+   80,
+   "medium",
+   "Fallback",
+   "LB",
+   []
+  ],
+  "lewis-hall": [
+   87,
+   "high",
+   "Elite",
+   "LB",
+   []
+  ],
+  "andrew-robertson": [
+   85,
+   "high",
+   "World-class",
+   "LB",
+   []
+  ],
+  "alphonso-davies": [
+   84,
+   "medium",
+   "Strong",
+   "LB",
+   []
+  ],
+  "virgil-van-dijk": [
+   89,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "maxence-lacroix": [
+   81,
+   "high",
+   "Strong",
+   "CB",
+   []
+  ],
+  "marcos-senesi": [
+   77,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "james-tarkowski": [
+   83,
+   "high",
+   "World-class",
+   "CB",
+   []
+  ],
+  "joachim-andersen": [
+   80,
+   "high",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "nikola-milenkovic": [
+   83,
+   "high",
+   "World-class",
+   "CB",
+   []
+  ],
+  "pascal-struijk": [
+   78,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "omar-alderete": [
+   77,
+   "high",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "jan-paul-van-hecke": [
+   83,
+   "high",
+   "World-class",
+   "CB",
+   []
+  ],
+  "nathan-collins": [
+   77,
+   "high",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "michael-keane": [
+   76,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "sepp-van-den-berg": [
+   77,
+   "high",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "chris-richards": [
+   76,
+   "high",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "malick-thiaw": [
+   82,
+   "high",
+   "Strong",
+   "CB",
+   []
+  ],
+  "ibrahima-konate": [
+   87,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "gabriel-magalhaes": [
+   85,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "joe-rodon": [
+   78,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "marc-guehi": [
+   84,
+   "high",
+   "World-class",
+   "CB",
+   []
+  ],
+  "dan-ballard": [
+   78,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "james-hill": [
+   80,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "murillo": [
+   80,
+   "high",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "alessandro-bastoni": [
+   86,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "william-saliba": [
+   86,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "ruben-dias": [
+   81,
+   "high",
+   "Strong",
+   "CB",
+   []
+  ],
+  "josko-gvardiol": [
+   83,
+   "high",
+   "World-class",
+   "CB",
+   [
+    "LB"
+   ]
+  ],
+  "ezri-konsa": [
+   84,
+   "high",
+   "World-class",
+   "CB",
+   []
+  ],
+  "antonio-silva": [
+   82,
+   "limited",
+   "Strong",
+   "CB",
+   []
+  ],
+  "luka-vuskovic": [
+   80,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "levi-colwill": [
+   80,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "ethan-pinnock": [
+   78,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "jarrad-branthwaite": [
+   81,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "calvin-bassey": [
+   80,
+   "high",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "joe-gomez": [
+   79,
+   "limited",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "jeremy-jacquet": [
+   82,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "harry-maguire": [
+   82,
+   "high",
+   "Strong",
+   "CB",
+   []
+  ],
+  "micky-van-de-ven": [
+   77,
+   "high",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "benjamin-pavard": [
+   83,
+   "limited",
+   "World-class",
+   "CB",
+   [
+    "RB"
+   ]
+  ],
+  "piero-hincapie": [
+   84,
+   "medium",
+   "World-class",
+   "CB",
+   [
+    "LB"
+   ]
+  ],
+  "pau-cubarsi": [
+   85,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "ronald-araujo": [
+   82,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "eder-militao": [
+   84,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "marquinhos": [
+   86,
+   "medium",
+   "Elite",
+   "CB",
+   []
+  ],
+  "willian-pacho": [
+   84,
+   "high",
+   "World-class",
+   "CB",
+   []
+  ],
+  "jonathan-tah": [
+   85,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "dayot-upamecano": [
+   86,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "antonio-rudiger": [
+   82,
+   "high",
+   "Strong",
+   "CB",
+   []
+  ],
+  "nico-schlotterbeck": [
+   84,
+   "high",
+   "World-class",
+   "CB",
+   []
+  ],
+  "minjae-kim": [
+   87,
+   "high",
+   "Elite",
+   "CB",
+   []
+  ],
+  "james-garner": [
+   86,
+   "high",
+   "World-class",
+   "DM",
+   []
+  ],
+  "mateus-fernandes": [
+   85,
+   "high",
+   "World-class",
+   "DM",
+   []
+  ],
+  "elliot-anderson": [
+   84,
+   "high",
+   "Strong",
+   "DM",
+   []
+  ],
+  "moises-caicedo": [
+   88,
+   "high",
+   "Elite",
+   "DM",
+   []
+  ],
+  "ethan-ampadu": [
+   79,
+   "medium",
+   "Rotation",
+   "DM",
+   []
+  ],
+  "yehor-yarmoliuk": [
+   73,
+   "high",
+   "Fallback",
+   "DM",
+   []
+  ],
+  "tim-iroegbunam": [
+   77,
+   "medium",
+   "Fallback",
+   "DM",
+   []
+  ],
+  "martin-zubimendi": [
+   81,
+   "high",
+   "Strong",
+   "DM",
+   []
+  ],
+  "adam-wharton": [
+   76,
+   "high",
+   "Fallback",
+   "DM",
+   []
+  ],
+  "anton-stach": [
+   79,
+   "high",
+   "Rotation",
+   "DM",
+   []
+  ],
+  "ryan-gravenberch": [
+   85,
+   "high",
+   "World-class",
+   "DM",
+   []
+  ],
+  "hakan-calhanoglu": [
+   86,
+   "medium",
+   "World-class",
+   "DM",
+   []
+  ],
+  "rodri": [
+   86,
+   "limited",
+   "World-class",
+   "DM",
+   []
+  ],
+  "joshua-kimmich": [
+   90,
+   "high",
+   "Generational",
+   "DM",
+   [
+    "RB"
+   ]
+  ],
+  "vitinha": [
+   88,
+   "high",
+   "Elite",
+   "DM",
+   [
+    "CM"
+   ]
+  ],
+  "boubacar-kamara": [
+   78,
+   "high",
+   "Rotation",
+   "DM",
+   []
+  ],
+  "tyler-adams": [
+   77,
+   "high",
+   "Fallback",
+   "DM",
+   []
+  ],
+  "vitaly-janelt": [
+   75,
+   "high",
+   "Fallback",
+   "DM",
+   []
+  ],
+  "romeo-lavia": [
+   83,
+   "limited",
+   "Strong",
+   "DM",
+   []
+  ],
+  "sandro-tonali": [
+   79,
+   "high",
+   "Rotation",
+   "DM",
+   [
+    "CM"
+   ]
+  ],
+  "aurelien-tchouameni": [
+   87,
+   "high",
+   "Elite",
+   "DM",
+   []
+  ],
+  "marc-bernal": [
+   82,
+   "limited",
+   "Strong",
+   "DM",
+   []
+  ],
+  "aleksandar-pavlovic": [
+   86,
+   "medium",
+   "World-class",
+   "DM",
+   []
+  ],
+  "stanislav-lobotka": [
+   82,
+   "high",
+   "Strong",
+   "DM",
+   []
+  ],
+  "joao-gomes": [
+   79,
+   "high",
+   "Rotation",
+   "CM",
+   [
+    "DM"
+   ]
+  ],
+  "enzo-fernandez": [
+   83,
+   "high",
+   "Strong",
+   "CM",
+   []
+  ],
+  "declan-rice": [
+   86,
+   "high",
+   "Elite",
+   "CM",
+   [
+    "DM"
+   ]
+  ],
+  "enzo-le-fee": [
+   80,
+   "medium",
+   "Strong",
+   "CM",
+   []
+  ],
+  "bruno-guimaraes": [
+   83,
+   "high",
+   "Strong",
+   "CM",
+   []
+  ],
+  "john-mcginn": [
+   77,
+   "high",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "pascal-gro-": [
+   82,
+   "medium",
+   "Strong",
+   "CM",
+   []
+  ],
+  "kiernan-dewsbury-hall": [
+   79,
+   "medium",
+   "Rotation",
+   "CM",
+   []
+  ],
+  "alexis-mac-allister": [
+   80,
+   "high",
+   "Strong",
+   "CM",
+   []
+  ],
+  "corentin-tolisso": [
+   78,
+   "high",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "pedri": [
+   94,
+   "high",
+   "Generational",
+   "CM",
+   []
+  ],
+  "federico-valverde": [
+   85,
+   "high",
+   "World-class",
+   "CM",
+   []
+  ],
+  "diego-gomez": [
+   77,
+   "high",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "harrison-armstrong": [
+   78,
+   "limited",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "youri-tielemans": [
+   84,
+   "high",
+   "World-class",
+   "CM",
+   []
+  ],
+  "kobbie-mainoo": [
+   79,
+   "high",
+   "Rotation",
+   "CM",
+   []
+  ],
+  "archie-gray": [
+   69,
+   "high",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "eduardo-camavinga": [
+   83,
+   "medium",
+   "Strong",
+   "CM",
+   []
+  ],
+  "joao-neves": [
+   84,
+   "medium",
+   "World-class",
+   "CM",
+   []
+  ],
+  "fabian-ruiz": [
+   86,
+   "medium",
+   "Elite",
+   "CM",
+   []
+  ],
+  "frenkie-de-jong": [
+   89,
+   "medium",
+   "Elite",
+   "CM",
+   []
+  ],
+  "warren-zaire-emery": [
+   86,
+   "high",
+   "Elite",
+   "CM",
+   []
+  ],
+  "nicolo-barella": [
+   85,
+   "high",
+   "World-class",
+   "CM",
+   []
+  ],
+  "gavi": [
+   82,
+   "limited",
+   "Strong",
+   "CM",
+   []
+  ],
+  "dominik-szoboszlai": [
+   79,
+   "high",
+   "Rotation",
+   "AM",
+   [
+    "CM"
+   ]
+  ],
+  "bruno-fernandes": [
+   87,
+   "high",
+   "Elite",
+   "AM",
+   []
+  ],
+  "florian-wirtz": [
+   86,
+   "high",
+   "Elite",
+   "AM",
+   []
+  ],
+  "rayan-cherki": [
+   89,
+   "high",
+   "Elite",
+   "AM",
+   []
+  ],
+  "phil-foden": [
+   85,
+   "high",
+   "World-class",
+   "AM",
+   [
+    "RW"
+   ]
+  ],
+  "marcus-tavernier": [
+   79,
+   "high",
+   "Rotation",
+   "AM",
+   []
+  ],
+  "morgan-gibbs-white": [
+   80,
+   "high",
+   "Strong",
+   "AM",
+   []
+  ],
+  "martin-degaard": [
+   78,
+   "high",
+   "Rotation",
+   "AM",
+   []
+  ],
+  "nicolas-paz": [
+   83,
+   "high",
+   "Strong",
+   "AM",
+   []
+  ],
+  "florian-thauvin": [
+   86,
+   "high",
+   "Elite",
+   "AM",
+   []
+  ],
+  "jude-bellingham": [
+   83,
+   "high",
+   "Strong",
+   "AM",
+   [
+    "CM"
+   ]
+  ],
+  "cole-palmer": [
+   82,
+   "high",
+   "Strong",
+   "AM",
+   []
+  ],
+  "morgan-rogers": [
+   76,
+   "high",
+   "Fallback",
+   "AM",
+   [
+    "LW"
+   ]
+  ],
+  "daichi-kamada": [
+   70,
+   "high",
+   "Fallback",
+   "AM",
+   []
+  ],
+  "julio-enciso": [
+   78,
+   "high",
+   "Rotation",
+   "AM",
+   []
+  ],
+  "james-mcatee": [
+   76,
+   "limited",
+   "Fallback",
+   "AM",
+   []
+  ],
+  "dani-olmo": [
+   84,
+   "medium",
+   "Strong",
+   "AM",
+   []
+  ],
+  "arda-guler": [
+   87,
+   "medium",
+   "Elite",
+   "AM",
+   []
+  ],
+  "jamal-musiala": [
+   86,
+   "medium",
+   "Elite",
+   "AM",
+   []
+  ],
+  "fermin-lopez": [
+   85,
+   "medium",
+   "World-class",
+   "AM",
+   []
+  ],
+  "kang-in-lee": [
+   85,
+   "medium",
+   "World-class",
+   "AM",
+   []
+  ],
+  "harry-wilson": [
+   78,
+   "high",
+   "Rotation",
+   "RW",
+   [
+    "AM"
+   ]
+  ],
+  "bukayo-saka": [
+   87,
+   "high",
+   "Elite",
+   "RW",
+   []
+  ],
+  "pedro-neto": [
+   81,
+   "high",
+   "Strong",
+   "RW",
+   []
+  ],
+  "bryan-mbeumo": [
+   84,
+   "high",
+   "World-class",
+   "RW",
+   []
+  ],
+  "yankuba-minteh": [
+   80,
+   "high",
+   "Strong",
+   "RW",
+   []
+  ],
+  "amad-diallo": [
+   80,
+   "high",
+   "Strong",
+   "RW",
+   []
+  ],
+  "antoine-semenyo": [
+   82,
+   "high",
+   "World-class",
+   "RW",
+   []
+  ],
+  "dango-ouattara": [
+   80,
+   "high",
+   "Strong",
+   "RW",
+   []
+  ],
+  "michael-olise": [
+   95,
+   "high",
+   "Generational",
+   "RW",
+   []
+  ],
+  "jamie-leweling": [
+   77,
+   "high",
+   "Fallback",
+   "RW",
+   []
+  ],
+  "lamine-yamal": [
+   93,
+   "high",
+   "Generational",
+   "RW",
+   []
+  ],
+  "mason-greenwood": [
+   90,
+   "high",
+   "Elite",
+   "RW",
+   []
+  ],
+  "noni-madueke": [
+   81,
+   "high",
+   "Strong",
+   "RW",
+   []
+  ],
+  "ismaila-sarr": [
+   76,
+   "high",
+   "Fallback",
+   "RW",
+   []
+  ],
+  "abdul-fatawu": [
+   79,
+   "limited",
+   "Rotation",
+   "RW",
+   []
+  ],
+  "federico-chiesa": [
+   80,
+   "limited",
+   "Strong",
+   "RW",
+   []
+  ],
+  "mohammed-kudus": [
+   77,
+   "high",
+   "Fallback",
+   "RW",
+   []
+  ],
+  "giuliano-simeone": [
+   76,
+   "high",
+   "Fallback",
+   "RW",
+   []
+  ],
+  "desire-doue": [
+   88,
+   "medium",
+   "Elite",
+   "RW",
+   []
+  ],
+  "leroy-sane": [
+   86,
+   "limited",
+   "World-class",
+   "RW",
+   []
+  ],
+  "brahim-diaz": [
+   78,
+   "medium",
+   "Rotation",
+   "RW",
+   []
+  ],
+  "alex-iwobi": [
+   78,
+   "high",
+   "Rotation",
+   "LW",
+   [
+    "CM"
+   ]
+  ],
+  "bazoumana-toure": [
+   81,
+   "medium",
+   "Strong",
+   "LW",
+   [
+    "RW"
+   ]
+  ],
+  "jeremy-doku": [
+   84,
+   "high",
+   "World-class",
+   "LW",
+   []
+  ],
+  "cody-gakpo": [
+   82,
+   "high",
+   "Strong",
+   "LW",
+   []
+  ],
+  "callum-hudson-odoi": [
+   75,
+   "high",
+   "Fallback",
+   "LW",
+   []
+  ],
+  "jaidon-anthony": [
+   78,
+   "medium",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "matheus-cunha": [
+   84,
+   "high",
+   "World-class",
+   "LW",
+   []
+  ],
+  "mathys-tel": [
+   77,
+   "medium",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "anthony-gordon": [
+   79,
+   "high",
+   "Strong",
+   "LW",
+   []
+  ],
+  "alejandro-garnacho": [
+   75,
+   "medium",
+   "Fallback",
+   "LW",
+   []
+  ],
+  "luis-diaz": [
+   92,
+   "high",
+   "Generational",
+   "LW",
+   []
+  ],
+  "yan-diomande": [
+   91,
+   "medium",
+   "Generational",
+   "LW",
+   []
+  ],
+  "chris-fuhrich": [
+   82,
+   "high",
+   "Strong",
+   "LW",
+   []
+  ],
+  "vinicius-junior": [
+   90,
+   "high",
+   "Elite",
+   "LW",
+   []
+  ],
+  "raphinha": [
+   91,
+   "medium",
+   "Generational",
+   "LW",
+   []
+  ],
+  "rafael-leao": [
+   83,
+   "high",
+   "World-class",
+   "LW",
+   []
+  ],
+  "kevin-schade": [
+   77,
+   "high",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "kaoru-mitoma": [
+   78,
+   "medium",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "dwight-mcneil": [
+   72,
+   "medium",
+   "Fallback",
+   "LW",
+   []
+  ],
+  "jack-grealish": [
+   76,
+   "medium",
+   "Fallback",
+   "LW",
+   []
+  ],
+  "bradley-barcola": [
+   89,
+   "high",
+   "Elite",
+   "LW",
+   []
+  ],
+  "iliman-ndiaye": [
+   80,
+   "high",
+   "Strong",
+   "LW",
+   []
+  ],
+  "harvey-barnes": [
+   80,
+   "high",
+   "Strong",
+   "LW",
+   []
+  ],
+  "khvicha-kvaratskhelia": [
+   86,
+   "medium",
+   "Elite",
+   "LW",
+   []
+  ],
+  "karim-adeyemi": [
+   85,
+   "medium",
+   "World-class",
+   "LW",
+   []
+  ],
+  "marcus-rashford": [
+   83,
+   "medium",
+   "World-class",
+   "LW",
+   []
+  ],
+  "serge-gnabry": [
+   83,
+   "medium",
+   "World-class",
+   "ST",
+   [
+    "RW"
+   ]
+  ],
+  "ousmane-dembele": [
+   91,
+   "medium",
+   "Elite",
+   "ST",
+   [
+    "RW"
+   ]
+  ],
+  "erling-haaland": [
+   93,
+   "high",
+   "Generational",
+   "ST",
+   []
+  ],
+  "joao-pedro": [
+   82,
+   "high",
+   "Strong",
+   "ST",
+   []
+  ],
+  "dominic-calvert-lewin": [
+   78,
+   "high",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "viktor-gyokeres": [
+   80,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ],
+  "danny-welbeck": [
+   77,
+   "high",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "jean-philippe-mateta": [
+   81,
+   "high",
+   "Strong",
+   "ST",
+   []
+  ],
+  "hugo-ekitike": [
+   85,
+   "high",
+   "Elite",
+   "ST",
+   []
+  ],
+  "benjamin-sesko": [
+   79,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ],
+  "zian-flemming": [
+   77,
+   "medium",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "thierno-barry": [
+   77,
+   "high",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "harry-kane": [
+   96,
+   "high",
+   "Generational",
+   "ST",
+   []
+  ],
+  "serhou-guirassy": [
+   91,
+   "high",
+   "Elite",
+   "ST",
+   []
+  ],
+  "maximilian-beier": [
+   79,
+   "high",
+   "Strong",
+   "ST",
+   []
+  ],
+  "kylian-mbappe": [
+   96,
+   "high",
+   "Generational",
+   "ST",
+   [
+    "LW"
+   ]
+  ],
+  "georges-mikautadze": [
+   83,
+   "high",
+   "World-class",
+   "ST",
+   []
+  ],
+  "ferran-torres": [
+   89,
+   "medium",
+   "Elite",
+   "ST",
+   []
+  ],
+  "lautaro-martinez": [
+   87,
+   "high",
+   "Elite",
+   "ST",
+   []
+  ],
+  "rasmus-h-jlund": [
+   73,
+   "high",
+   "Fallback",
+   "ST",
+   []
+  ],
+  "marcus-thuram": [
+   83,
+   "high",
+   "World-class",
+   "ST",
+   []
+  ],
+  "kai-havertz": [
+   78,
+   "medium",
+   "Rotation",
+   "ST",
+   [
+    "AM"
+   ]
+  ],
+  "nicolas-jackson": [
+   84,
+   "high",
+   "World-class",
+   "ST",
+   []
+  ],
+  "evanilson": [
+   75,
+   "high",
+   "Fallback",
+   "ST",
+   []
+  ],
+  "igor-thiago": [
+   82,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ],
+  "alexander-isak": [
+   83,
+   "medium",
+   "World-class",
+   "ST",
+   []
+  ],
+  "liam-delap": [
+   72,
+   "high",
+   "Fallback",
+   "ST",
+   []
+  ],
+  "dominic-solanke": [
+   70,
+   "medium",
+   "Fallback",
+   "ST",
+   []
+  ],
+  "julian-alvarez": [
+   81,
+   "high",
+   "Strong",
+   "ST",
+   []
+  ],
+  "victor-osimhen": [
+   83,
+   "limited",
+   "World-class",
+   "ST",
+   []
+  ],
+  "jonathan-david": [
+   78,
+   "high",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "romelu-lukaku": [
+   80,
+   "limited",
+   "Strong",
+   "ST",
+   []
+  ],
+  "lois-openda": [
+   74,
+   "medium",
+   "Fallback",
+   "ST",
+   []
+  ],
+  "alexander-s-rloth": [
+   82,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ]
+ },
+ "All-Time": {
+  "lev-yashin": [
+   96,
+   "medium",
+   "Elite",
+   "GK",
+   []
+  ],
+  "manuel-neuer": [
+   99,
+   "medium",
+   "Generational",
+   "GK",
+   []
+  ],
+  "gianluigi-buffon": [
+   98,
+   "medium",
+   "Elite",
+   "GK",
+   []
+  ],
+  "iker-casillas": [
+   99,
+   "medium",
+   "Generational",
+   "GK",
+   []
+  ],
+  "peter-schmeichel": [
+   93,
+   "medium",
+   "Strong",
+   "GK",
+   []
+  ],
+  "dino-zoff": [
+   93,
+   "medium",
+   "Strong",
+   "GK",
+   []
+  ],
+  "gordon-banks": [
+   94,
+   "medium",
+   "Strong",
+   "GK",
+   []
+  ],
+  "edwin-van-der-sar": [
+   95,
+   "medium",
+   "World-class",
+   "GK",
+   []
+  ],
+  "sepp-maier": [
+   94,
+   "medium",
+   "Strong",
+   "GK",
+   []
+  ],
+  "thibaut-courtois": [
+   97,
+   "medium",
+   "Elite",
+   "GK",
+   []
+  ],
+  "alisson": [
+   95,
+   "medium",
+   "World-class",
+   "GK",
+   []
+  ],
+  "ederson": [
+   95,
+   "medium",
+   "World-class",
+   "GK",
+   []
+  ],
+  "petr-cech": [
+   93,
+   "medium",
+   "Strong",
+   "GK",
+   []
+  ],
+  "tim-howard": [
+   87,
+   "medium",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "guillermo-ochoa": [
+   86,
+   "medium",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "keylor-navas": [
+   91,
+   "medium",
+   "Rotation",
+   "GK",
+   []
+  ],
+  "claudio-bravo": [
+   92,
+   "medium",
+   "Rotation",
+   "GK",
+   []
+  ],
+  "hugo-lloris": [
+   86,
+   "medium",
+   "Fallback",
+   "GK",
+   []
+  ],
+  "vincent-enyeama": [
+   89,
+   "limited",
+   "Rotation",
+   "GK",
+   []
+  ],
+  "cafu": [
+   89,
+   "medium",
+   "Strong",
+   "RB",
+   []
+  ],
+  "philipp-lahm": [
+   94,
+   "medium",
+   "Elite",
+   "RB",
+   [
+    "LB",
+    "DM"
+   ]
+  ],
+  "carlos-alberto-torres": [
+   89,
+   "medium",
+   "Strong",
+   "RB",
+   []
+  ],
+  "dani-alves": [
+   92,
+   "medium",
+   "World-class",
+   "RB",
+   []
+  ],
+  "djalma-santos": [
+   91,
+   "limited",
+   "World-class",
+   "RB",
+   []
+  ],
+  "lilian-thuram": [
+   91,
+   "medium",
+   "World-class",
+   "RB",
+   [
+    "CB"
+   ]
+  ],
+  "berti-vogts": [
+   95,
+   "medium",
+   "Generational",
+   "RB",
+   []
+  ],
+  "giuseppe-bergomi": [
+   91,
+   "limited",
+   "World-class",
+   "RB",
+   [
+    "CB"
+   ]
+  ],
+  "manfred-kaltz": [
+   95,
+   "limited",
+   "Generational",
+   "RB",
+   []
+  ],
+  "wim-suurbier": [
+   90,
+   "medium",
+   "Strong",
+   "RB",
+   []
+  ],
+  "dani-carvajal": [
+   93,
+   "medium",
+   "Elite",
+   "RB",
+   []
+  ],
+  "kyle-walker": [
+   87,
+   "medium",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "pablo-zabaleta": [
+   88,
+   "medium",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "glen-johnson": [
+   84,
+   "limited",
+   "Fallback",
+   "RB",
+   []
+  ],
+  "alvaro-arbeloa": [
+   86,
+   "medium",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "bacary-sagna": [
+   85,
+   "medium",
+   "Fallback",
+   "RB",
+   []
+  ],
+  "stephan-lichtsteiner": [
+   87,
+   "medium",
+   "Rotation",
+   "RB",
+   []
+  ],
+  "maicon": [
+   92,
+   "medium",
+   "World-class",
+   "RB",
+   []
+  ],
+  "darijo-srna": [
+   84,
+   "medium",
+   "Fallback",
+   "RB",
+   []
+  ],
+  "paolo-maldini": [
+   94,
+   "medium",
+   "World-class",
+   "LB",
+   [
+    "CB"
+   ]
+  ],
+  "roberto-carlos": [
+   96,
+   "medium",
+   "Elite",
+   "LB",
+   []
+  ],
+  "giacinto-facchetti": [
+   96,
+   "medium",
+   "Elite",
+   "LB",
+   []
+  ],
+  "nilton-santos": [
+   92,
+   "limited",
+   "Strong",
+   "LB",
+   []
+  ],
+  "marcelo": [
+   95,
+   "medium",
+   "Elite",
+   "LB",
+   []
+  ],
+  "andreas-brehme": [
+   96,
+   "medium",
+   "Elite",
+   "LB",
+   []
+  ],
+  "ruud-krol": [
+   91,
+   "medium",
+   "Strong",
+   "LB",
+   [
+    "CB"
+   ]
+  ],
+  "paul-breitner": [
+   96,
+   "medium",
+   "Elite",
+   "LB",
+   [
+    "CM"
+   ]
+  ],
+  "antonio-cabrini": [
+   94,
+   "limited",
+   "World-class",
+   "LB",
+   []
+  ],
+  "junior": [
+   93,
+   "medium",
+   "World-class",
+   "LB",
+   []
+  ],
+  "alphonso-davies": [
+   90,
+   "medium",
+   "Rotation",
+   "LB",
+   []
+  ],
+  "david-alaba": [
+   91,
+   "medium",
+   "Strong",
+   "LB",
+   [
+    "CB"
+   ]
+  ],
+  "ashley-cole": [
+   87,
+   "medium",
+   "Rotation",
+   "LB",
+   []
+  ],
+  "patrice-evra": [
+   90,
+   "medium",
+   "Rotation",
+   "LB",
+   []
+  ],
+  "fabio-grosso": [
+   86,
+   "medium",
+   "Fallback",
+   "LB",
+   []
+  ],
+  "leighton-baines": [
+   90,
+   "medium",
+   "Rotation",
+   "LB",
+   []
+  ],
+  "daley-blind": [
+   91,
+   "medium",
+   "Strong",
+   "LB",
+   [
+    "CB"
+   ]
+  ],
+  "fabio-coentrao": [
+   85,
+   "medium",
+   "Fallback",
+   "LB",
+   []
+  ],
+  "yuto-nagatomo": [
+   84,
+   "medium",
+   "Fallback",
+   "LB",
+   []
+  ],
+  "franz-beckenbauer": [
+   99,
+   "medium",
+   "Generational",
+   "CB",
+   [
+    "DM"
+   ]
+  ],
+  "franco-baresi": [
+   94,
+   "medium",
+   "Elite",
+   "CB",
+   []
+  ],
+  "bobby-moore": [
+   93,
+   "medium",
+   "Elite",
+   "CB",
+   []
+  ],
+  "sergio-ramos": [
+   94,
+   "medium",
+   "Elite",
+   "CB",
+   [
+    "RB"
+   ]
+  ],
+  "fabio-cannavaro": [
+   99,
+   "medium",
+   "Generational",
+   "CB",
+   []
+  ],
+  "daniel-passarella": [
+   89,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "gaetano-scirea": [
+   89,
+   "limited",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "matthias-sammer": [
+   96,
+   "medium",
+   "Generational",
+   "CB",
+   []
+  ],
+  "marcel-desailly": [
+   89,
+   "medium",
+   "Rotation",
+   "CB",
+   [
+    "DM"
+   ]
+  ],
+  "ronald-koeman": [
+   90,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "virgil-van-dijk": [
+   93,
+   "medium",
+   "Elite",
+   "CB",
+   []
+  ],
+  "john-terry": [
+   90,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "carles-puyol": [
+   91,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "rio-ferdinand": [
+   91,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "nemanja-vidic": [
+   92,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "gerard-pique": [
+   91,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "thiago-silva": [
+   90,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "giorgio-chiellini": [
+   90,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "leonardo-bonucci": [
+   91,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "ruben-dias": [
+   91,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "john-stones": [
+   89,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "antonio-rudiger": [
+   94,
+   "medium",
+   "Elite",
+   "CB",
+   []
+  ],
+  "alessandro-nesta": [
+   90,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "claudio-gentile": [
+   94,
+   "limited",
+   "Elite",
+   "CB",
+   [
+    "RB"
+   ]
+  ],
+  "vincent-kompany": [
+   90,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "pepe": [
+   87,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "diego-godin": [
+   90,
+   "medium",
+   "Strong",
+   "CB",
+   []
+  ],
+  "mats-hummels": [
+   91,
+   "medium",
+   "World-class",
+   "CB",
+   []
+  ],
+  "per-mertesacker": [
+   84,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "gary-cahill": [
+   87,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "kolo-toure": [
+   85,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "diego-lugano": [
+   85,
+   "medium",
+   "Rotation",
+   "CB",
+   []
+  ],
+  "winston-reid": [
+   84,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "joseph-yobo": [
+   84,
+   "limited",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "daniel-agger": [
+   84,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "martin-demichelis": [
+   84,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "robert-huth": [
+   84,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "philippe-senderos": [
+   82,
+   "medium",
+   "Fallback",
+   "CB",
+   []
+  ],
+  "lothar-matthaus": [
+   98,
+   "medium",
+   "Generational",
+   "DM",
+   [
+    "CM"
+   ]
+  ],
+  "frank-rijkaard": [
+   91,
+   "medium",
+   "World-class",
+   "DM",
+   [
+    "CB"
+   ]
+  ],
+  "sergio-busquets": [
+   90,
+   "medium",
+   "Strong",
+   "DM",
+   []
+  ],
+  "andrea-pirlo": [
+   92,
+   "medium",
+   "Elite",
+   "DM",
+   [
+    "CM"
+   ]
+  ],
+  "fernando-redondo": [
+   91,
+   "medium",
+   "World-class",
+   "DM",
+   []
+  ],
+  "xabi-alonso": [
+   91,
+   "medium",
+   "World-class",
+   "DM",
+   []
+  ],
+  "pep-guardiola": [
+   89,
+   "medium",
+   "Strong",
+   "DM",
+   []
+  ],
+  "casemiro": [
+   87,
+   "medium",
+   "Rotation",
+   "DM",
+   []
+  ],
+  "n-golo-kante": [
+   92,
+   "medium",
+   "Elite",
+   "DM",
+   [
+    "CM"
+   ]
+  ],
+  "rodri": [
+   98,
+   "medium",
+   "Generational",
+   "DM",
+   []
+  ],
+  "jorginho": [
+   90,
+   "medium",
+   "Strong",
+   "DM",
+   []
+  ],
+  "joshua-kimmich": [
+   92,
+   "medium",
+   "Elite",
+   "DM",
+   [
+    "RB"
+   ]
+  ],
+  "claude-makelele": [
+   86,
+   "medium",
+   "Rotation",
+   "DM",
+   []
+  ],
+  "gilberto-silva": [
+   84,
+   "medium",
+   "Fallback",
+   "DM",
+   []
+  ],
+  "nigel-de-jong": [
+   84,
+   "medium",
+   "Fallback",
+   "DM",
+   []
+  ],
+  "javier-mascherano": [
+   83,
+   "medium",
+   "Fallback",
+   "DM",
+   [
+    "CB"
+   ]
+  ],
+  "john-obi-mikel": [
+   86,
+   "medium",
+   "Rotation",
+   "DM",
+   []
+  ],
+  "kyle-beckerman": [
+   85,
+   "limited",
+   "Rotation",
+   "DM",
+   []
+  ],
+  "gennaro-gattuso": [
+   89,
+   "medium",
+   "Strong",
+   "DM",
+   []
+  ],
+  "xavi": [
+   95,
+   "medium",
+   "Generational",
+   "CM",
+   []
+  ],
+  "andres-iniesta": [
+   94,
+   "medium",
+   "Elite",
+   "CM",
+   [
+    "AM"
+   ]
+  ],
+  "luka-modric": [
+   94,
+   "medium",
+   "Elite",
+   "CM",
+   []
+  ],
+  "toni-kroos": [
+   91,
+   "medium",
+   "Strong",
+   "CM",
+   []
+  ],
+  "steven-gerrard": [
+   94,
+   "medium",
+   "Elite",
+   "CM",
+   [
+    "AM"
+   ]
+  ],
+  "clarence-seedorf": [
+   89,
+   "medium",
+   "Rotation",
+   "CM",
+   []
+  ],
+  "didi": [
+   92,
+   "limited",
+   "Strong",
+   "CM",
+   []
+  ],
+  "johan-neeskens": [
+   92,
+   "medium",
+   "Strong",
+   "CM",
+   []
+  ],
+  "jean-tigana": [
+   94,
+   "medium",
+   "Elite",
+   "CM",
+   []
+  ],
+  "marco-tardelli": [
+   92,
+   "medium",
+   "Strong",
+   "CM",
+   []
+  ],
+  "pedri": [
+   93,
+   "medium",
+   "World-class",
+   "CM",
+   []
+  ],
+  "vitinha": [
+   94,
+   "medium",
+   "Elite",
+   "CM",
+   []
+  ],
+  "frank-lampard": [
+   91,
+   "medium",
+   "Strong",
+   "CM",
+   [
+    "AM"
+   ]
+  ],
+  "michael-essien": [
+   88,
+   "medium",
+   "Rotation",
+   "CM",
+   []
+  ],
+  "sami-khedira": [
+   83,
+   "medium",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "bastian-schweinsteiger": [
+   89,
+   "medium",
+   "Rotation",
+   "CM",
+   []
+  ],
+  "michael-bradley": [
+   84,
+   "limited",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "sulley-muntari": [
+   87,
+   "medium",
+   "Rotation",
+   "CM",
+   []
+  ],
+  "jermaine-jones": [
+   82,
+   "limited",
+   "Fallback",
+   "CM",
+   []
+  ],
+  "diego-maradona": [
+   98,
+   "medium",
+   "Elite",
+   "AM",
+   []
+  ],
+  "pele": [
+   96,
+   "limited",
+   "World-class",
+   "AM",
+   [
+    "ST"
+   ]
+  ],
+  "zinedine-zidane": [
+   96,
+   "medium",
+   "World-class",
+   "AM",
+   []
+  ],
+  "michel-platini": [
+   99,
+   "medium",
+   "Generational",
+   "AM",
+   []
+  ],
+  "zico": [
+   98,
+   "medium",
+   "Elite",
+   "AM",
+   []
+  ],
+  "bobby-charlton": [
+   98,
+   "medium",
+   "Elite",
+   "AM",
+   []
+  ],
+  "kevin-de-bruyne": [
+   90,
+   "medium",
+   "Rotation",
+   "AM",
+   [
+    "CM"
+   ]
+  ],
+  "francesco-totti": [
+   92,
+   "medium",
+   "Strong",
+   "AM",
+   [
+    "ST"
+   ]
+  ],
+  "gheorghe-hagi": [
+   92,
+   "medium",
+   "Strong",
+   "AM",
+   []
+  ],
+  "socrates": [
+   95,
+   "medium",
+   "World-class",
+   "AM",
+   []
+  ],
+  "jude-bellingham": [
+   94,
+   "medium",
+   "Strong",
+   "AM",
+   [
+    "CM"
+   ]
+  ],
+  "cole-palmer": [
+   94,
+   "medium",
+   "Strong",
+   "AM",
+   []
+  ],
+  "kaka": [
+   93,
+   "medium",
+   "Strong",
+   "AM",
+   []
+  ],
+  "wesley-sneijder": [
+   91,
+   "medium",
+   "Rotation",
+   "AM",
+   []
+  ],
+  "mesut-ozil": [
+   88,
+   "medium",
+   "Rotation",
+   "AM",
+   []
+  ],
+  "keisuke-honda": [
+   83,
+   "medium",
+   "Fallback",
+   "AM",
+   []
+  ],
+  "tim-cahill": [
+   83,
+   "medium",
+   "Fallback",
+   "AM",
+   []
+  ],
+  "clint-dempsey": [
+   89,
+   "medium",
+   "Rotation",
+   "AM",
+   []
+  ],
+  "hakan-yakin": [
+   86,
+   "limited",
+   "Fallback",
+   "AM",
+   []
+  ],
+  "lionel-messi": [
+   99,
+   "medium",
+   "Generational",
+   "RW",
+   [
+    "ST",
+    "AM"
+   ]
+  ],
+  "garrincha": [
+   97,
+   "medium",
+   "Elite",
+   "RW",
+   []
+  ],
+  "george-best": [
+   96,
+   "medium",
+   "Elite",
+   "RW",
+   [
+    "LW"
+   ]
+  ],
+  "jairzinho": [
+   93,
+   "limited",
+   "World-class",
+   "RW",
+   []
+  ],
+  "luis-figo": [
+   94,
+   "medium",
+   "Elite",
+   "RW",
+   []
+  ],
+  "stanley-matthews": [
+   89,
+   "medium",
+   "Strong",
+   "RW",
+   []
+  ],
+  "arjen-robben": [
+   93,
+   "medium",
+   "World-class",
+   "RW",
+   []
+  ],
+  "david-beckham": [
+   92,
+   "medium",
+   "Strong",
+   "RW",
+   []
+  ],
+  "mohamed-salah": [
+   91,
+   "medium",
+   "Strong",
+   "RW",
+   []
+  ],
+  "gareth-bale": [
+   88,
+   "medium",
+   "Rotation",
+   "RW",
+   [
+    "LW"
+   ]
+  ],
+  "lamine-yamal": [
+   92,
+   "medium",
+   "Strong",
+   "RW",
+   []
+  ],
+  "ousmane-dembele": [
+   97,
+   "medium",
+   "Elite",
+   "RW",
+   [
+    "ST"
+   ]
+  ],
+  "angel-di-maria": [
+   88,
+   "medium",
+   "Rotation",
+   "RW",
+   [
+    "LW"
+   ]
+  ],
+  "jesus-navas": [
+   84,
+   "medium",
+   "Rotation",
+   "RW",
+   []
+  ],
+  "aaron-lennon": [
+   83,
+   "limited",
+   "Fallback",
+   "RW",
+   []
+  ],
+  "joaquin": [
+   83,
+   "medium",
+   "Fallback",
+   "RW",
+   []
+  ],
+  "landon-donovan": [
+   90,
+   "medium",
+   "Strong",
+   "RW",
+   []
+  ],
+  "shaun-wright-phillips": [
+   84,
+   "medium",
+   "Rotation",
+   "RW",
+   []
+  ],
+  "dirk-kuyt": [
+   84,
+   "limited",
+   "Rotation",
+   "RW",
+   [
+    "ST"
+   ]
+  ],
+  "cristiano-ronaldo": [
+   99,
+   "medium",
+   "Generational",
+   "LW",
+   [
+    "ST"
+   ]
+  ],
+  "ronaldinho": [
+   98,
+   "medium",
+   "Elite",
+   "LW",
+   [
+    "AM"
+   ]
+  ],
+  "thierry-henry": [
+   98,
+   "medium",
+   "Elite",
+   "LW",
+   [
+    "ST"
+   ]
+  ],
+  "rivaldo": [
+   99,
+   "medium",
+   "Generational",
+   "LW",
+   [
+    "AM"
+   ]
+  ],
+  "ryan-giggs": [
+   90,
+   "medium",
+   "Strong",
+   "LW",
+   []
+  ],
+  "hristo-stoichkov": [
+   98,
+   "medium",
+   "Elite",
+   "LW",
+   []
+  ],
+  "dragan-dzajic": [
+   91,
+   "limited",
+   "Strong",
+   "LW",
+   []
+  ],
+  "neymar": [
+   92,
+   "medium",
+   "World-class",
+   "LW",
+   []
+  ],
+  "eden-hazard": [
+   90,
+   "medium",
+   "Strong",
+   "LW",
+   []
+  ],
+  "franck-ribery": [
+   90,
+   "medium",
+   "Strong",
+   "LW",
+   []
+  ],
+  "vinicius-junior": [
+   96,
+   "medium",
+   "World-class",
+   "LW",
+   []
+  ],
+  "kylian-mbappe": [
+   98,
+   "medium",
+   "Elite",
+   "LW",
+   [
+    "ST"
+   ]
+  ],
+  "salomon-kalou": [
+   84,
+   "medium",
+   "Fallback",
+   "LW",
+   []
+  ],
+  "luis-garcia": [
+   84,
+   "medium",
+   "Fallback",
+   "LW",
+   []
+  ],
+  "florent-malouda": [
+   85,
+   "medium",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "lukas-podolski": [
+   85,
+   "medium",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "andre-ayew": [
+   88,
+   "medium",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "gervinho": [
+   85,
+   "medium",
+   "Rotation",
+   "LW",
+   []
+  ],
+  "damien-duff": [
+   83,
+   "medium",
+   "Fallback",
+   "LW",
+   []
+  ],
+  "johan-cruyff": [
+   98,
+   "medium",
+   "Elite",
+   "ST",
+   [
+    "AM"
+   ]
+  ],
+  "ronaldo-nazario": [
+   98,
+   "medium",
+   "Elite",
+   "ST",
+   []
+  ],
+  "marco-van-basten": [
+   97,
+   "medium",
+   "World-class",
+   "ST",
+   []
+  ],
+  "eusebio": [
+   97,
+   "medium",
+   "World-class",
+   "ST",
+   []
+  ],
+  "gerd-muller": [
+   99,
+   "medium",
+   "Generational",
+   "ST",
+   []
+  ],
+  "romario": [
+   99,
+   "medium",
+   "Generational",
+   "ST",
+   []
+  ],
+  "george-weah": [
+   94,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ],
+  "kenny-dalglish": [
+   93,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ],
+  "robert-lewandowski": [
+   96,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ],
+  "karim-benzema": [
+   97,
+   "medium",
+   "World-class",
+   "ST",
+   []
+  ],
+  "erling-haaland": [
+   98,
+   "medium",
+   "Elite",
+   "ST",
+   []
+  ],
+  "luis-suarez": [
+   95,
+   "medium",
+   "Strong",
+   "ST",
+   []
+  ],
+  "didier-drogba": [
+   89,
+   "medium",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "miroslav-klose": [
+   90,
+   "medium",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "hernan-crespo": [
+   87,
+   "medium",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "asamoah-gyan": [
+   87,
+   "medium",
+   "Rotation",
+   "ST",
+   []
+  ],
+  "peter-crouch": [
+   83,
+   "limited",
+   "Fallback",
+   "ST",
+   []
+  ],
+  "roque-santa-cruz": [
+   86,
+   "medium",
+   "Fallback",
+   "ST",
+   []
+  ],
+  "emile-heskey": [
+   84,
+   "limited",
+   "Fallback",
+   "ST",
+   []
+  ]
+ }
+}

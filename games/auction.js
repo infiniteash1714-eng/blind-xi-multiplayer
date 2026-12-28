@@ -1,6 +1,7 @@
 const { randomUUID, randomInt } = require("node:crypto");
 const {
   legacy,
+  archiveV2,
   roles,
   quick,
   group,
@@ -25,7 +26,9 @@ const maps = Object.fromEntries(
 const lookup = (g, id) =>
   g.version === 1
     ? legacy[g.o.era].find((p) => p.id === id)
-    : maps[g.o.era].get(id);
+    : g.version === 2
+      ? archiveV2[g.o.era].find((p) => p.id === id)
+      : maps[g.o.era].get(id);
 function seeded(seed) {
   return () =>
     (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
@@ -248,7 +251,7 @@ function start(
   return {
     scheduler: 3,
     recent: [...recent],
-    version: 2,
+    version: 3,
     seed,
     draws,
     history: [],
@@ -477,7 +480,7 @@ function view(g) {
             seed: g.seed,
             draws: g.draws,
             version: g.version,
-            pool: g.o.era + "-v2",
+            pool: g.o.era + "-v" + g.version,
             events: g.history.map((e) => ({
               ...e,
               name: lookup(g, e.id).name,
@@ -511,7 +514,7 @@ function view(g) {
 }
 function validate(g, players) {
   check(
-    [1, 2].includes(g.version) &&
+    [1, 2, 3].includes(g.version) &&
       ["intro", "play", "reveal", "finished"].includes(g.phase),
   );
   check(
@@ -532,7 +535,7 @@ function validate(g, players) {
   for (const speed of [g.speed, g.nextSpeed])
     if (speed !== undefined)
       check(Number.isInteger(speed) && speed >= 3500 && speed <= 10500);
-  if (g.version === 2) {
+  if (g.version >= 2) {
     if (g.scheduler === 3)
       check(
         Array.isArray(g.recent) &&

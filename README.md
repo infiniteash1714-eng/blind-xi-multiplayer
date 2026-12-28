@@ -87,3 +87,7 @@ The updated [verification report](audit/footy-tictactoe-final-qa.md) supersedes 
 Casual favours familiar connections. Standard usually gives you about two easy, five medium and two harder squares. Expert favours less obvious links. All three preserve distinct answers. The first 1,363 local photos work without Wikimedia connectivity. Other players use credited remote thumbnails or a silhouette.
 
 After rebuilding the career extract, run `python scripts/grid-evidence.py PATH_TO_CSV_FOLDER` before testing. Ship data/grid-photos with the app and retain the individual licences in data/player-images.json. See [calibration](audit/ttt-difficulty-calibration.md), [photo updates and attribution](audit/ttt-image-coverage.md) and [release QA](audit/ttt-final-qa.md).
+
+## Reverse Auction v1.4 ratings review
+
+New games use the offline v3 ratings. Existing rooms use their saved versions. See the [methodology, limitations and reproduction commands](audit/v14/ratings-methodology.md), [20 position reviews](audit/v14/ratings-position-review.md) and [anomaly register](audit/v14/ratings-anomalies.md). Run `npm run ratings:check` for offline verification. Python is only needed for the rating tools.

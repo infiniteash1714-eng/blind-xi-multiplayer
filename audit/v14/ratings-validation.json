@@ -1,0 +1,5010 @@
+{
+ "version": 3,
+ "inputs": {
+  "audit/v13/register.csv": "97311eb5b45c8210e699a794fbe03dc17a2ac04a77696a2087f607ffc34f6a97",
+  "audit/v14/current-input.json": "2b152a6b9380d3b76f63db1d3049bf3db8039b4de4cf77d5096271a84bbf2f79",
+  "audit/v14/historical-input.json": "54ec60494361d889dad45ba7b524600a6a0f1a06b15dc8e8629d152253cf3112",
+  "data/auctionSeason.json": "919de6629ab0775b6c1ad197c53fe6c0d68f14b29ac6c82031a043a3d6d9f3be",
+  "data/peaks.txt": "ee36f4af36d0ef94b084e13819e91c81965006bd3a9f81b9d8de637ac9019616",
+  "audit/v14/lineups.json": "d779511fddc8a4ab8c1199c6c581855188c9c71534826ba1d2e669030a6cc966",
+  "audit/v14/role-mentions.json": "ef73cc670f0d94a2400151407e944df7b4875fad91ddaa5c92c0e8858a3f5206"
+ },
+ "groups": {
+  "Current/GK": {
+   "size": 26,
+   "coverage": {
+    "UCL": 7,
+    "FPL16": 19
+   },
+   "confidence": {
+    "high": 17,
+    "limited": 2,
+    "medium": 7
+   },
+   "sample": "360 / 5366 / 6840",
+   "ratings": "73 / 82.5 / 88",
+   "mean": 82.08,
+   "sd": 4.24,
+   "counts": {
+    "88": 3,
+    "87": 1,
+    "86": 4,
+    "85": 1,
+    "84": 4,
+    "81": 2,
+    "80": 3,
+    "79": 3,
+    "78": 1,
+    "76": 3,
+    "73": 1
+   },
+   "compared": 24,
+   "oldR": 0.442,
+   "newR": 0.511
+  },
+  "Current/RB": {
+   "size": 26,
+   "coverage": {
+    "UCL": 7,
+    "FPL16": 19
+   },
+   "confidence": {
+    "high": 14,
+    "medium": 11,
+    "limited": 1
+   },
+   "sample": "1687 / 3563.5 / 5636",
+   "ratings": "70 / 81.5 / 87",
+   "mean": 81.12,
+   "sd": 3.81,
+   "counts": {
+    "87": 2,
+    "86": 1,
+    "85": 2,
+    "84": 1,
+    "83": 2,
+    "82": 5,
+    "81": 4,
+    "80": 3,
+    "79": 2,
+    "78": 1,
+    "75": 1,
+    "74": 1,
+    "70": 1
+   },
+   "compared": 26,
+   "oldR": 0.445,
+   "newR": 0.741
+  },
+  "Current/LB": {
+   "size": 19,
+   "coverage": {
+    "UCL": 6,
+    "FPL16": 13
+   },
+   "confidence": {
+    "medium": 6,
+    "high": 13
+   },
+   "sample": "2095 / 4448 / 6355",
+   "ratings": "80 / 84 / 89",
+   "mean": 83.53,
+   "sd": 2.58,
+   "counts": {
+    "89": 1,
+    "87": 1,
+    "86": 3,
+    "85": 2,
+    "84": 3,
+    "83": 2,
+    "82": 2,
+    "81": 1,
+    "80": 4
+   },
+   "compared": 18,
+   "oldR": 0.788,
+   "newR": 0.602
+  },
+  "Current/CB": {
+   "size": 48,
+   "coverage": {
+    "FPL16": 34,
+    "UCL": 14
+   },
+   "confidence": {
+    "high": 30,
+    "medium": 15,
+    "limited": 3
+   },
+   "sample": "1170 / 4415.5 / 6750",
+   "ratings": "76 / 82 / 89",
+   "mean": 81.75,
+   "sd": 3.27,
+   "counts": {
+    "89": 1,
+    "87": 2,
+    "86": 4,
+    "85": 3,
+    "84": 6,
+    "83": 5,
+    "82": 6,
+    "81": 3,
+    "80": 6,
+    "79": 1,
+    "78": 4,
+    "77": 5,
+    "76": 2
+   },
+   "compared": 47,
+   "oldR": 0.358,
+   "newR": 0.59
+  },
+  "Current/DM": {
+   "size": 24,
+   "coverage": {
+    "UCL": 8,
+    "FPL16": 16
+   },
+   "confidence": {
+    "high": 17,
+    "medium": 4,
+    "limited": 3
+   },
+   "sample": "1038 / 4146.5 / 6164",
+   "ratings": "73 / 82.5 / 90",
+   "mean": 82.17,
+   "sd": 4.6,
+   "counts": {
+    "90": 1,
+    "88": 2,
+    "87": 1,
+    "86": 4,
+    "85": 2,
+    "84": 1,
+    "83": 1,
+    "82": 2,
+    "81": 1,
+    "79": 3,
+    "78": 1,
+    "77": 2,
+    "76": 1,
+    "75": 1,
+    "73": 1
+   },
+   "compared": 24,
+   "oldR": 0.721,
+   "newR": 0.725
+  },
+  "Current/CM": {
+   "size": 24,
+   "coverage": {
+    "UCL": 10,
+    "FPL16": 14
+   },
+   "confidence": {
+    "high": 15,
+    "medium": 7,
+    "limited": 2
+   },
+   "sample": "584 / 3871 / 6067",
+   "ratings": "69 / 82.5 / 94",
+   "mean": 82,
+   "sd": 4.81,
+   "counts": {
+    "94": 1,
+    "89": 1,
+    "86": 3,
+    "85": 2,
+    "84": 2,
+    "83": 3,
+    "82": 2,
+    "80": 2,
+    "79": 3,
+    "78": 2,
+    "77": 2,
+    "69": 1
+   },
+   "compared": 23,
+   "oldR": 0.73,
+   "newR": 0.748
+  },
+  "Current/AM": {
+   "size": 21,
+   "coverage": {
+    "FPL16": 13,
+    "UCL": 8
+   },
+   "confidence": {
+    "high": 15,
+    "medium": 5,
+    "limited": 1
+   },
+   "sample": "683 / 3892 / 6414",
+   "ratings": "70 / 83 / 89",
+   "mean": 82.1,
+   "sd": 4.63,
+   "counts": {
+    "89": 1,
+    "87": 2,
+    "86": 3,
+    "85": 3,
+    "84": 1,
+    "83": 2,
+    "82": 1,
+    "80": 1,
+    "79": 2,
+    "78": 2,
+    "76": 2,
+    "70": 1
+   },
+   "compared": 20,
+   "oldR": 0.529,
+   "newR": 0.408
+  },
+  "Current/RW": {
+   "size": 21,
+   "coverage": {
+    "UCL": 8,
+    "FPL16": 13
+   },
+   "confidence": {
+    "high": 16,
+    "medium": 2,
+    "limited": 3
+   },
+   "sample": "516 / 4146 / 6409",
+   "ratings": "76 / 80 / 95",
+   "mean": 82.29,
+   "sd": 5.41,
+   "counts": {
+    "95": 1,
+    "93": 1,
+    "90": 1,
+    "88": 1,
+    "87": 1,
+    "86": 1,
+    "84": 1,
+    "82": 1,
+    "81": 2,
+    "80": 4,
+    "79": 1,
+    "78": 2,
+    "77": 2,
+    "76": 2
+   },
+   "compared": 18,
+   "oldR": 0.832,
+   "newR": 0.863
+  },
+  "Current/LW": {
+   "size": 26,
+   "coverage": {
+    "UCL": 10,
+    "FPL16": 16
+   },
+   "confidence": {
+    "high": 14,
+    "medium": 12
+   },
+   "sample": "2292 / 3834.5 / 5428",
+   "ratings": "72 / 81.5 / 92",
+   "mean": 81.85,
+   "sd": 5.4,
+   "counts": {
+    "92": 1,
+    "91": 2,
+    "90": 1,
+    "89": 1,
+    "86": 1,
+    "85": 1,
+    "84": 2,
+    "83": 2,
+    "82": 2,
+    "81": 1,
+    "80": 2,
+    "79": 1,
+    "78": 3,
+    "77": 2,
+    "76": 1,
+    "75": 2,
+    "72": 1
+   },
+   "compared": 26,
+   "oldR": 0.686,
+   "newR": 0.767
+  },
+  "Current/ST": {
+   "size": 34,
+   "coverage": {
+    "UCL": 17,
+    "FPL16": 17
+   },
+   "confidence": {
+    "high": 20,
+    "medium": 12,
+    "limited": 2
+   },
+   "sample": "1808 / 4039.5 / 5699",
+   "ratings": "70 / 81.5 / 96",
+   "mean": 81.82,
+   "sd": 6.31,
+   "counts": {
+    "96": 2,
+    "93": 1,
+    "91": 2,
+    "89": 1,
+    "87": 1,
+    "85": 1,
+    "84": 1,
+    "83": 5,
+    "82": 3,
+    "81": 2,
+    "80": 2,
+    "79": 2,
+    "78": 3,
+    "77": 3,
+    "75": 1,
+    "74": 1,
+    "73": 1,
+    "72": 1,
+    "70": 1
+   },
+   "compared": 33,
+   "oldR": 0.807,
+   "newR": 0.801
+  },
+  "All-Time/GK": {
+   "size": 19,
+   "coverage": {
+    "peak league": 18,
+    "spell proxy": 1,
+    "World Cup ID": 19
+   },
+   "confidence": {
+    "medium": 18,
+    "limited": 1
+   },
+   "sample": "67 / 103.5 / 184",
+   "ratings": "86 / 94 / 99",
+   "mean": 93.26,
+   "sd": 3.9,
+   "counts": {
+    "99": 2,
+    "98": 1,
+    "97": 1,
+    "96": 1,
+    "95": 3,
+    "94": 2,
+    "93": 3,
+    "92": 1,
+    "91": 1,
+    "89": 1,
+    "87": 1,
+    "86": 2
+   },
+   "compared": 16,
+   "oldR": 0.405,
+   "newR": 0.186
+  },
+  "All-Time/RB": {
+   "size": 19,
+   "coverage": {
+    "peak league": 16,
+    "spell proxy": 3,
+    "World Cup ID": 19
+   },
+   "confidence": {
+    "medium": 15,
+    "limited": 4
+   },
+   "sample": "55 / 89 / 131",
+   "ratings": "84 / 90 / 95",
+   "mean": 89.63,
+   "sd": 3.41,
+   "counts": {
+    "95": 2,
+    "94": 1,
+    "93": 1,
+    "92": 2,
+    "91": 3,
+    "90": 1,
+    "89": 2,
+    "88": 1,
+    "87": 2,
+    "86": 1,
+    "85": 1,
+    "84": 2
+   },
+   "compared": 15,
+   "oldR": 0.499,
+   "newR": 0.612
+  },
+  "All-Time/LB": {
+   "size": 19,
+   "coverage": {
+    "peak league": 17,
+    "spell proxy": 2,
+    "World Cup ID": 18
+   },
+   "confidence": {
+    "medium": 17,
+    "limited": 2
+   },
+   "sample": "35 / 88 / 174",
+   "ratings": "84 / 91 / 96",
+   "mean": 91.42,
+   "sd": 3.73,
+   "counts": {
+    "96": 4,
+    "95": 1,
+    "94": 2,
+    "93": 1,
+    "92": 1,
+    "91": 3,
+    "90": 3,
+    "87": 1,
+    "86": 1,
+    "85": 1,
+    "84": 1
+   },
+   "compared": 15,
+   "oldR": 0.656,
+   "newR": 0.522
+  },
+  "All-Time/CB": {
+   "size": 38,
+   "coverage": {
+    "peak league": 36,
+    "spell proxy": 2,
+    "World Cup ID": 38
+   },
+   "confidence": {
+    "medium": 35,
+    "limited": 3
+   },
+   "sample": "33 / 101.5 / 214",
+   "ratings": "82 / 90 / 99",
+   "mean": 89.74,
+   "sd": 4.1,
+   "counts": {
+    "99": 2,
+    "96": 1,
+    "94": 4,
+    "93": 2,
+    "92": 1,
+    "91": 6,
+    "90": 7,
+    "89": 4,
+    "87": 2,
+    "85": 2,
+    "84": 6,
+    "82": 1
+   },
+   "compared": 28,
+   "oldR": 0.436,
+   "newR": 0.423
+  },
+  "All-Time/DM": {
+   "size": 19,
+   "coverage": {
+    "peak league": 19,
+    "spell proxy": 0,
+    "World Cup ID": 18
+   },
+   "confidence": {
+    "medium": 18,
+    "limited": 1
+   },
+   "sample": "59 / 97 / 158",
+   "ratings": "83 / 90 / 98",
+   "mean": 89.37,
+   "sd": 4.13,
+   "counts": {
+    "98": 2,
+    "92": 3,
+    "91": 3,
+    "90": 2,
+    "89": 2,
+    "87": 1,
+    "86": 2,
+    "85": 1,
+    "84": 2,
+    "83": 1
+   },
+   "compared": 15,
+   "oldR": 0.452,
+   "newR": 0.341
+  },
+  "All-Time/CM": {
+   "size": 19,
+   "coverage": {
+    "peak league": 18,
+    "spell proxy": 1,
+    "World Cup ID": 19
+   },
+   "confidence": {
+    "medium": 16,
+    "limited": 3
+   },
+   "sample": "35 / 85.5 / 245",
+   "ratings": "82 / 92 / 95",
+   "mean": 90.42,
+   "sd": 3.9,
+   "counts": {
+    "95": 1,
+    "94": 5,
+    "93": 1,
+    "92": 3,
+    "91": 2,
+    "89": 2,
+    "88": 1,
+    "87": 1,
+    "84": 1,
+    "83": 1,
+    "82": 1
+   },
+   "compared": 12,
+   "oldR": 0.306,
+   "newR": 0.105
+  },
+  "All-Time/AM": {
+   "size": 19,
+   "coverage": {
+    "peak league": 17,
+    "spell proxy": 2,
+    "World Cup ID": 18
+   },
+   "confidence": {
+    "medium": 17,
+    "limited": 2
+   },
+   "sample": "26 / 103 / 141",
+   "ratings": "83 / 93 / 99",
+   "mean": 92.37,
+   "sd": 4.77,
+   "counts": {
+    "99": 1,
+    "98": 3,
+    "96": 2,
+    "95": 1,
+    "94": 2,
+    "93": 1,
+    "92": 2,
+    "91": 1,
+    "90": 1,
+    "89": 1,
+    "88": 1,
+    "86": 1,
+    "83": 2
+   },
+   "compared": 13,
+   "oldR": 0.45,
+   "newR": 0.394
+  },
+  "All-Time/RW": {
+   "size": 19,
+   "coverage": {
+    "peak league": 18,
+    "spell proxy": 1,
+    "World Cup ID": 17
+   },
+   "confidence": {
+    "medium": 16,
+    "limited": 3
+   },
+   "sample": "55 / 120.5 / 237",
+   "ratings": "83 / 91 / 99",
+   "mean": 90.37,
+   "sd": 4.98,
+   "counts": {
+    "99": 1,
+    "97": 2,
+    "96": 1,
+    "94": 1,
+    "93": 2,
+    "92": 2,
+    "91": 1,
+    "90": 1,
+    "89": 1,
+    "88": 2,
+    "84": 3,
+    "83": 2
+   },
+   "compared": 11,
+   "oldR": 0.576,
+   "newR": 0.641
+  },
+  "All-Time/LW": {
+   "size": 19,
+   "coverage": {
+    "peak league": 18,
+    "spell proxy": 1,
+    "World Cup ID": 18
+   },
+   "confidence": {
+    "medium": 18,
+    "limited": 1
+   },
+   "sample": "59 / 101 / 236",
+   "ratings": "83 / 90 / 99",
+   "mean": 91.21,
+   "sd": 5.76,
+   "counts": {
+    "99": 2,
+    "98": 4,
+    "96": 1,
+    "92": 1,
+    "91": 1,
+    "90": 3,
+    "88": 1,
+    "85": 3,
+    "84": 2,
+    "83": 1
+   },
+   "compared": 15,
+   "oldR": 0.441,
+   "newR": 0.566
+  },
+  "All-Time/ST": {
+   "size": 19,
+   "coverage": {
+    "peak league": 19,
+    "spell proxy": 0,
+    "World Cup ID": 17
+   },
+   "confidence": {
+    "medium": 17,
+    "limited": 2
+   },
+   "sample": "26 / 83 / 244",
+   "ratings": "83 / 95 / 99",
+   "mean": 93,
+   "sd": 5.31,
+   "counts": {
+    "99": 2,
+    "98": 3,
+    "97": 3,
+    "96": 1,
+    "95": 1,
+    "94": 1,
+    "93": 1,
+    "90": 1,
+    "89": 1,
+    "87": 2,
+    "86": 1,
+    "84": 1,
+    "83": 1
+   },
+   "compared": 11,
+   "oldR": 0.455,
+   "newR": 0.636
+  }
+ },
+ "profiles": {
+  "Current/gregor-kobel": {
+   "new": 88,
+   "change": 3,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.17,
+   "flags": "European sample only for form"
+  },
+  "Current/jan-oblak": {
+   "new": 88,
+   "change": 2,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.17,
+   "flags": "European sample only for form"
+  },
+  "Current/jordan-pickford": {
+   "new": 88,
+   "change": 6,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.04,
+   "flags": "material change"
+  },
+  "Current/james-trafford": {
+   "new": 87,
+   "change": 1,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "limited",
+   "uncertainty": 0.7577,
+   "flags": "one league season"
+  },
+  "Current/david-raya": {
+   "new": 86,
+   "change": -2,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.04,
+   "flags": ""
+  },
+  "Current/diogo-costa": {
+   "new": 86,
+   "change": 0,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.5336,
+   "flags": "sparse league fields; European sample only for form; 2425 possession omitted; 2526 possession omitted"
+  },
+  "Current/gianluigi-donnarumma": {
+   "new": 86,
+   "change": 3,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0412,
+   "flags": ""
+  },
+  "Current/thibaut-courtois": {
+   "new": 86,
+   "change": 1,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.17,
+   "flags": "European sample only for form"
+  },
+  "Current/emiliano-martinez": {
+   "new": 85,
+   "change": 5,
+   "position": "GK",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0424,
+   "flags": "material change"
+  },
+  "Current/bart-verbruggen": {
+   "new": 84,
+   "change": -2,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.04,
+   "flags": ""
+  },
+  "Current/caoimhin-kelleher": {
+   "new": 84,
+   "change": -2,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.2229,
+   "flags": ""
+  },
+  "Current/matz-sels": {
+   "new": 84,
+   "change": 4,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.04,
+   "flags": ""
+  },
+  "Current/yann-sommer": {
+   "new": 84,
+   "change": 1,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.17,
+   "flags": "European sample only for form"
+  },
+  "Current/-or-e-petrovic": {
+   "new": 81,
+   "change": 4,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.04,
+   "flags": ""
+  },
+  "Current/alisson": {
+   "new": 81,
+   "change": -1,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.04,
+   "flags": ""
+  },
+  "Current/alex-meret": {
+   "new": 80,
+   "change": -1,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.4435,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/dean-henderson": {
+   "new": 80,
+   "change": -4,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0533,
+   "flags": ""
+  },
+  "Current/robin-roefs": {
+   "new": 80,
+   "change": -2,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.36,
+   "flags": "one league season"
+  },
+  "Current/antonin-kinsky": {
+   "new": 79,
+   "change": -3,
+   "position": "GK",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.6137,
+   "flags": ""
+  },
+  "Current/karl-darlow": {
+   "new": 79,
+   "change": -4,
+   "position": "GK",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.5474,
+   "flags": "one league season; short recent window; form insufficient terms"
+  },
+  "Current/senne-lammens": {
+   "new": 79,
+   "change": 2,
+   "position": "GK",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.36,
+   "flags": "one league season"
+  },
+  "Current/manuel-neuer": {
+   "new": 78,
+   "change": -6,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2581,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/bernd-leno": {
+   "new": 76,
+   "change": -4,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.04,
+   "flags": ""
+  },
+  "Current/martin-dubravka": {
+   "new": 76,
+   "change": -2,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3829,
+   "flags": "short recent window; form insufficient terms"
+  },
+  "Current/nick-pope": {
+   "new": 76,
+   "change": -9,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2,
+   "flags": "short recent window; form insufficient terms; material change"
+  },
+  "Current/giorgi-mamardashvili": {
+   "new": 73,
+   "change": -3,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.4816,
+   "flags": "short recent window; form insufficient terms; tail"
+  },
+  "Current/jules-kounde": {
+   "new": 87,
+   "change": 5,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1601,
+   "flags": "secondary changed from CB; European sample only for form; material change"
+  },
+  "Current/reece-james": {
+   "new": 87,
+   "change": 3,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.3434,
+   "flags": ""
+  },
+  "Current/pedro-porro": {
+   "new": 86,
+   "change": -2,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0866,
+   "flags": ""
+  },
+  "Current/achraf-hakimi": {
+   "new": 85,
+   "change": -5,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.3018,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/jurrien-timber": {
+   "new": 85,
+   "change": -4,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0998,
+   "flags": ""
+  },
+  "Current/trent-alexander-arnold": {
+   "new": 84,
+   "change": -2,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.4017,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/diogo-dalot": {
+   "new": 83,
+   "change": -2,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/julian-ryerson": {
+   "new": 83,
+   "change": 3,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1357,
+   "flags": "European sample only for form"
+  },
+  "Current/daniel-munoz": {
+   "new": 82,
+   "change": -4,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": "low primary starts or wing-back"
+  },
+  "Current/kenny-tete": {
+   "new": 82,
+   "change": -1,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2243,
+   "flags": ""
+  },
+  "Current/michael-kayode": {
+   "new": 82,
+   "change": 1,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2715,
+   "flags": ""
+  },
+  "Current/nordi-mukiele": {
+   "new": 82,
+   "change": -1,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2156,
+   "flags": ""
+  },
+  "Current/timothy-castagne": {
+   "new": 82,
+   "change": 4,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.179,
+   "flags": ""
+  },
+  "Current/ben-white": {
+   "new": 81,
+   "change": -3,
+   "position": "RB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.5355,
+   "flags": ""
+  },
+  "Current/matty-cash": {
+   "new": 81,
+   "change": 0,
+   "position": "RB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0611,
+   "flags": ""
+  },
+  "Current/nahuel-molina": {
+   "new": 81,
+   "change": 1,
+   "position": "RB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.4066,
+   "flags": "European sample only for form"
+  },
+  "Current/trai-hume": {
+   "new": 81,
+   "change": -3,
+   "position": "RB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.3533,
+   "flags": "one league season"
+  },
+  "Current/james-justin": {
+   "new": 80,
+   "change": 1,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0754,
+   "flags": "role changed from LB; secondary changed from none"
+  },
+  "Current/jayden-bogle": {
+   "new": 80,
+   "change": -1,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3533,
+   "flags": "one league season"
+  },
+  "Current/ola-aina": {
+   "new": 80,
+   "change": -1,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.2485,
+   "flags": ""
+  },
+  "Current/conor-bradley": {
+   "new": 79,
+   "change": 1,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.6719,
+   "flags": "short recent window; form insufficient terms"
+  },
+  "Current/jeremie-frimpong": {
+   "new": 79,
+   "change": -3,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.4091,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/mats-wieffer": {
+   "new": 78,
+   "change": 0,
+   "position": "RB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3494,
+   "flags": "role changed from DM; secondary changed from none"
+  },
+  "Current/jake-o-brien": {
+   "new": 75,
+   "change": -1,
+   "position": "RB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1982,
+   "flags": ""
+  },
+  "Current/denzel-dumfries": {
+   "new": 74,
+   "change": -9,
+   "position": "RB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3656,
+   "flags": "low primary starts or wing-back; short recent window; European sample only for form; material change"
+  },
+  "Current/adam-smith": {
+   "new": 70,
+   "change": -3,
+   "position": "RB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3386,
+   "flags": "tail"
+  },
+  "Current/nuno-mendes": {
+   "new": 89,
+   "change": -2,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.4177,
+   "flags": "European sample only for form; 2425 minutes/goals conflict"
+  },
+  "Current/lewis-hall": {
+   "new": 87,
+   "change": 2,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/adrien-truffert": {
+   "new": 86,
+   "change": 2,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/alejandro-grimaldo": {
+   "new": 86,
+   "change": -2,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1332,
+   "flags": "low primary starts or wing-back; European sample only for form"
+  },
+  "Current/neco-williams": {
+   "new": 86,
+   "change": -1,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/andrew-robertson": {
+   "new": 85,
+   "change": 3,
+   "position": "LB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2523,
+   "flags": ""
+  },
+  "Current/federico-dimarco": {
+   "new": 85,
+   "change": -3,
+   "position": "LB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1492,
+   "flags": "low primary starts or wing-back; European sample only for form"
+  },
+  "Current/alejandro-balde": {
+   "new": 84,
+   "change": 2,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.2386,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/alphonso-davies": {
+   "new": 84,
+   "change": 0,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.597,
+   "flags": "European sample only for form"
+  },
+  "Current/antonee-robinson": {
+   "new": 84,
+   "change": 2,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1723,
+   "flags": ""
+  },
+  "Current/marc-cucurella": {
+   "new": 83,
+   "change": -2,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1376,
+   "flags": "European sample only for form"
+  },
+  "Current/tyrick-mitchell": {
+   "new": 83,
+   "change": -1,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": "low primary starts or wing-back"
+  },
+  "Current/luke-shaw": {
+   "new": 82,
+   "change": 3,
+   "position": "LB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3458,
+   "flags": ""
+  },
+  "Current/milos-kerkez": {
+   "new": 82,
+   "change": 1,
+   "position": "LB",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/ian-maatsen": {
+   "new": 81,
+   "change": 1,
+   "position": "LB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.2868,
+   "flags": ""
+  },
+  "Current/gabriel-gudmundsson": {
+   "new": 80,
+   "change": 3,
+   "position": "LB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.0837,
+   "flags": ""
+  },
+  "Current/leif-davis": {
+   "new": 80,
+   "change": 7,
+   "position": "LB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.5133,
+   "flags": "one league season; material change"
+  },
+  "Current/riccardo-calafiori": {
+   "new": 80,
+   "change": -1,
+   "position": "LB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3006,
+   "flags": ""
+  },
+  "Current/vitalii-mykolenko": {
+   "new": 80,
+   "change": 2,
+   "position": "LB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/virgil-van-dijk": {
+   "new": 89,
+   "change": 4,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": ""
+  },
+  "Current/ibrahima-konate": {
+   "new": 87,
+   "change": 1,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.13,
+   "flags": "European sample only for form"
+  },
+  "Current/minjae-kim": {
+   "new": 87,
+   "change": 5,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.2373,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/alessandro-bastoni": {
+   "new": 86,
+   "change": 4,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1358,
+   "flags": "European sample only for form"
+  },
+  "Current/dayot-upamecano": {
+   "new": 86,
+   "change": 0,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.2109,
+   "flags": "European sample only for form"
+  },
+  "Current/marquinhos": {
+   "new": 86,
+   "change": -5,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.4643,
+   "flags": "short recent window; European sample only for form; material change"
+  },
+  "Current/william-saliba": {
+   "new": 86,
+   "change": 2,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.18,
+   "flags": "short recent window"
+  },
+  "Current/gabriel-magalhaes": {
+   "new": 85,
+   "change": 0,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": ""
+  },
+  "Current/jonathan-tah": {
+   "new": 85,
+   "change": 1,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1571,
+   "flags": "European sample only for form"
+  },
+  "Current/pau-cubarsi": {
+   "new": 85,
+   "change": -5,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/eder-militao": {
+   "new": 84,
+   "change": 1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.566,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/ezri-konsa": {
+   "new": 84,
+   "change": 2,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": ""
+  },
+  "Current/marc-guehi": {
+   "new": 84,
+   "change": 0,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2,
+   "flags": "2526 possession omitted"
+  },
+  "Current/nico-schlotterbeck": {
+   "new": 84,
+   "change": 0,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1377,
+   "flags": "European sample only for form"
+  },
+  "Current/piero-hincapie": {
+   "new": 84,
+   "change": 1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.5848,
+   "flags": "role changed from LB; secondary changed from none; European sample only for form"
+  },
+  "Current/willian-pacho": {
+   "new": 84,
+   "change": -1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1281,
+   "flags": "European sample only for form"
+  },
+  "Current/benjamin-pavard": {
+   "new": 83,
+   "change": 2,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.7069,
+   "flags": "role changed from RB; secondary changed from none; short recent window; European sample only for form"
+  },
+  "Current/james-tarkowski": {
+   "new": 83,
+   "change": 0,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": ""
+  },
+  "Current/jan-paul-van-hecke": {
+   "new": 83,
+   "change": 3,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": ""
+  },
+  "Current/josko-gvardiol": {
+   "new": 83,
+   "change": -1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2459,
+   "flags": "role changed from LB; secondary changed from CB"
+  },
+  "Current/nikola-milenkovic": {
+   "new": 83,
+   "change": 1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.11,
+   "flags": ""
+  },
+  "Current/antonio-rudiger": {
+   "new": 82,
+   "change": -2,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.269,
+   "flags": "European sample only for form"
+  },
+  "Current/antonio-silva": {
+   "new": 82,
+   "change": -2,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.7698,
+   "flags": "sparse league fields; 2425 possession omitted; 2526 possession omitted"
+  },
+  "Current/harry-maguire": {
+   "new": 82,
+   "change": 3,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.2302,
+   "flags": ""
+  },
+  "Current/jeremy-jacquet": {
+   "new": 82,
+   "change": 0,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.356,
+   "flags": ""
+  },
+  "Current/malick-thiaw": {
+   "new": 82,
+   "change": -2,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1253,
+   "flags": ""
+  },
+  "Current/ronald-araujo": {
+   "new": 82,
+   "change": 0,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.5545,
+   "flags": "European sample only for form"
+  },
+  "Current/jarrad-branthwaite": {
+   "new": 81,
+   "change": 0,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.4025,
+   "flags": ""
+  },
+  "Current/maxence-lacroix": {
+   "new": 81,
+   "change": 0,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1296,
+   "flags": ""
+  },
+  "Current/ruben-dias": {
+   "new": 81,
+   "change": 0,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": ""
+  },
+  "Current/calvin-bassey": {
+   "new": 80,
+   "change": 2,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": ""
+  },
+  "Current/james-hill": {
+   "new": 80,
+   "change": 0,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3305,
+   "flags": ""
+  },
+  "Current/joachim-andersen": {
+   "new": 80,
+   "change": 0,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.2539,
+   "flags": "short recent window; 2425 possession omitted"
+  },
+  "Current/levi-colwill": {
+   "new": 80,
+   "change": 1,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.5086,
+   "flags": ""
+  },
+  "Current/luka-vuskovic": {
+   "new": 80,
+   "change": -2,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.4,
+   "flags": "one league season"
+  },
+  "Current/murillo": {
+   "new": 80,
+   "change": -7,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.08,
+   "flags": "material change"
+  },
+  "Current/joe-gomez": {
+   "new": 79,
+   "change": 2,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.7608,
+   "flags": "short recent window"
+  },
+  "Current/dan-ballard": {
+   "new": 78,
+   "change": -2,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.47,
+   "flags": "one league season"
+  },
+  "Current/ethan-pinnock": {
+   "new": 78,
+   "change": 1,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.5151,
+   "flags": ""
+  },
+  "Current/joe-rodon": {
+   "new": 78,
+   "change": -6,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.4958,
+   "flags": "one league season; short recent window; material change"
+  },
+  "Current/pascal-struijk": {
+   "new": 78,
+   "change": -4,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.4578,
+   "flags": "one league season"
+  },
+  "Current/marcos-senesi": {
+   "new": 77,
+   "change": -5,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3097,
+   "flags": "material change"
+  },
+  "Current/micky-van-de-ven": {
+   "new": 77,
+   "change": -4,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2449,
+   "flags": ""
+  },
+  "Current/nathan-collins": {
+   "new": 77,
+   "change": -10,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1732,
+   "flags": "short recent window; material change"
+  },
+  "Current/omar-alderete": {
+   "new": 77,
+   "change": -4,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1768,
+   "flags": "short recent window"
+  },
+  "Current/sepp-van-den-berg": {
+   "new": 77,
+   "change": -7,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1047,
+   "flags": "material change"
+  },
+  "Current/chris-richards": {
+   "new": 76,
+   "change": -5,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1067,
+   "flags": "material change"
+  },
+  "Current/michael-keane": {
+   "new": 76,
+   "change": -8,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3247,
+   "flags": "material change"
+  },
+  "Current/joshua-kimmich": {
+   "new": 90,
+   "change": 6,
+   "position": "DM",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.1651,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/moises-caicedo": {
+   "new": 88,
+   "change": 2,
+   "position": "DM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0815,
+   "flags": ""
+  },
+  "Current/vitinha": {
+   "new": 88,
+   "change": -1,
+   "position": "DM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1683,
+   "flags": "role changed from CM; secondary changed from none; European sample only for form"
+  },
+  "Current/aurelien-tchouameni": {
+   "new": 87,
+   "change": 1,
+   "position": "DM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1829,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/aleksandar-pavlovic": {
+   "new": 86,
+   "change": 5,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.4158,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/hakan-calhanoglu": {
+   "new": 86,
+   "change": -2,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.305,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/james-garner": {
+   "new": 86,
+   "change": -4,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1335,
+   "flags": ""
+  },
+  "Current/rodri": {
+   "new": 86,
+   "change": -5,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.6151,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/mateus-fernandes": {
+   "new": 85,
+   "change": 0,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0963,
+   "flags": "TM role Central Midfield; low primary starts or wing-back"
+  },
+  "Current/ryan-gravenberch": {
+   "new": 85,
+   "change": -1,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1549,
+   "flags": ""
+  },
+  "Current/elliot-anderson": {
+   "new": 84,
+   "change": -4,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0571,
+   "flags": "TM role Central Midfield"
+  },
+  "Current/romeo-lavia": {
+   "new": 83,
+   "change": 2,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.6657,
+   "flags": ""
+  },
+  "Current/marc-bernal": {
+   "new": 82,
+   "change": 4,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.7678,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/stanislav-lobotka": {
+   "new": 82,
+   "change": -1,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.19,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/martin-zubimendi": {
+   "new": 81,
+   "change": -3,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1858,
+   "flags": "short recent window"
+  },
+  "Current/anton-stach": {
+   "new": 79,
+   "change": -6,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0943,
+   "flags": "material change"
+  },
+  "Current/ethan-ampadu": {
+   "new": 79,
+   "change": -1,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3771,
+   "flags": "one league season"
+  },
+  "Current/sandro-tonali": {
+   "new": 79,
+   "change": -2,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0571,
+   "flags": "role changed from CM; secondary changed from none"
+  },
+  "Current/boubacar-kamara": {
+   "new": 78,
+   "change": -2,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.269,
+   "flags": ""
+  },
+  "Current/tim-iroegbunam": {
+   "new": 77,
+   "change": 4,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.5137,
+   "flags": "TM role Central Midfield"
+  },
+  "Current/tyler-adams": {
+   "new": 77,
+   "change": -2,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1513,
+   "flags": ""
+  },
+  "Current/adam-wharton": {
+   "new": 76,
+   "change": -2,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1736,
+   "flags": ""
+  },
+  "Current/vitaly-janelt": {
+   "new": 75,
+   "change": -2,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2059,
+   "flags": ""
+  },
+  "Current/yehor-yarmoliuk": {
+   "new": 73,
+   "change": -5,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2216,
+   "flags": "TM role Central Midfield; material change; tail"
+  },
+  "Current/pedri": {
+   "new": 94,
+   "change": 5,
+   "position": "CM",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.1713,
+   "flags": "European sample only for form; material change; tail"
+  },
+  "Current/frenkie-de-jong": {
+   "new": 89,
+   "change": 4,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.4427,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/declan-rice": {
+   "new": 86,
+   "change": -2,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/fabian-ruiz": {
+   "new": 86,
+   "change": 3,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.4069,
+   "flags": "European sample only for form"
+  },
+  "Current/warren-zaire-emery": {
+   "new": 86,
+   "change": 3,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1871,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/federico-valverde": {
+   "new": 85,
+   "change": 1,
+   "position": "CM",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1566,
+   "flags": "European sample only for form"
+  },
+  "Current/nicolo-barella": {
+   "new": 85,
+   "change": 1,
+   "position": "CM",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1555,
+   "flags": "European sample only for form"
+  },
+  "Current/joao-neves": {
+   "new": 84,
+   "change": -4,
+   "position": "CM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.3893,
+   "flags": "European sample only for form"
+  },
+  "Current/youri-tielemans": {
+   "new": 84,
+   "change": 1,
+   "position": "CM",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0925,
+   "flags": ""
+  },
+  "Current/bruno-guimaraes": {
+   "new": 83,
+   "change": -2,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0679,
+   "flags": ""
+  },
+  "Current/eduardo-camavinga": {
+   "new": 83,
+   "change": -1,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.456,
+   "flags": "European sample only for form"
+  },
+  "Current/enzo-fernandez": {
+   "new": 83,
+   "change": -2,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0451,
+   "flags": ""
+  },
+  "Current/gavi": {
+   "new": 82,
+   "change": 0,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.6863,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/pascal-gro-": {
+   "new": 82,
+   "change": -3,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.3721,
+   "flags": ""
+  },
+  "Current/alexis-mac-allister": {
+   "new": 80,
+   "change": 2,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": ""
+  },
+  "Current/enzo-le-fee": {
+   "new": 80,
+   "change": 4,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.3138,
+   "flags": ""
+  },
+  "Current/joao-gomes": {
+   "new": 79,
+   "change": -3,
+   "position": "CM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0846,
+   "flags": "role changed from DM; secondary changed from none"
+  },
+  "Current/kiernan-dewsbury-hall": {
+   "new": 79,
+   "change": -3,
+   "position": "CM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3088,
+   "flags": ""
+  },
+  "Current/kobbie-mainoo": {
+   "new": 79,
+   "change": -1,
+   "position": "CM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.2213,
+   "flags": ""
+  },
+  "Current/corentin-tolisso": {
+   "new": 78,
+   "change": -2,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1669,
+   "flags": "European sample only for form"
+  },
+  "Current/harrison-armstrong": {
+   "new": 78,
+   "change": 4,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.7057,
+   "flags": "low primary starts or wing-back"
+  },
+  "Current/diego-gomez": {
+   "new": 77,
+   "change": -4,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2753,
+   "flags": ""
+  },
+  "Current/john-mcginn": {
+   "new": 77,
+   "change": -5,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.0333,
+   "flags": "material change"
+  },
+  "Current/archie-gray": {
+   "new": 69,
+   "change": -5,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2382,
+   "flags": "TM role Defensive Midfield; material change; tail"
+  },
+  "Current/rayan-cherki": {
+   "new": 89,
+   "change": 1,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1659,
+   "flags": ""
+  },
+  "Current/arda-guler": {
+   "new": 87,
+   "change": 4,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.2962,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/bruno-fernandes": {
+   "new": 87,
+   "change": -4,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.025,
+   "flags": ""
+  },
+  "Current/florian-thauvin": {
+   "new": 86,
+   "change": 5,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1396,
+   "flags": "TM role Right Winger; European sample only for form; material change"
+  },
+  "Current/florian-wirtz": {
+   "new": 86,
+   "change": 1,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.025,
+   "flags": ""
+  },
+  "Current/jamal-musiala": {
+   "new": 86,
+   "change": -2,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.5548,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/fermin-lopez": {
+   "new": 85,
+   "change": 2,
+   "position": "AM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.327,
+   "flags": "European sample only for form"
+  },
+  "Current/kang-in-lee": {
+   "new": 85,
+   "change": 6,
+   "position": "AM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.3522,
+   "flags": "short recent window; European sample only for form; material change"
+  },
+  "Current/phil-foden": {
+   "new": 85,
+   "change": -2,
+   "position": "AM",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.168,
+   "flags": ""
+  },
+  "Current/dani-olmo": {
+   "new": 84,
+   "change": 1,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.2866,
+   "flags": "European sample only for form"
+  },
+  "Current/jude-bellingham": {
+   "new": 83,
+   "change": -4,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1571,
+   "flags": "European sample only for form"
+  },
+  "Current/nicolas-paz": {
+   "new": 83,
+   "change": -5,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1135,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/cole-palmer": {
+   "new": 82,
+   "change": -3,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0559,
+   "flags": ""
+  },
+  "Current/morgan-gibbs-white": {
+   "new": 80,
+   "change": 0,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.025,
+   "flags": ""
+  },
+  "Current/dominik-szoboszlai": {
+   "new": 79,
+   "change": -9,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.025,
+   "flags": "role changed from CM; secondary changed from none; material change"
+  },
+  "Current/marcus-tavernier": {
+   "new": 79,
+   "change": 0,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0497,
+   "flags": ""
+  },
+  "Current/julio-enciso": {
+   "new": 78,
+   "change": 0,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.2243,
+   "flags": "2425 possession omitted"
+  },
+  "Current/martin-degaard": {
+   "new": 78,
+   "change": -4,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.1919,
+   "flags": ""
+  },
+  "Current/james-mcatee": {
+   "new": 76,
+   "change": 1,
+   "position": "AM",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.7102,
+   "flags": ""
+  },
+  "Current/morgan-rogers": {
+   "new": 76,
+   "change": -4,
+   "position": "AM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.025,
+   "flags": "role changed from LW; secondary changed from none"
+  },
+  "Current/daichi-kamada": {
+   "new": 70,
+   "change": -6,
+   "position": "AM",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.146,
+   "flags": "material change; tail"
+  },
+  "Current/michael-olise": {
+   "new": 95,
+   "change": 5,
+   "position": "RW",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.1469,
+   "flags": "European sample only for form; material change; tail"
+  },
+  "Current/lamine-yamal": {
+   "new": 93,
+   "change": 3,
+   "position": "RW",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.1444,
+   "flags": "European sample only for form; tail"
+  },
+  "Current/mason-greenwood": {
+   "new": 90,
+   "change": 5,
+   "position": "RW",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1236,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/desire-doue": {
+   "new": 88,
+   "change": 2,
+   "position": "RW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.3922,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/bukayo-saka": {
+   "new": 87,
+   "change": 3,
+   "position": "RW",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1575,
+   "flags": ""
+  },
+  "Current/leroy-sane": {
+   "new": 86,
+   "change": 6,
+   "position": "RW",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.7323,
+   "flags": "one league season; short recent window; European sample only for form; material change"
+  },
+  "Current/bryan-mbeumo": {
+   "new": 84,
+   "change": 0,
+   "position": "RW",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0222,
+   "flags": ""
+  },
+  "Current/antoine-semenyo": {
+   "new": 82,
+   "change": -1,
+   "position": "RW",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0843,
+   "flags": "2526 possession omitted"
+  },
+  "Current/noni-madueke": {
+   "new": 81,
+   "change": 0,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.2595,
+   "flags": ""
+  },
+  "Current/pedro-neto": {
+   "new": 81,
+   "change": -5,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0222,
+   "flags": "material change"
+  },
+  "Current/amad-diallo": {
+   "new": 80,
+   "change": 0,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1512,
+   "flags": ""
+  },
+  "Current/dango-ouattara": {
+   "new": 80,
+   "change": 1,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0664,
+   "flags": ""
+  },
+  "Current/federico-chiesa": {
+   "new": 80,
+   "change": 2,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.8906,
+   "flags": "short recent window; 2526 minutes/goals conflict"
+  },
+  "Current/yankuba-minteh": {
+   "new": 80,
+   "change": 1,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.2233,
+   "flags": "short recent window"
+  },
+  "Current/abdul-fatawu": {
+   "new": 79,
+   "change": 2,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.7517,
+   "flags": "one league season"
+  },
+  "Current/brahim-diaz": {
+   "new": 78,
+   "change": -2,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.4753,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/harry-wilson": {
+   "new": 78,
+   "change": -1,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.2491,
+   "flags": "role changed from AM; secondary changed from none"
+  },
+  "Current/jamie-leweling": {
+   "new": 77,
+   "change": -6,
+   "position": "RW",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2183,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/mohammed-kudus": {
+   "new": 77,
+   "change": -3,
+   "position": "RW",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1603,
+   "flags": ""
+  },
+  "Current/giuliano-simeone": {
+   "new": 76,
+   "change": -4,
+   "position": "RW",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1509,
+   "flags": "European sample only for form"
+  },
+  "Current/ismaila-sarr": {
+   "new": 76,
+   "change": -4,
+   "position": "RW",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1975,
+   "flags": "short recent window"
+  },
+  "Current/luis-diaz": {
+   "new": 92,
+   "change": 3,
+   "position": "LW",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.1565,
+   "flags": "European sample only for form"
+  },
+  "Current/raphinha": {
+   "new": 91,
+   "change": 3,
+   "position": "LW",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.3155,
+   "flags": "European sample only for form"
+  },
+  "Current/yan-diomande": {
+   "new": 91,
+   "change": 5,
+   "position": "LW",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.3825,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/vinicius-junior": {
+   "new": 90,
+   "change": 4,
+   "position": "LW",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1403,
+   "flags": "European sample only for form"
+  },
+  "Current/bradley-barcola": {
+   "new": 89,
+   "change": 5,
+   "position": "LW",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1323,
+   "flags": "material change"
+  },
+  "Current/khvicha-kvaratskhelia": {
+   "new": 86,
+   "change": -5,
+   "position": "LW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.4673,
+   "flags": "short recent window; European sample only for form; material change"
+  },
+  "Current/karim-adeyemi": {
+   "new": 85,
+   "change": 3,
+   "position": "LW",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.4558,
+   "flags": "TM role Right Winger; low primary starts or wing-back; European sample only for form"
+  },
+  "Current/jeremy-doku": {
+   "new": 84,
+   "change": -3,
+   "position": "LW",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.221,
+   "flags": ""
+  },
+  "Current/matheus-cunha": {
+   "new": 84,
+   "change": 1,
+   "position": "LW",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.0547,
+   "flags": "TM role Centre-Forward"
+  },
+  "Current/marcus-rashford": {
+   "new": 83,
+   "change": 2,
+   "position": "LW",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.3699,
+   "flags": "short recent window; European sample only for form; 2425 possession omitted"
+  },
+  "Current/rafael-leao": {
+   "new": 83,
+   "change": -2,
+   "position": "LW",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2327,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/chris-fuhrich": {
+   "new": 82,
+   "change": -2,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.2313,
+   "flags": "European sample only for form"
+  },
+  "Current/cody-gakpo": {
+   "new": 82,
+   "change": -1,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0956,
+   "flags": ""
+  },
+  "Current/bazoumana-toure": {
+   "new": 81,
+   "change": 0,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.4041,
+   "flags": "role changed from RW; secondary changed from none; short recent window"
+  },
+  "Current/harvey-barnes": {
+   "new": 80,
+   "change": -2,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1049,
+   "flags": ""
+  },
+  "Current/iliman-ndiaye": {
+   "new": 80,
+   "change": -1,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.0222,
+   "flags": "TM role Right Winger"
+  },
+  "Current/anthony-gordon": {
+   "new": 79,
+   "change": 3,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.201,
+   "flags": "European sample only for form"
+  },
+  "Current/alex-iwobi": {
+   "new": 78,
+   "change": -6,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0222,
+   "flags": "role changed from CM; secondary changed from none; material change"
+  },
+  "Current/jaidon-anthony": {
+   "new": 78,
+   "change": -1,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3615,
+   "flags": "one league season"
+  },
+  "Current/kaoru-mitoma": {
+   "new": 78,
+   "change": -4,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.2866,
+   "flags": "short recent window; form insufficient terms"
+  },
+  "Current/kevin-schade": {
+   "new": 77,
+   "change": -2,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0342,
+   "flags": ""
+  },
+  "Current/mathys-tel": {
+   "new": 77,
+   "change": -1,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.4543,
+   "flags": "TM role Centre-Forward"
+  },
+  "Current/jack-grealish": {
+   "new": 76,
+   "change": -4,
+   "position": "LW",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.396,
+   "flags": ""
+  },
+  "Current/alejandro-garnacho": {
+   "new": 75,
+   "change": -3,
+   "position": "LW",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3811,
+   "flags": "short recent window"
+  },
+  "Current/callum-hudson-odoi": {
+   "new": 75,
+   "change": -9,
+   "position": "LW",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2427,
+   "flags": "short recent window; material change"
+  },
+  "Current/dwight-mcneil": {
+   "new": 72,
+   "change": -3,
+   "position": "LW",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.4225,
+   "flags": "tail"
+  },
+  "Current/harry-kane": {
+   "new": 96,
+   "change": 5,
+   "position": "ST",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.1333,
+   "flags": "European sample only for form; material change; tail"
+  },
+  "Current/kylian-mbappe": {
+   "new": 96,
+   "change": 4,
+   "position": "ST",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.1006,
+   "flags": "European sample only for form; tail"
+  },
+  "Current/erling-haaland": {
+   "new": 93,
+   "change": 3,
+   "position": "ST",
+   "tier": "Generational",
+   "confidence": "high",
+   "uncertainty": 0.0,
+   "flags": "tail"
+  },
+  "Current/ousmane-dembele": {
+   "new": 91,
+   "change": 0,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.4436,
+   "flags": "role changed from RW; secondary changed from none; short recent window; European sample only for form"
+  },
+  "Current/serhou-guirassy": {
+   "new": 91,
+   "change": 5,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1333,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/ferran-torres": {
+   "new": 89,
+   "change": 1,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.3234,
+   "flags": "European sample only for form"
+  },
+  "Current/lautaro-martinez": {
+   "new": 87,
+   "change": -2,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.1459,
+   "flags": "European sample only for form"
+  },
+  "Current/hugo-ekitike": {
+   "new": 85,
+   "change": 2,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "high",
+   "uncertainty": 0.2663,
+   "flags": "short recent window; form insufficient terms"
+  },
+  "Current/nicolas-jackson": {
+   "new": 84,
+   "change": 1,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.243,
+   "flags": ""
+  },
+  "Current/alexander-isak": {
+   "new": 83,
+   "change": -2,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.3168,
+   "flags": ""
+  },
+  "Current/georges-mikautadze": {
+   "new": 83,
+   "change": -5,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.2474,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/marcus-thuram": {
+   "new": 83,
+   "change": -2,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "high",
+   "uncertainty": 0.1674,
+   "flags": "European sample only for form"
+  },
+  "Current/serge-gnabry": {
+   "new": 83,
+   "change": -4,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.5164,
+   "flags": "role changed from RW; secondary changed from none; short recent window; European sample only for form"
+  },
+  "Current/victor-osimhen": {
+   "new": 83,
+   "change": -2,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.7137,
+   "flags": "sparse league fields; short recent window; European sample only for form; 2425 possession omitted; 2526 possession omitted"
+  },
+  "Current/alexander-s-rloth": {
+   "new": 82,
+   "change": 0,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.2849,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/igor-thiago": {
+   "new": 82,
+   "change": 0,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.2935,
+   "flags": ""
+  },
+  "Current/joao-pedro": {
+   "new": 82,
+   "change": -5,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1207,
+   "flags": "material change"
+  },
+  "Current/jean-philippe-mateta": {
+   "new": 81,
+   "change": 0,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1094,
+   "flags": ""
+  },
+  "Current/julian-alvarez": {
+   "new": 81,
+   "change": -5,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.1599,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/romelu-lukaku": {
+   "new": 80,
+   "change": 0,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.6395,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/viktor-gyokeres": {
+   "new": 80,
+   "change": 0,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.4581,
+   "flags": "one league season"
+  },
+  "Current/benjamin-sesko": {
+   "new": 79,
+   "change": -7,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.2922,
+   "flags": "short recent window; material change"
+  },
+  "Current/maximilian-beier": {
+   "new": 79,
+   "change": -1,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "high",
+   "uncertainty": 0.2399,
+   "flags": "European sample only for form"
+  },
+  "Current/dominic-calvert-lewin": {
+   "new": 78,
+   "change": -4,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0718,
+   "flags": ""
+  },
+  "Current/jonathan-david": {
+   "new": 78,
+   "change": -3,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.2416,
+   "flags": "short recent window; European sample only for form"
+  },
+  "Current/kai-havertz": {
+   "new": 78,
+   "change": -2,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3812,
+   "flags": "role changed from AM; secondary changed from none"
+  },
+  "Current/danny-welbeck": {
+   "new": 77,
+   "change": -2,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.1259,
+   "flags": ""
+  },
+  "Current/thierno-barry": {
+   "new": 77,
+   "change": -2,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "high",
+   "uncertainty": 0.0384,
+   "flags": ""
+  },
+  "Current/zian-flemming": {
+   "new": 77,
+   "change": 1,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.5127,
+   "flags": "one league season"
+  },
+  "Current/evanilson": {
+   "new": 75,
+   "change": -4,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.0,
+   "flags": ""
+  },
+  "Current/lois-openda": {
+   "new": 74,
+   "change": -5,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.459,
+   "flags": "European sample only for form; material change"
+  },
+  "Current/rasmus-h-jlund": {
+   "new": 73,
+   "change": -6,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.1176,
+   "flags": "European sample only for form; material change; tail"
+  },
+  "Current/liam-delap": {
+   "new": 72,
+   "change": -4,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "high",
+   "uncertainty": 0.2234,
+   "flags": "tail"
+  },
+  "Current/dominic-solanke": {
+   "new": 70,
+   "change": -8,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.2833,
+   "flags": "material change; tail"
+  },
+  "All-Time/iker-casillas": {
+   "new": 99,
+   "change": 5,
+   "position": "GK",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/manuel-neuer": {
+   "new": 99,
+   "change": 2,
+   "position": "GK",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/gianluigi-buffon": {
+   "new": 98,
+   "change": 2,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/thibaut-courtois": {
+   "new": 97,
+   "change": 4,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/lev-yashin": {
+   "new": 96,
+   "change": -2,
+   "position": "GK",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/alisson": {
+   "new": 95,
+   "change": 5,
+   "position": "GK",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/ederson": {
+   "new": 95,
+   "change": 9,
+   "position": "GK",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/edwin-van-der-sar": {
+   "new": 95,
+   "change": 5,
+   "position": "GK",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/gordon-banks": {
+   "new": 94,
+   "change": 3,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/sepp-maier": {
+   "new": 94,
+   "change": 5,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/dino-zoff": {
+   "new": 93,
+   "change": 1,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/peter-schmeichel": {
+   "new": 93,
+   "change": 0,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/petr-cech": {
+   "new": 93,
+   "change": 1,
+   "position": "GK",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/claudio-bravo": {
+   "new": 92,
+   "change": 7,
+   "position": "GK",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change"
+  },
+  "All-Time/keylor-navas": {
+   "new": 91,
+   "change": 3,
+   "position": "GK",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/vincent-enyeama": {
+   "new": 89,
+   "change": 6,
+   "position": "GK",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only; material change"
+  },
+  "All-Time/tim-howard": {
+   "new": 87,
+   "change": 5,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.25,
+   "flags": "material change"
+  },
+  "All-Time/guillermo-ochoa": {
+   "new": 86,
+   "change": 4,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.31,
+   "flags": ""
+  },
+  "All-Time/hugo-lloris": {
+   "new": 86,
+   "change": 0,
+   "position": "GK",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/berti-vogts": {
+   "new": 95,
+   "change": 6,
+   "position": "RB",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/manfred-kaltz": {
+   "new": 95,
+   "change": 9,
+   "position": "RB",
+   "tier": "Generational",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only; material change; tail"
+  },
+  "All-Time/philipp-lahm": {
+   "new": 94,
+   "change": -1,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/dani-carvajal": {
+   "new": 93,
+   "change": 3,
+   "position": "RB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/dani-alves": {
+   "new": 92,
+   "change": -2,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/maicon": {
+   "new": 92,
+   "change": 2,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/djalma-santos": {
+   "new": 91,
+   "change": -1,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only"
+  },
+  "All-Time/giuseppe-bergomi": {
+   "new": 91,
+   "change": 2,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "secondary fit editorial; spell proxy only"
+  },
+  "All-Time/lilian-thuram": {
+   "new": 91,
+   "change": -1,
+   "position": "RB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/wim-suurbier": {
+   "new": 90,
+   "change": 5,
+   "position": "RB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": "material change"
+  },
+  "All-Time/cafu": {
+   "new": 89,
+   "change": -7,
+   "position": "RB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": "material change"
+  },
+  "All-Time/carlos-alberto-torres": {
+   "new": 89,
+   "change": -5,
+   "position": "RB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": "material change"
+  },
+  "All-Time/pablo-zabaleta": {
+   "new": 88,
+   "change": 3,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/kyle-walker": {
+   "new": 87,
+   "change": -1,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": ""
+  },
+  "All-Time/stephan-lichtsteiner": {
+   "new": 87,
+   "change": 3,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/alvaro-arbeloa": {
+   "new": 86,
+   "change": 5,
+   "position": "RB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": "material change"
+  },
+  "All-Time/bacary-sagna": {
+   "new": 85,
+   "change": 1,
+   "position": "RB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/darijo-srna": {
+   "new": 84,
+   "change": 0,
+   "position": "RB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/glen-johnson": {
+   "new": 84,
+   "change": 4,
+   "position": "RB",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "no matched honour categories"
+  },
+  "All-Time/andreas-brehme": {
+   "new": 96,
+   "change": 6,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/giacinto-facchetti": {
+   "new": 96,
+   "change": 2,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/paul-breitner": {
+   "new": 96,
+   "change": 6,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; material change; tail"
+  },
+  "All-Time/roberto-carlos": {
+   "new": 96,
+   "change": 1,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/marcelo": {
+   "new": 95,
+   "change": 3,
+   "position": "LB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/antonio-cabrini": {
+   "new": 94,
+   "change": 5,
+   "position": "LB",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only; material change; tail"
+  },
+  "All-Time/paolo-maldini": {
+   "new": 94,
+   "change": -4,
+   "position": "LB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/junior": {
+   "new": 93,
+   "change": 6,
+   "position": "LB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/nilton-santos": {
+   "new": 92,
+   "change": -1,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only"
+  },
+  "All-Time/daley-blind": {
+   "new": 91,
+   "change": 9,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; material change"
+  },
+  "All-Time/david-alaba": {
+   "new": 91,
+   "change": 2,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.27,
+   "flags": "secondary fit editorial; no World Cup match through 2022"
+  },
+  "All-Time/ruud-krol": {
+   "new": 91,
+   "change": 0,
+   "position": "LB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/alphonso-davies": {
+   "new": 90,
+   "change": 4,
+   "position": "LB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.236,
+   "flags": ""
+  },
+  "All-Time/leighton-baines": {
+   "new": 90,
+   "change": 6,
+   "position": "LB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.25,
+   "flags": "material change"
+  },
+  "All-Time/patrice-evra": {
+   "new": 90,
+   "change": 2,
+   "position": "LB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/ashley-cole": {
+   "new": 87,
+   "change": -5,
+   "position": "LB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change"
+  },
+  "All-Time/fabio-grosso": {
+   "new": 86,
+   "change": 3,
+   "position": "LB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/fabio-coentrao": {
+   "new": 85,
+   "change": 2,
+   "position": "LB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.2344,
+   "flags": ""
+  },
+  "All-Time/yuto-nagatomo": {
+   "new": 84,
+   "change": 4,
+   "position": "LB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/fabio-cannavaro": {
+   "new": 99,
+   "change": 5,
+   "position": "CB",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/franz-beckenbauer": {
+   "new": 99,
+   "change": 1,
+   "position": "CB",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; secondary text gap; tail"
+  },
+  "All-Time/matthias-sammer": {
+   "new": 96,
+   "change": 5,
+   "position": "CB",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/antonio-rudiger": {
+   "new": 94,
+   "change": 7,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/claudio-gentile": {
+   "new": 94,
+   "change": 5,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "secondary fit editorial; spell proxy only; material change; tail"
+  },
+  "All-Time/franco-baresi": {
+   "new": 94,
+   "change": -3,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/sergio-ramos": {
+   "new": 94,
+   "change": 0,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/bobby-moore": {
+   "new": 93,
+   "change": -2,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/virgil-van-dijk": {
+   "new": 93,
+   "change": -2,
+   "position": "CB",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/nemanja-vidic": {
+   "new": 92,
+   "change": 1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/carles-puyol": {
+   "new": 91,
+   "change": 0,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/gerard-pique": {
+   "new": 91,
+   "change": 1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/leonardo-bonucci": {
+   "new": 91,
+   "change": 3,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/mats-hummels": {
+   "new": 91,
+   "change": 3,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/rio-ferdinand": {
+   "new": 91,
+   "change": -1,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/ruben-dias": {
+   "new": 91,
+   "change": 3,
+   "position": "CB",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/alessandro-nesta": {
+   "new": 90,
+   "change": -4,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/diego-godin": {
+   "new": 90,
+   "change": 1,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/giorgio-chiellini": {
+   "new": 90,
+   "change": 0,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/john-terry": {
+   "new": 90,
+   "change": -2,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/ronald-koeman": {
+   "new": 90,
+   "change": -1,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/thiago-silva": {
+   "new": 90,
+   "change": -2,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/vincent-kompany": {
+   "new": 90,
+   "change": 0,
+   "position": "CB",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/daniel-passarella": {
+   "new": 89,
+   "change": -4,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/gaetano-scirea": {
+   "new": 89,
+   "change": -5,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only; material change"
+  },
+  "All-Time/john-stones": {
+   "new": 89,
+   "change": 3,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.2272,
+   "flags": ""
+  },
+  "All-Time/marcel-desailly": {
+   "new": 89,
+   "change": -3,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/gary-cahill": {
+   "new": 87,
+   "change": 4,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/pepe": {
+   "new": 87,
+   "change": -3,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": ""
+  },
+  "All-Time/diego-lugano": {
+   "new": 85,
+   "change": 3,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/kolo-toure": {
+   "new": 85,
+   "change": 0,
+   "position": "CB",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": ""
+  },
+  "All-Time/daniel-agger": {
+   "new": 84,
+   "change": 1,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/joseph-yobo": {
+   "new": 84,
+   "change": 5,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "no matched honour categories; material change"
+  },
+  "All-Time/martin-demichelis": {
+   "new": 84,
+   "change": 2,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/per-mertesacker": {
+   "new": 84,
+   "change": 0,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/robert-huth": {
+   "new": 84,
+   "change": 3,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.3544,
+   "flags": ""
+  },
+  "All-Time/winston-reid": {
+   "new": 84,
+   "change": 3,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/philippe-senderos": {
+   "new": 82,
+   "change": 4,
+   "position": "CB",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.4448,
+   "flags": "small league window"
+  },
+  "All-Time/lothar-matthaus": {
+   "new": 98,
+   "change": 2,
+   "position": "DM",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/rodri": {
+   "new": 98,
+   "change": 5,
+   "position": "DM",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/andrea-pirlo": {
+   "new": 92,
+   "change": -2,
+   "position": "DM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/joshua-kimmich": {
+   "new": 92,
+   "change": 4,
+   "position": "DM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/n-golo-kante": {
+   "new": 92,
+   "change": 0,
+   "position": "DM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/fernando-redondo": {
+   "new": 91,
+   "change": -1,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/frank-rijkaard": {
+   "new": 91,
+   "change": -4,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/xabi-alonso": {
+   "new": 91,
+   "change": 0,
+   "position": "DM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/jorginho": {
+   "new": 90,
+   "change": 5,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.27,
+   "flags": "no World Cup match through 2022; material change"
+  },
+  "All-Time/sergio-busquets": {
+   "new": 90,
+   "change": -4,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": ""
+  },
+  "All-Time/gennaro-gattuso": {
+   "new": 89,
+   "change": 2,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/pep-guardiola": {
+   "new": 89,
+   "change": 2,
+   "position": "DM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/casemiro": {
+   "new": 87,
+   "change": -3,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/claude-makelele": {
+   "new": 86,
+   "change": -5,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": "material change"
+  },
+  "All-Time/john-obi-mikel": {
+   "new": 86,
+   "change": 5,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": "material change"
+  },
+  "All-Time/kyle-beckerman": {
+   "new": 85,
+   "change": 8,
+   "position": "DM",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "no matched honour categories; material change"
+  },
+  "All-Time/gilberto-silva": {
+   "new": 84,
+   "change": -2,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/nigel-de-jong": {
+   "new": 84,
+   "change": 2,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/javier-mascherano": {
+   "new": 83,
+   "change": -5,
+   "position": "DM",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": "secondary fit editorial; material change"
+  },
+  "All-Time/xavi": {
+   "new": 95,
+   "change": -2,
+   "position": "CM",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/andres-iniesta": {
+   "new": 94,
+   "change": -2,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/jean-tigana": {
+   "new": 94,
+   "change": 7,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/luka-modric": {
+   "new": 94,
+   "change": -1,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/steven-gerrard": {
+   "new": 94,
+   "change": 2,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/vitinha": {
+   "new": 94,
+   "change": 6,
+   "position": "CM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/pedri": {
+   "new": 93,
+   "change": 4,
+   "position": "CM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/didi": {
+   "new": 92,
+   "change": -2,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "precise role unconfirmed; spell proxy only"
+  },
+  "All-Time/johan-neeskens": {
+   "new": 92,
+   "change": 2,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/marco-tardelli": {
+   "new": 92,
+   "change": 4,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": "precise role unconfirmed"
+  },
+  "All-Time/frank-lampard": {
+   "new": 91,
+   "change": -1,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/toni-kroos": {
+   "new": 91,
+   "change": -2,
+   "position": "CM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/bastian-schweinsteiger": {
+   "new": 89,
+   "change": -1,
+   "position": "CM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/clarence-seedorf": {
+   "new": 89,
+   "change": -1,
+   "position": "CM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/michael-essien": {
+   "new": 88,
+   "change": 0,
+   "position": "CM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/sulley-muntari": {
+   "new": 87,
+   "change": 6,
+   "position": "CM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.23,
+   "flags": "material change"
+  },
+  "All-Time/michael-bradley": {
+   "new": 84,
+   "change": 5,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "no matched honour categories; material change"
+  },
+  "All-Time/sami-khedira": {
+   "new": 83,
+   "change": -1,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/jermaine-jones": {
+   "new": 82,
+   "change": 2,
+   "position": "CM",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "precise role unconfirmed; no matched honour categories"
+  },
+  "All-Time/michel-platini": {
+   "new": 99,
+   "change": 3,
+   "position": "AM",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/bobby-charlton": {
+   "new": 98,
+   "change": 5,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/diego-maradona": {
+   "new": 98,
+   "change": -1,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/zico": {
+   "new": 98,
+   "change": 3,
+   "position": "AM",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/pele": {
+   "new": 96,
+   "change": -3,
+   "position": "AM",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "secondary fit editorial; spell proxy only; tail"
+  },
+  "All-Time/zinedine-zidane": {
+   "new": 96,
+   "change": -1,
+   "position": "AM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/socrates": {
+   "new": 95,
+   "change": 5,
+   "position": "AM",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.2052,
+   "flags": "material change; tail"
+  },
+  "All-Time/cole-palmer": {
+   "new": 94,
+   "change": 9,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.27,
+   "flags": "no World Cup match through 2022; material change; tail"
+  },
+  "All-Time/jude-bellingham": {
+   "new": 94,
+   "change": 5,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.2668,
+   "flags": "secondary fit editorial; small league window; material change; tail"
+  },
+  "All-Time/kaka": {
+   "new": 93,
+   "change": -1,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/francesco-totti": {
+   "new": 92,
+   "change": 1,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/gheorghe-hagi": {
+   "new": 92,
+   "change": 3,
+   "position": "AM",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.25,
+   "flags": ""
+  },
+  "All-Time/wesley-sneijder": {
+   "new": 91,
+   "change": 1,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.2756,
+   "flags": "small league window"
+  },
+  "All-Time/kevin-de-bruyne": {
+   "new": 90,
+   "change": -4,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/clint-dempsey": {
+   "new": 89,
+   "change": 7,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.25,
+   "flags": "material change"
+  },
+  "All-Time/mesut-ozil": {
+   "new": 88,
+   "change": -1,
+   "position": "AM",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/hakan-yakin": {
+   "new": 86,
+   "change": 8,
+   "position": "AM",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only; material change"
+  },
+  "All-Time/keisuke-honda": {
+   "new": 83,
+   "change": 1,
+   "position": "AM",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/tim-cahill": {
+   "new": 83,
+   "change": 1,
+   "position": "AM",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/lionel-messi": {
+   "new": 99,
+   "change": 0,
+   "position": "RW",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/garrincha": {
+   "new": 97,
+   "change": 0,
+   "position": "RW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/ousmane-dembele": {
+   "new": 97,
+   "change": 7,
+   "position": "RW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; material change; tail"
+  },
+  "All-Time/george-best": {
+   "new": 96,
+   "change": 1,
+   "position": "RW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.27,
+   "flags": "secondary fit editorial; no World Cup match through 2022; tail"
+  },
+  "All-Time/luis-figo": {
+   "new": 94,
+   "change": 1,
+   "position": "RW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "precise role unconfirmed; tail"
+  },
+  "All-Time/arjen-robben": {
+   "new": 93,
+   "change": 1,
+   "position": "RW",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/jairzinho": {
+   "new": 93,
+   "change": 1,
+   "position": "RW",
+   "tier": "World-class",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only; tail"
+  },
+  "All-Time/david-beckham": {
+   "new": 92,
+   "change": 3,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/lamine-yamal": {
+   "new": 92,
+   "change": 3,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.27,
+   "flags": "no World Cup match through 2022"
+  },
+  "All-Time/mohamed-salah": {
+   "new": 91,
+   "change": -3,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/landon-donovan": {
+   "new": 90,
+   "change": 7,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "precise role unconfirmed; material change"
+  },
+  "All-Time/stanley-matthews": {
+   "new": 89,
+   "change": -3,
+   "position": "RW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": "precise role unconfirmed"
+  },
+  "All-Time/angel-di-maria": {
+   "new": 88,
+   "change": -1,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; secondary text gap"
+  },
+  "All-Time/gareth-bale": {
+   "new": 88,
+   "change": -3,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial"
+  },
+  "All-Time/dirk-kuyt": {
+   "new": 84,
+   "change": 1,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "secondary fit editorial; no matched honour categories"
+  },
+  "All-Time/jesus-navas": {
+   "new": 84,
+   "change": 0,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/shaun-wright-phillips": {
+   "new": 84,
+   "change": 5,
+   "position": "RW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.31,
+   "flags": "precise role unconfirmed; material change"
+  },
+  "All-Time/aaron-lennon": {
+   "new": 83,
+   "change": 3,
+   "position": "RW",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "no matched honour categories"
+  },
+  "All-Time/joaquin": {
+   "new": 83,
+   "change": -2,
+   "position": "RW",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/cristiano-ronaldo": {
+   "new": 99,
+   "change": 0,
+   "position": "LW",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/rivaldo": {
+   "new": 99,
+   "change": 6,
+   "position": "LW",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; material change; tail"
+  },
+  "All-Time/hristo-stoichkov": {
+   "new": 98,
+   "change": 6,
+   "position": "LW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/kylian-mbappe": {
+   "new": 98,
+   "change": 4,
+   "position": "LW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/ronaldinho": {
+   "new": 98,
+   "change": 2,
+   "position": "LW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/thierry-henry": {
+   "new": 98,
+   "change": 3,
+   "position": "LW",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/vinicius-junior": {
+   "new": 96,
+   "change": 6,
+   "position": "LW",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "material change; tail"
+  },
+  "All-Time/neymar": {
+   "new": 92,
+   "change": -2,
+   "position": "LW",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/dragan-dzajic": {
+   "new": 91,
+   "change": 1,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "spell proxy only"
+  },
+  "All-Time/eden-hazard": {
+   "new": 90,
+   "change": -1,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/franck-ribery": {
+   "new": 90,
+   "change": -1,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/ryan-giggs": {
+   "new": 90,
+   "change": 1,
+   "position": "LW",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.27,
+   "flags": "no World Cup match through 2022"
+  },
+  "All-Time/andre-ayew": {
+   "new": 88,
+   "change": 6,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.25,
+   "flags": "material change"
+  },
+  "All-Time/florent-malouda": {
+   "new": 85,
+   "change": 0,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": ""
+  },
+  "All-Time/gervinho": {
+   "new": 85,
+   "change": 4,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": ""
+  },
+  "All-Time/lukas-podolski": {
+   "new": 85,
+   "change": 2,
+   "position": "LW",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.37,
+   "flags": ""
+  },
+  "All-Time/luis-garcia": {
+   "new": 84,
+   "change": 2,
+   "position": "LW",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.29,
+   "flags": "precise role unconfirmed"
+  },
+  "All-Time/salomon-kalou": {
+   "new": 84,
+   "change": 4,
+   "position": "LW",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": "precise role unconfirmed"
+  },
+  "All-Time/damien-duff": {
+   "new": 83,
+   "change": -1,
+   "position": "LW",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.35,
+   "flags": "precise role unconfirmed"
+  },
+  "All-Time/gerd-muller": {
+   "new": 99,
+   "change": 3,
+   "position": "ST",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/romario": {
+   "new": 99,
+   "change": 5,
+   "position": "ST",
+   "tier": "Generational",
+   "confidence": "medium",
+   "uncertainty": 0.2448,
+   "flags": "small league window; material change; tail"
+  },
+  "All-Time/erling-haaland": {
+   "new": 98,
+   "change": 6,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.336,
+   "flags": "no World Cup match through 2022; material change; tail"
+  },
+  "All-Time/johan-cruyff": {
+   "new": 98,
+   "change": 0,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "secondary fit editorial; tail"
+  },
+  "All-Time/ronaldo-nazario": {
+   "new": 98,
+   "change": 0,
+   "position": "ST",
+   "tier": "Elite",
+   "confidence": "medium",
+   "uncertainty": 0.2492,
+   "flags": "small league window; tail"
+  },
+  "All-Time/eusebio": {
+   "new": 97,
+   "change": 1,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/karim-benzema": {
+   "new": 97,
+   "change": 4,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/marco-van-basten": {
+   "new": 97,
+   "change": 1,
+   "position": "ST",
+   "tier": "World-class",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/robert-lewandowski": {
+   "new": 96,
+   "change": 2,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/luis-suarez": {
+   "new": 95,
+   "change": 1,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/george-weah": {
+   "new": 94,
+   "change": 4,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.3756,
+   "flags": "no World Cup match through 2022; small league window; tail"
+  },
+  "All-Time/kenny-dalglish": {
+   "new": 93,
+   "change": 3,
+   "position": "ST",
+   "tier": "Strong",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": "tail"
+  },
+  "All-Time/miroslav-klose": {
+   "new": 90,
+   "change": 3,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.25,
+   "flags": ""
+  },
+  "All-Time/didier-drogba": {
+   "new": 89,
+   "change": -2,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.17,
+   "flags": ""
+  },
+  "All-Time/asamoah-gyan": {
+   "new": 87,
+   "change": 5,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.3336,
+   "flags": "small league window; material change"
+  },
+  "All-Time/hernan-crespo": {
+   "new": 87,
+   "change": -1,
+   "position": "ST",
+   "tier": "Rotation",
+   "confidence": "medium",
+   "uncertainty": 0.31,
+   "flags": ""
+  },
+  "All-Time/roque-santa-cruz": {
+   "new": 86,
+   "change": 4,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "medium",
+   "uncertainty": 0.4272,
+   "flags": ""
+  },
+  "All-Time/emile-heskey": {
+   "new": 84,
+   "change": 5,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "no matched honour categories; material change"
+  },
+  "All-Time/peter-crouch": {
+   "new": 83,
+   "change": 3,
+   "position": "ST",
+   "tier": "Fallback",
+   "confidence": "limited",
+   "uncertainty": 0.61,
+   "flags": "no matched honour categories"
+  }
+ },
+ "era": {
+  "Current": {
+   "count": 269,
+   "changed": 238,
+   "material": 50,
+   "confidence": {
+    "medium": 81,
+    "high": 171,
+    "limited": 17
+   },
+   "moved": 16
+  },
+  "All-Time": {
+   "count": 209,
+   "changed": 189,
+   "material": 54,
+   "confidence": {
+    "medium": 187,
+    "limited": 22
+   },
+   "moved": 0
+  }
+ }
+}
