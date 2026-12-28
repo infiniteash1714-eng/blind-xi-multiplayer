@@ -74,6 +74,10 @@ The server limits inbound packets to 32 KiB and bounds events per socket. Existi
 
 All 126 hosts reconnected. No connection errors or wrong-room broadcasts recorded. The benchmark ran after persistence hardening, before the last media and presentation changes. One sample per concurrency level is insufficient for capacity planning. The higher 250-client latency illustrates variance. Isolation checks do not measure long-term memory retention.
 
+### Clean runtime smoke
+
+An isolated git archive of cb0dca6 booted after npm ci --omit=dev --no-audit --no-fund and npm start, with REQUIRE_ROOM_VOLUME=1 and a marker in a disposable absolute DATA_DIR. The health probe retried during startup and returned 200 with ok true. HTTP GET checks covered the home page, six script, CSS and credit routes, and all 642 distinct credited asset URLs. All 649 returned 200, totalling 4,079,005 bytes. Every /face/ payload matched its truncated SHA-256. The server returned 404 for /data/rooms.json, /rooms.json, /durable/rooms.json, /face/invalid, /data/auctionRatingsV3.json and /audit/phase3/ratings-validation.json. No production assets or storage were modified.
+
 ### Portraits and experience
 
 |Auction pool|Before local|Before remote|Before initials|After local|After remote|After initials|
@@ -81,7 +85,7 @@ All 126 hosts reconnected. No connection errors or wrong-room broadcasts recorde
 |Current|62|32|175|256|0|13|
 |All-Time|109|6|94|184|0|25|
 
-440/478 auction profiles have local photos. 231 previously missing profile mappings gained photos and 38 external mappings moved local. The 255-entry WebP pack is shared across eras. All 440 profile images decoded in the three browser engines. Chromium also decoded 1,363 original local grid/JPG assets. No confirmed wrong-player mapping or broken local decode was found. No specific pre-existing broken URL was counted as repaired. Failure injection verified that a pending or rejected image leaves the monogram visible. [All mappings](portrait-coverage.csv), [coverage](portrait-validation.json), [credits and reuse limits](portrait-licensing.md).
+440/478 auction profiles have local photos. 231 previously missing profile mappings gained photos and 38 external mappings moved local. The 255-entry WebP pack is shared across eras. All 440 profile images decoded in the three browser engines. Chromium also decoded 1,363 original local grid/JPG assets. No confirmed wrong-player mapping or broken local decode was found. No specific pre-existing broken URL was counted as repaired. Failure injection verified that a pending or rejected image leaves the monogram visible. The standalone grid harness initially missed the shared renderer and raised a playerImage reference error. Loading portrait.js before grid.js restored the delay, invalid-origin, repeated-render, credit and fallback checks, including stable 42 × 42 sizing. [All mappings](portrait-coverage.csv), [coverage](portrait-validation.json), [credits and reuse limits](portrait-licensing.md).
 
 [Browser output](browser.log) includes pre-interruption runs and resumed Chromium checks. Chromium 158 exercised the hub, all 11 draft turns per manager, higher/lower survival and five quiz rounds with two browser contexts in the same room. Grid and auction used separate disposable rooms. Firefox 153 and WebKit 26.5 completed grid and three-manager auction journeys. The final small-screen layout checks also ran in Chromium. Auction testing included a read-only spectator, an invalid spectator claim, practice AI, delayed acknowledgements, controls, penalties, results, refresh and rematch. Playwright assertions covered page errors, horizontal overflow, touch interactions, keyboard selection, dialog focus, fallback rendering and reduced-motion contexts.
 
@@ -125,6 +129,7 @@ python3 scripts/phase3-evidence.py ../p3sim.json ../p3repeat.json ../p3gridrepea
 node scripts/auction-load.js 100 250 400 > audit/phase3/load.json
 STRICT=1 python3 scripts/hub-browser.py
 python3 scripts/grid-local-check.py
+python3 scripts/grid-image-check.py public/portraits/3936.jpg
 python3 scripts/grid-browser.py chromium firefox webkit
 ```
 

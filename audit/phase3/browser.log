@@ -35,3 +35,5 @@ who passed
 chromium PASS
 [gridfinal]
 chromium PASS
+[grid-image-check]
+Portrait delay, repeated rendering, credit, invalid origin and fallback PASS {'x': 29.15625, 'y': 28, 'width': 42, 'height': 42}
