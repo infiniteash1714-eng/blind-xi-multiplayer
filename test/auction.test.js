@@ -158,10 +158,40 @@ test("live ready, watch, forged claims, pause, atomic restart and replay", async
     (await send(host, "settings", { ...auth, key: "mode", value: "auction" }))
       .ok,
   );
-  assert((await send(guest, "ready", { ...guestAuth, value: true })).ok);
+  assert(!(await send(guest, "ready", { ...guestAuth, value: true })).ok);
   assert((await send(host, "start", auth)).ok);
   assert((await send(fan, "watchAuction", { code })).ok);
-  await wait(() => fan.r?.game.phase === "play");
+  await wait(() => host.r?.brief && fan.r?.brief);
+  const id = host.r.brief.id;
+  const act = (s, d) =>
+    send(s, "auctionReview", { ...(s === guest ? guestAuth : auth), id, ...d });
+  assert(!host.r.game && !host.r.deadline);
+  assert(!(await act(host, { action: "ready", value: true })).ok);
+  assert(!(await act(fan, { action: "page", page: 2 })).ok);
+  assert(!(await send(host, "start", { ...auth, override: true })).ok);
+  for (const s of [host, guest]) {
+    for (let page = 2; page <= 6; page++)
+      assert((await act(s, { action: "page", page })).ok);
+    for (let i = 0; i < 2; i++)
+      assert((await act(s, { action: "ready", value: true })).ok);
+    if (s === host) assert(!(await act(host, { action: "launch" })).ok);
+  }
+  assert(!(await act(guest, { action: "launch" })).ok);
+  assert((await act(host, { action: "launch" })).ok);
+  assert(!(await act(host, { action: "launch" })).ok);
+  assert(
+    !(await send(host, "settings", { ...auth, key: "budget", value: 500 })).ok,
+  );
+  guest.disconnect();
+  await wait(
+    () => host.r.brief?.id !== id && host.r.brief && !host.r.brief.launch,
+  );
+  const returning = await client();
+  assert((await send(returning, "resume", guestAuth)).ok);
+  await wait(() => returning.r?.brief?.ready.length === 2);
+  assert(!(await act(host, { action: "launch" })).ok);
+  assert((await act(host, { id: host.r.brief.id, action: "launch" })).ok);
+  await wait(() => fan.r?.game?.phase === "play");
   const g = fan.r.game,
     bid = { ...auth, nonce: g.nonce, player: g.player.id };
   assert(!(await send(fan, "claim", bid)).ok);
@@ -169,9 +199,23 @@ test("live ready, watch, forged claims, pause, atomic restart and replay", async
   assert(!(await send(host, "claim", { ...bid, now: 1 })).ok);
   assert(!(await send(host, "claim", { ...bid, code: "BAD" })).ok);
   assert(!(await send(host, "claim", [])).ok);
-  assert((await send(host, "pause", auth)).ok);
+  const cmd = { match: g.match, nonce: g.nonce, revision: 0, action: "pause" };
+  assert(
+    !(await send(returning, "auctionControl", { ...guestAuth, ...cmd })).ok,
+  );
+  assert((await send(host, "auctionControl", { ...auth, ...cmd })).ok);
+  assert(!(await send(host, "auctionControl", { ...auth, ...cmd })).ok);
   assert(!(await send(host, "claim", bid)).ok);
-  assert((await send(host, "resumeClock", auth)).ok);
+  assert(
+    (
+      await send(host, "auctionControl", {
+        ...auth,
+        ...cmd,
+        revision: 1,
+        action: "resume",
+      })
+    ).ok,
+  );
   const results = await Promise.all(
     Array.from({ length: 12 }, () => send(host, "claim", bid)),
   );

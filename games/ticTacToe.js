@@ -459,6 +459,50 @@ function validSnapshot(r) {
     return false;
   if (!["Casual", "Standard", "Expert"].includes(r.options.difficulty))
     return false;
+  // Reconstruct the terminal result before trusting a stored winner or replay.
+  if (g.phase === "finished") {
+    const line = lines.find((row) =>
+      row.every(
+        (i) => g.board[i] && g.board[i].owner === g.board[row[0]].owner,
+      ),
+    );
+    const owned = g.order
+      .slice(0, 2)
+      .map((id) => g.board.filter((c) => c?.owner === id).length);
+    const expected = line
+      ? g.board[line[0]].owner
+      : owned[0] === owned[1]
+        ? null
+        : g.order[Number(owned[1] > owned[0])];
+    if (expected !== g.winner || line?.join() !== g.line?.join()) return false;
+    if (
+      !line &&
+      g.misses < 12 &&
+      g.board.some(
+        (c, i) =>
+          !c && answers(g, i).some((id) => !g.board.some((x) => x?.id === id)),
+      )
+    )
+      return false;
+    if (
+      g.series?.done &&
+      (g.series.winner !== expected ||
+        g.series.wins[expected] !== g.series.target)
+    )
+      return false;
+    if (g.events) {
+      const claims = g.events.filter((e) => e.type === "claim");
+      if (
+        claims.length !== owned[0] + owned[1] ||
+        new Set(claims.map((e) => e.cell)).size !== claims.length ||
+        claims.some(
+          (e) =>
+            g.board[e.cell]?.owner !== e.actor || g.board[e.cell]?.id !== e.id,
+        )
+      )
+        return false;
+    }
+  }
   const ids = new Set();
   return g.board.every((c, i) => {
     if (!answers(g, i).length) return false;

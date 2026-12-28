@@ -82,6 +82,25 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
         (seed ^ run) >>> 0,
       ),
       unit = o.budget / g.groups.length;
+    const stats = (m.schedule ??= {
+      first: {},
+      transitions: {},
+      repeated: 0,
+      verified: 0,
+      quality: 0,
+      duplicateAwards: 0,
+    });
+    count(stats.first, g.groups[0].slot);
+    g.groups.slice(1).forEach((x, i) => {
+      count(stats.transitions, g.groups[i].slot + ">" + x.slot);
+      if (x.slot === g.groups[i].slot) stats.repeated++;
+    });
+    if (process.env.VERIFY_DRAW || run % 19 === 0) {
+      const copy = a.start(o, managers, 0, undefined, "test", null, g.seed);
+      if (JSON.stringify(copy.groups) !== JSON.stringify(g.groups))
+        throw Error("seed mismatch");
+      stats.verified++;
+    }
     const label = [o.era, o.style, o.penalty, n, o.squadFormat].join("/");
     const u = (results.bands[label] ??= {
       games: 0,
@@ -190,6 +209,12 @@ for (let run = 0; run < +(process.argv[2] || 100000); run++) {
     c.ms += time;
     m.unsold += g.unsold;
     const ids = new Set();
+    for (const b of g.board)
+      if (new Set(b.picks.map((x) => x.index)).size !== g.groups.length) {
+        stats.duplicateAwards++;
+        throw Error("Duplicate slot");
+      }
+    stats.quality += a.rank(g).reduce((s, b) => s + b.total, 0);
     const ranked = a.rank(g),
       leaders = ranked.filter(
         (x) => x.total === ranked[0].total && x.cash === ranked[0].cash,

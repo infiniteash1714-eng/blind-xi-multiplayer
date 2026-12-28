@@ -15,12 +15,13 @@ function jsonStore(dir) {
         "Unreadable room snapshot. Restore a verified backup before starting.",
       );
     }
-    if (
-      !data ||
-      Array.isArray(data) ||
-      typeof data !== "object" ||
-      Object.entries(data).some(
-        ([code, r]) =>
+    if (!data || typeof data !== "object" || Array.isArray(data))
+      throw Error("Invalid room snapshot");
+    const rejected = Object.create(null);
+    for (const [code, r] of Object.entries(data)) {
+      try {
+        if (
+          !/^[A-Z0-9]{6}$/.test(code) ||
           r?.code !== code ||
           !Array.isArray(r.players) ||
           !r.players.length ||
@@ -32,10 +33,23 @@ function jsonStore(dir) {
           (r.options?.mode === "ttt" &&
             !require("./games/ticTacToe").validSnapshot(r)) ||
           (r.status === "playing" && !r.game?.board) ||
-          (r.status === "draft" && !r.rounds?.[r.index]),
-      )
-    )
-      throw Error("Invalid room snapshot");
+          (r.status === "draft" && !r.rounds?.[r.index])
+        )
+          throw Error("Invalid room");
+        require("./recovery")(r);
+      } catch {
+        rejected[code] = r;
+        delete data[code];
+      }
+    }
+    if (Object.keys(rejected).length) {
+      fs.writeFileSync(
+        file + ".rejected-" + require("node:crypto").randomUUID(),
+        JSON.stringify(rejected),
+        { mode: 0o600, flag: "wx" },
+      );
+      console.error("Isolated invalid rooms:", Object.keys(rejected).length);
+    }
     return data;
   }
   return {

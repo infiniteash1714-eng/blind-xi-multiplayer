@@ -72,7 +72,7 @@ function clock(now, left) {
   );
   const urgent = left <= 5 && phase !== "reveal" && !room.pause;
   el.parentElement.classList.toggle("last-five", urgent);
-  if (room.pause)
+  if (room.pause && document.querySelector("#autoResume"))
     document.querySelector("#autoResume").textContent = Math.max(
       0,
       Math.ceil((room.pause.until - Date.now() - offset) / 1000),
@@ -90,7 +90,7 @@ function clock(now, left) {
 function controls() {
   const host = room?.hostId === room?.me;
   const active =
-    (room?.options.mode !== "auction" || room.game?.phase === "play") &&
+    room?.options.mode !== "auction" &&
     room?.deadline &&
     room.game?.phase !== "reveal";
   document.querySelector("#matchbar").innerHTML = room
@@ -100,12 +100,18 @@ function controls() {
     : "";
   if (room?.pause)
     document
-      .querySelectorAll(".stat-card,.versus,#guess,.arena form button")
+      .querySelectorAll(
+        ".stat-card,.versus,#guess,.arena form button,.next-btn,#suggest button",
+      )
       .forEach((x) => (x.disabled = true));
 }
 function readyPanel(host) {
   if (host && room.options.mode === "auction" && room.players.length === 1)
     return practicePanel();
+  if (room.options.mode === "auction")
+    return host
+      ? `<button class="action start-v2" onclick="request('start')" ${room.players.every((p) => p.online) ? "" : "disabled"}>Start Game</button><p>Everyone reviews the rules before kickoff.</p>`
+      : "Waiting for the host to open How to Play.";
   const me = room.players.find((x) => x.id === room.me);
   const online = room.players.filter((x) => x.online).length;
   const waiting = room.players.filter(
@@ -124,7 +130,10 @@ function startNow(again) {
         " Offline managers stay in play and may time out.",
     )
   )
-    request(again ? "again" : "start", { override: true });
+    request(again ? "again" : "start", {
+      override: true,
+      generation: room.generation,
+    });
 }
 function guide(host) {
   if (room.options.mode === "auction") return auctionGuide(room.options);

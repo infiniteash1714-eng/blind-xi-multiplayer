@@ -1,4 +1,20 @@
 "use strict";
+function safeStore(name) {
+  const call = (method, ...args) => {
+    try {
+      return window[name][method](...args);
+    } catch {
+      return null;
+    }
+  };
+  return {
+    getItem: (k) => call("getItem", k),
+    setItem: (k, v) => call("setItem", k, v),
+    removeItem: (k) => call("removeItem", k),
+  };
+}
+const safeSession = safeStore("sessionStorage"),
+  safeLocal = safeStore("localStorage");
 const socket = io({ autoConnect: false }),
   roles = ["GK", "RB", "CB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"],
   coords = [
@@ -51,6 +67,10 @@ const esc = (x) =>
   fmt = (x) => Number(x || 0).toLocaleString("en-US");
 const nameOf = (id) =>
   room?.players.find((p) => p.id === id)?.name || "Manager";
+socket.on("storageUnavailable", () => {
+  document.querySelector("#app").inert = true;
+  warn("Room saving unavailable. Play stopped. Reconnect after recovery.");
+});
 function warn(msg) {
   let e = document.querySelector("#error");
   e.textContent = msg;
@@ -66,8 +86,8 @@ function request(event, payload = {}) {
     }
     if (event === "create" || event === "join") {
       session = { code: res.code, secret: res.secret };
-      sessionStorage.setItem("blindxi.session", JSON.stringify(session));
-      localStorage.setItem("blindxi.session", JSON.stringify(session));
+      safeSession.setItem("blindxi.session", JSON.stringify(session));
+      safeLocal.setItem("blindxi.session", JSON.stringify(session));
       history.replaceState(null, "", "/?room=" + res.code);
     }
   });
@@ -148,11 +168,18 @@ function card(p, j) {
   return `<button class="stat-card ${show ? "used" : ""}" ${disabled ? "disabled" : ""} onclick="choose(${j})"><div class="card-name"><span class="card-letter">${letters[j]}</span><span class="mystery-icon">${show ? "★" : "?"}</span><span class="identity">${show ? `<b>${esc(p.name)}</b><small>${esc(p.club)} · ${esc(p.league)} · ${room.round.pos}</small>` : `<b>Mystery Player</b><small>2025/26 · Big Five</small>`}</span></div><div class="stats-head"><span>Minutes played</span><strong>${fmt(p.MIN)}</strong></div>${stats(p, room.round.pos)}<div class="choose-btn">${picked ? "✓ " + esc(nameOf(picked.player)) + (picked.auto ? " · AUTO" : "") : revealed ? "NOT DRAFTED" : mine ? "Pick " + letters[j] : "Waiting for " + esc(nameOf(room.round.order[room.round.picks.length]))}</div></button>`;
 }
 function render() {
-  controls();
+  try {
+    renderContent();
+  } finally {
+    controls();
+  }
+}
+function renderContent() {
   if (!room) {
     landing();
     return;
   }
+  if (room.brief) return walkthrough();
   if (room.status === "lobby") {
     lobby();
     return;
@@ -263,6 +290,8 @@ socket.on("room", (r) => {
   )
     window.scrollTo(0, 0);
   room = r;
+  if (document.querySelector("#ra-awards")?.dataset.match !== r.game?.match)
+    document.querySelector("#ra-awards")?.remove();
   if (!synced) offset = r.now - Date.now();
   render();
   if (managing)
@@ -276,7 +305,7 @@ socket.on("connect", () => {
     .get("room")
     ?.toUpperCase();
   if (!session) {
-    for (const storage of [sessionStorage, localStorage]) {
+    for (const storage of [safeSession, safeLocal]) {
       try {
         const saved = JSON.parse(storage.getItem("blindxi.session"));
         if (saved?.code && saved.secret && (!invite || invite === saved.code)) {
@@ -289,11 +318,11 @@ socket.on("connect", () => {
   if (session)
     socket.emit("resume", session, (res) => {
       if (res?.ok) {
-        sessionStorage.setItem("blindxi.session", JSON.stringify(session));
+        safeSession.setItem("blindxi.session", JSON.stringify(session));
       } else {
-        sessionStorage.removeItem("blindxi.session");
-        if (localStorage.getItem("blindxi.session") === JSON.stringify(session))
-          localStorage.removeItem("blindxi.session");
+        safeSession.removeItem("blindxi.session");
+        if (safeLocal.getItem("blindxi.session") === JSON.stringify(session))
+          safeLocal.removeItem("blindxi.session");
         session = null;
         room = null;
         landing();
@@ -305,9 +334,9 @@ socket.on("disconnect", () => warn("Connection lost. Reconnecting…"));
 
 socket.on("removed", (data) => {
   room = null;
-  sessionStorage.removeItem("blindxi.session");
-  if (localStorage.getItem("blindxi.session") === JSON.stringify(session))
-    localStorage.removeItem("blindxi.session");
+  safeSession.removeItem("blindxi.session");
+  if (safeLocal.getItem("blindxi.session") === JSON.stringify(session))
+    safeLocal.removeItem("blindxi.session");
   session = null;
   history.replaceState(null, "", "/");
   landing();
@@ -385,6 +414,8 @@ function selector(host) {
   );
 }
 function back() {
+  if (room.options.mode === "auction" && room.me === room.hostId)
+    return `<button onclick="request('hub')">← Back to hub</button><button onclick="request('again',{match:'${room.game.match}'})">Play Again</button>`;
   return room.hostId === room.me
     ? `<button onclick="request('hub')">← Back to hub</button><button onclick="startNow(true)">Play Again</button>`
     : "Waiting for host";

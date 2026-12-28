@@ -159,7 +159,22 @@ function inventory(o, n, rng) {
       ),
     };
   });
-  return shuffle(groups, rng);
+  // Rejection sampling preserves the relative probabilities of legal orders.
+  shuffle(groups, rng);
+  for (
+    let i = 0;
+    i < 16 && groups.some((t, k) => t.slot === groups[k - 1]?.slot);
+    i++
+  )
+    shuffle(groups, rng);
+  const adjacent = groups.findIndex((t, k) => t.slot === groups[k - 1]?.slot);
+  if (adjacent >= 0)
+    groups.splice(
+      adjacent === 1 ? groups.length : 0,
+      0,
+      groups.splice(adjacent, 1)[0],
+    );
+  return groups;
 }
 function start(
   options,
@@ -207,6 +222,7 @@ function start(
   }
   check(sum <= o.budget);
   return {
+    scheduler: 2,
     version: 2,
     seed,
     draws,
@@ -225,7 +241,12 @@ function start(
   };
 }
 const current = (g) => g.groups[g.i];
+const duration = (g) => g.speed ?? times[g.o.pace];
 function open(g, now) {
+  if (g.nextSpeed) {
+    g.speed = g.nextSpeed;
+    delete g.nextSpeed;
+  }
   const t = current(g),
     p = lookup(g, t.lots[g.j]);
   const quality = (p.rating - (g.o.era === "Current" ? 80 : 90)) / 10;
@@ -240,7 +261,7 @@ function open(g, now) {
     Math.min(0.25, liquidity * 0.16);
   g.open = Math.round(unit * factor);
   g.start = now;
-  g.deadline = now + times[g.o.pace] + 900;
+  g.deadline = now + duration(g) + 900;
   g.phase = "play";
   g.round++;
   g.nonce = g.token + "-" + g.round;
@@ -261,8 +282,7 @@ function price(g, now) {
   return Math.max(
     floor,
     Math.ceil(
-      g.open -
-        ((g.open - floor) * Math.max(0, now - g.start)) / times[g.o.pace],
+      g.open - ((g.open - floor) * Math.max(0, now - g.start)) / duration(g),
     ),
   );
 }
@@ -424,6 +444,8 @@ function view(g) {
     replay:
       phase === "finished" && g.history
         ? {
+            actions: g.actions,
+            scheduler: g.scheduler,
             seed: g.seed,
             draws: g.draws,
             version: g.version,
@@ -446,7 +468,10 @@ function view(g) {
     unsold,
     board,
     player,
-    fall: times[g.o.pace],
+    fall: duration(g),
+    nextSpeed: g.nextSpeed,
+    revision: g.revision || 0,
+    actions: g.actions?.slice(-4),
     slot: t?.slot,
     floor: t?.floor,
     hold: t?.hold,
@@ -474,9 +499,11 @@ function validate(g, players) {
         Number.isInteger(g.open) &&
         g.open >= current(g).floor,
     );
-    if (g.phase === "play")
-      check(g.deadline === g.start + times[g.o.pace] + 900);
+    if (g.phase === "play") check(g.deadline === g.start + duration(g) + 900);
   }
+  for (const speed of [g.speed, g.nextSpeed])
+    if (speed !== undefined)
+      check(Number.isInteger(speed) && speed >= 3500 && speed <= 10500);
   if (g.version === 2) {
     check(Number.isInteger(g.seed) && g.history.length === g.round);
     g.history.forEach((e, i) =>
@@ -601,7 +628,7 @@ function practice(g, now) {
     const at =
       g.start +
       delay +
-      times[g.o.pace] * Math.max(0, (g.open - limit) / (g.open - t.floor));
+      duration(g) * Math.max(0, (g.open - limit) / (g.open - t.floor));
     if (now >= at && price(g, now) <= limit) candidates.push({ id: b.id, at });
   }
   const winner = candidates.sort((a, b) => a.at - b.at)[0];

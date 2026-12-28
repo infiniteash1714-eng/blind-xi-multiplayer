@@ -386,7 +386,7 @@
   font-size: 13px;
   flex: 1 0 96px;
 }
-.ra-presets button:first-child {
+.ra-presets button[aria-pressed="true"] {
   border-color: #ffcf58;
   color: #ffe3a2;
 }
@@ -575,3 +575,309 @@
     padding: 10px 13px;
   }
 }
+.ra-presets button {
+  min-width: 112px;
+  align-self: stretch;
+  text-align: left;
+  padding: 12px;
+  line-height: 1.35;
+}
+.ra-presets button[aria-pressed="true"],
+.ra-tools [aria-pressed="true"] {
+  background: #363223;
+  box-shadow: inset 0 0 0 1px #e5bb4e;
+}
+.ra-presets small,
+.ra-tools small,
+.ra-notice small {
+  display: block;
+  color: #bed3d5;
+  font-size: 12px;
+  margin-top: 6px;
+}
+.ra-config {
+  display: block;
+  margin-bottom: 10px;
+  color: #8be8ce;
+}
+.ra-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 85;
+  background: radial-gradient(ellipse at top, #17494b, #08131d 72%);
+  display: grid;
+  place-items: center;
+  padding: 12px 12px max(12px, env(safe-area-inset-bottom));
+  box-sizing: border-box;
+}
+.ra-dialog,
+.ra-tools > div,
+.ra-notice {
+  box-sizing: border-box;
+  border: 1px solid #356161;
+  background: #10252d;
+  color: #effffd;
+  border-radius: 20px;
+  box-shadow: 0 18px 54px #0006;
+}
+.ra-dialog {
+  width: min(100%, 540px);
+  max-height: calc(100dvh - 30px - env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: clamp(16px, 4vw, 30px);
+  overflow-wrap: anywhere;
+  outline: none;
+}
+.ra-dialog small,
+.ra-dialog footer button {
+  color: #b4ced0;
+  font-size: 12px;
+}
+.ra-dialog strong,
+.ra-phase {
+  color: #80edd1;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+}
+.ra-dialog h2 {
+  margin: 9px 0;
+  color: #ffdc78;
+  font-size: clamp(23px, 4vw, 32px);
+}
+.ra-dialog p,
+.ra-dialog aside {
+  line-height: 1.5;
+  margin: 12px 0 20px;
+}
+.ra-dialog aside,
+.ra-confirm {
+  background: #1d393f;
+  padding: 12px;
+  border-radius: 10px;
+  font-size: 15px;
+}
+.ra-confirm {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  margin-bottom: 12px;
+}
+.ra-confirm input {
+  accent-color: #71e7c3;
+  width: 21px;
+  height: 21px;
+  flex: none;
+}
+.ra-dialog button,
+.ra-tools button,
+.ra-tools input {
+  cursor: pointer;
+  border-radius: 9px;
+  min-height: 44px;
+  padding: 9px 12px;
+  font-weight: 700;
+}
+.ra-dialog button:not(.action),
+.ra-tools button:not(.action),
+.ra-tools input {
+  background: #122e36;
+  border: 1px solid #507278;
+  color: #e1f7fa;
+}
+.ra-dialog button:disabled,
+.ra-tools button:disabled {
+  opacity: 0.45;
+}
+.ra-dialog :focus-visible,
+.ra-tools :focus-visible,
+.ra-presets button:focus-visible {
+  outline: 3px solid #81f9e1;
+  outline-offset: 2px;
+}
+.ra-dialog footer,
+.ra-steps {
+  display: flex;
+  gap: 6px;
+  justify-content: space-between;
+  margin: 18px 0 0;
+}
+.ra-steps {
+  margin-bottom: 14px;
+}
+.ra-steps i {
+  height: 4px;
+  border-radius: 3px;
+  background: #34535e;
+  flex: 1;
+}
+.ra-steps i.done {
+  background: #facf55;
+}
+.ra-status {
+  margin: 12px 0;
+  font-size: 14px;
+}
+.ra-status .ra-row {
+  padding: 5px 0;
+  border-bottom: 1px solid #30525b;
+}
+.ra-status b {
+  color: #a9e5d8;
+  font-size: 13px;
+  flex: none;
+}
+.ra-launch {
+  text-align: center;
+}
+.ra-count {
+  font-size: 88px;
+  color: #8cf3cb;
+}
+.ra-phase {
+  text-align: center;
+  padding: 3px 0 8px;
+}
+.ra-tools {
+  position: relative;
+  margin-bottom: 6px;
+}
+.ra-tools summary {
+  cursor: pointer;
+  text-align: center;
+  color: #faca5c;
+  font-size: 14px;
+  padding: 9px;
+}
+.ra-tools > div {
+  padding: 14px;
+  text-align: center;
+}
+.ra-tools input {
+  width: 80px;
+  font-size: 16px;
+}
+.ra-tools form {
+  margin-top: 8px;
+}
+#ra-awards {
+  position: fixed;
+  right: 14px;
+  top: 70px;
+  width: min(310px, 28vw);
+  z-index: 55;
+  pointer-events: none;
+  overflow: hidden;
+  max-height: 70dvh;
+}
+.ra-notice {
+  padding: 10px;
+  margin-bottom: 5px;
+  max-height: 48dvh;
+  overflow: auto;
+}
+.ra-notice article {
+  display: grid;
+  border-left: 3px solid #84ebcc;
+  padding: 5px 8px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.ra-notice strong {
+  color: #84ebcc;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+.ra-notice .Penalty {
+  border-color: #ffb56a;
+}
+.ra-notice .Penalty strong {
+  color: #ffb56a;
+}
+.ra-notice .Completion {
+  border-color: #a0caff;
+}
+.ra-notice .Completion strong {
+  color: #a0caff;
+}
+@media (max-width: 900px) {
+  #ra-awards {
+    top: 0;
+    right: 0;
+    width: 100%;
+    max-height: 23dvh;
+  }
+  .ra-notice {
+    padding: 4px;
+    border-radius: 0;
+    display: flex;
+    flex-wrap: wrap;
+  }
+  .ra-notice article {
+    flex: 1 0 130px;
+    font-size: 12px;
+    padding: 3px;
+  }
+  .ra-notice small {
+    font-size: 11px;
+    margin: 1px 0;
+  }
+  .ra .ra-head {
+    padding: 5px 0;
+  }
+  .ra-phase {
+    font-size: 12px;
+    padding-bottom: 0;
+  }
+  .ra-tools summary {
+    padding: 6px;
+  }
+  .ra-dialog footer {
+    margin-top: 8px;
+  }
+  .ra-dialog footer button {
+    padding: 5px;
+  }
+}
+@media (max-height: 710px) {
+  .ra-dialog p,
+  .ra-dialog aside {
+    margin: 7px 0;
+    font-size: 14px;
+  }
+  .ra-stage .ra-art {
+    height: 82px;
+  }
+  .ra-stage .ra-art .ra-face {
+    width: 75px;
+    height: 78px;
+  }
+  .ra .ra-stage {
+    padding: 10px;
+  }
+  .ra-status .ra-row {
+    padding: 3px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ra-notice,
+  .ra-launch {
+    animation: ra-arrival 0.2s ease-out;
+  }
+  @keyframes ra-arrival {
+    from {
+      opacity: 0.3;
+      transform: translateY(-7px);
+    }
+  }
+}
+.ra-dialog>.ra-row:first-child {gap:4px;flex-wrap:wrap}
+.ra-dialog>.ra-row:first-child strong {white-space:nowrap}
+.ra-dialog>.ra-row:first-child small {font-size:11px;letter-spacing:.04em}
+#ra-awards:has(article:nth-child(3)) {pointer-events:auto;overflow:auto;overscroll-behavior:contain}
+#ra-awards .ra-notice:has(article:nth-child(3)){max-height:none}
+.lobby-v2 .ra-presets{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));gap:10px}
+.lobby-v2 .ra-presets button{display:grid;grid-template-rows:auto 1fr auto;align-items:start;justify-content:stretch;gap:5px;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
+.lobby-v2 .ra-presets button small,.lobby-v2 .ra-config {margin:0;letter-spacing:normal;text-transform:none;line-height:1.45;font-weight:500;font-size:13px}
+.lobby-v2 .ra-presets button small:last-child {color:#86dcca}

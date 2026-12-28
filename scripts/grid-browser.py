@@ -32,6 +32,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
     a.set_viewport_size(dict(width=w,height=h))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll(".criterion")].every(e=>e.scrollWidth<=e.clientWidth)'),w
    a.set_viewport_size(dict(width=390,height=844))
+   if os.getenv('GRID_SCREEN'): a.screenshot(path=os.getenv('GRID_SCREEN')+engine+'-live.png')
    a.click('text=Pause ·')
    a.get_by_role('button',name='Resume',exact=True).click()
    a.get_by_role("button",name="Resume",exact=True).wait_for(state="hidden")
@@ -83,6 +84,7 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
      p.reload()
      p.wait_for_selector('.matrix strong')
    a.wait_for_selector('.won')
+   assert "three in a row" in a.locator(".timer-pill").first.inner_text().lower()
    if os.getenv('GRID_SCREEN'): a.screenshot(path=os.getenv('GRID_SCREEN')+engine+'.png',timeout=10000)
    assert a.locator('.won').count()==3 and not errors,errors
    a.locator('.matrix button').first.click()

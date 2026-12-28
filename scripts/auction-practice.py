@@ -2,9 +2,16 @@
 from playwright.sync_api import sync_playwright
 import os,sys
 from pathlib import Path
-out=Path('audit/auction-v11-ui')
+out=Path('audit/auction-v12-ui')
 out.mkdir(exist_ok=True)
 base='http://127.0.0.1:'+os.getenv('PORT','3444')
+def approve(*people,rematch=False):
+ for p in people:
+  if not rematch:
+   for page in range(1,6):
+    p.click(f'[data-step="{page}"] #ra-next')
+  p.check('#ra-ready')
+ people[0].click('#ra-launch')
 with sync_playwright() as pw:
  b=pw.chromium.launch(**(dict(executable_path=os.environ['CHROME'],args=['--disable-gpu']) if 'CHROME' in os.environ else {}))
  errors=[]
@@ -31,7 +38,7 @@ with sync_playwright() as pw:
  setup(a)
  snap('setup',full=True)
  if '--smoke' in sys.argv:
-  a.locator('.ra-practice button').click()
+  a.locator('.ra-practice button').click();approve(a)
   a.wait_for_selector('#ra-claim')
   assert a.evaluate('room.game.board.length===3&&room.players.filter(x=>x.ai).length===2')
   assert not errors,errors
@@ -39,7 +46,7 @@ with sync_playwright() as pw:
  a.locator("label").filter(has_text="Penalty").locator('select').select_option("Disabled")
  until(a,"room.options.penalty==='Disabled'")
  a.select_option('#ai-count','1')
- a.locator('.ra-practice button').click()
+ a.locator('.ra-practice button').click();approve(a)
  a.wait_for_selector('#ra-claim:enabled');snap('live')
  # Let AI and human pass opportunities. Every empty human slot must be completed at full time.
  x,y=manager(),manager()
@@ -47,7 +54,7 @@ with sync_playwright() as pw:
  x.locator("label").filter(has_text="Drop speed").locator('select').select_option("Relaxed")
  until(x,"room.options.pace==='Relaxed'")
  y.goto(x.url);y.fill('#joinName','South');y.get_by_text('Join room →').click()
- y.click('.ready');x.click('.start-v2')
+ y.wait_for_selector('.manager-list');x.click('.start-v2');approve(x,y)
  x.wait_for_selector('#ra-claim:enabled')
  # Hold ACK and sold frame together, then release only a fresh server sync.
  x.evaluate("""() => {
@@ -90,7 +97,7 @@ with sync_playwright() as pw:
  assert a.evaluate("room.game.board.find(x=>x.id===room.me).picks.every(p=>p.kind==='Completion')")
  snap('completion',full=True);a.locator('.ra-history summary').click();snap('timeline',full=True)
  before=a.evaluate("room.game.match")
- a.on('dialog',lambda d:d.accept());a.get_by_text('Play Again').click();a.wait_for_selector('#ra-claim')
+ a.on('dialog',lambda d:d.accept());a.get_by_text('Play Again').click();approve(a,rematch=True);a.wait_for_selector('#ra-claim')
  assert a.evaluate("room.game.match")!=before and a.evaluate('room.game.board.every(b=>b.cash===1000&&!b.picks.length)')
  snap('rematch')
  assert not errors,errors

@@ -5,6 +5,10 @@ const fs = require("node:fs"),
   { io } = require("socket.io-client");
 const pause = (ms) => new Promise((r) => setTimeout(r, ms));
 if (process.env.RA_CHILD) {
+  const delay = require("node:perf_hooks").monitorEventLoopDelay({
+    resolution: 10,
+  });
+  delay.enable();
   const start = performance.now();
   const server = require("../server").io.httpServer;
   server.once("listening", () =>
@@ -15,6 +19,7 @@ if (process.env.RA_CHILD) {
   );
   process.on("message", () =>
     process.send({
+      delay: [50, 95, 99].map((q) => delay.percentile(q) / 1e6),
       rss: process.memoryUsage().rss,
       peakKB: process.resourceUsage().maxRSS,
       cpu: process.cpuUsage(),
@@ -27,7 +32,9 @@ if (process.env.RA_CHILD) {
   });
 async function main() {
   const all = [];
-  for (const size of [6, 100, 250, 400]) {
+  for (const size of process.argv.length > 2
+    ? process.argv.slice(2).map(Number)
+    : [100, 250, 400]) {
     const dir = fs.mkdtempSync(require("node:os").tmpdir() + "/auction-");
     const child = fork(__filename, [], {
       env: { ...process.env, RA_CHILD: "yes", DATA_DIR: dir, PORT: "0" },
@@ -74,8 +81,8 @@ async function main() {
       };
       await Promise.all(Array.from({ length: size }, enter));
       for (let i = 0; i < size; i += 6) rooms.push(peers.slice(i, i + 6));
-      await Promise.all(
-        rooms.map(async (group) => {
+      for(let first=0;first<rooms.length;first+=6)await Promise.all(
+        rooms.slice(first,first+6).map(async (group) => {
           const host = group[0];
           const session = async (p, event, d) => {
             const { ok, code, secret } = await p.send(event, d);
@@ -95,18 +102,60 @@ async function main() {
           );
         }),
       );
+      const wait = async (test) => {
+        const at = Date.now();
+        while (!test()) {
+          if (Date.now() - at > 45000)
+            throw Error("State timeout " + size + " " + test);
+          await pause(10);
+        }
+      };
+      const ok = async (p, e, d) => {
+        const result = await p.send(e, d);
+        assert(result.ok, e + " " + result.error);
+      };
+      console.error(size,"joined")
       const before = await metrics(),
         begin = Date.now();
+      const together = (fn) => Promise.all(rooms.map(fn));
+      const review = (p, d) =>
+        ok(p, "auctionReview", { id: p.r.brief.id, ...d });
+      await together(async ([h]) => {
+        await ok(h, "auctionPreset", { preset: "Rapid" });
+        await ok(h, "start");
+      });
+      await wait(() => peers.every((p) => p.r.brief));
+      for (let page = 2; page <= 6; page++)
+        await Promise.all(
+          peers.map((p) => review(p, { action: "page", page })),
+        );
       await Promise.all(
-        rooms.map(async ([p]) => {
-          assert((await p.send("start", { override: true })).ok);
-        }),
+        peers.map((p) => review(p, { action: "ready", value: true })),
       );
-      while (peers.some((p) => !p.play)) {
-        if (Date.now() - begin > 15000) throw Error("Opening timed out");
-        await pause(5);
-      }
-      const start = Date.now();
+      const ready = Date.now() - begin;
+      await together(([h]) => review(h, { action: "launch" }));
+      await wait(() => peers.every((p) => p.play));
+      const control = async (h, action, ms) => {
+        const g = h.r.game;
+        await ok(h, "auctionControl", {
+          match: g.match,
+          nonce: g.nonce,
+          revision: g.revision,
+          action,
+          ms,
+        });
+        await wait(() => h.r.game.revision > g.revision);
+      };
+      await together(async (group) => {
+        const h = group[0];
+        await control(h, "pause");
+        await control(h, "pace", 4000);
+        await control(h, "resume");
+        await wait(() => group.every((p) => p.r.game.revision === 3));
+        assert.equal(new Set(group.map((p) => p.r.game.deadline)).size, 1);
+      });
+      console.error(size,"controls applied")
+      const burst = Date.now();
       await Promise.all(
         peers.map(async (p) => {
           p.accepted = (
@@ -115,62 +164,88 @@ async function main() {
               nonce: p.r.game.nonce,
             })
           ).ok;
-          p.ack = Date.now() - start;
+          p.ack = Date.now() - burst;
         }),
       );
-      await pause(120);
-      const after = await metrics();
-      for (const group of rooms) {
+      await wait(() => peers.every((p) => p.sold));
+      const resume = [];
+      await together(async (group) => {
+        const h = group[0];
         assert.equal(group.filter((p) => p.accepted).length, 1);
         assert.equal(new Set(group.map((p) => p.r.game.sale?.owner)).size, 1);
-        for (const p of group) {
-          assert(p.sold);
-          assert.equal(p.r.game.board.flatMap((x) => x.picks).length, 1);
+        const t = Date.now();
+        h.s.disconnect();
+        h.s.connect();
+        await once(h.s, "connect");
+        await ok(h, "resume");
+        resume.push(Date.now() - t);
+        reconnected++;
+      });
+      // Drive subsequent lots from public state only, including the scheduled speed.
+      await together(async (group) => {
+        const h = group[0];
+        while (h.r.status !== "finished") {
+          await wait(
+            () => h.r.status === "finished" || h.r.game.phase === "play",
+          );
+          if (h.r.status === "finished") break;
+          const g = h.r.game;
+          if (g.round > 1) assert.equal(g.fall, 4000);
+          for (const p of group) {
+            if (h.r.game.nonce !== g.nonce || h.r.game.phase !== "play") break;
+            if (g.board.find((b) => b.id === p.r.me).filled) continue;
+            if (
+              (await p.send("claim", { player: g.player.id, nonce: g.nonce }))
+                .ok
+            )
+              break;
+          }
+          await pause(250);
         }
-      }
-      const samples = peers.map((p) => [
-        p.ack,
-        p.sold - start,
-        p.play - begin - 2500,
-      ]);
-      await Promise.all(
-        rooms.map(async ([p]) => {
-          p.s.disconnect();
-          p.s.connect();
-          await once(p.s, "connect");
-          if ((await p.send("resume")).ok) reconnected++;
-        }),
-      );
-      assert.equal(reconnected, rooms.length);
-      assert.equal(errors + leaks, 0);
-      const p95 = samples[0].map(
-        (_, i) =>
-          samples.map((a) => a[i]).sort((a, b) => a - b)[
-            Math.ceil(size * 0.95) - 1
-          ],
-      );
-      console.error(size, p95, reconnected);
-      const p99 = samples[0].map(
-        (_, i) =>
-          samples.map((s) => s[i]).sort((a, b) => a - b)[
-            Math.ceil(size * 0.99) - 1
-          ],
-      );
-      all.push({
-        p99,
-        writes,
+        await wait(() => group.every((p) => p.r.status === "finished"));
+        const picks = h.r.game.board.flatMap((b) => b.picks);
+        assert.equal(new Set(picks.map((x) => x.id)).size, 5 * group.length);
+        assert.equal(
+          new Set(group.map((p) => JSON.stringify(p.r.game.board))).size,
+          1,
+        );
+        assert(
+          h.r.game.board.every(
+            (b) =>
+              b.cash >= 0 && new Set(b.picks.map((x) => x.index)).size === 5,
+          ),
+        );
+        await ok(h, "again", { match: h.r.game.match });
+        await wait(() =>
+          group.every((p) => p.r.brief?.again && !p.r.brief.ready.length),
+        );
+      });
+      const after = await metrics();
+      const distribution = (a) =>
+        [50, 95, 99].map(
+          (q) =>
+            a.slice().sort((a, b) => a - b)[
+              Math.ceil((q * a.length) / 100) - 1
+            ],
+        );
+      const result = {
         size,
         rooms: rooms.length,
-        boot,
+        ready,
+        elapsed: Date.now() - begin,
+        ack: distribution(peers.map((p) => p.ack)),
+        broadcast: distribution(peers.map((p) => p.sold - burst)),
+        resume: distribution(resume),
+        writes: distribution(writes),
+        before,
+        after,
         errors,
         leaks,
         reconnected,
-        before,
-        after,
-        elapsed: Date.now() - begin,
-        p95,
-        samples,
-      });
+      };
+      assert.equal(errors + leaks, 0);
+      console.error(JSON.stringify(result));
+      all.push(result);
     } finally {
       for (const p of peers) p.s.disconnect();
       child.kill();
