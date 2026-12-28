@@ -107,6 +107,11 @@ function advance(g, now) {
     g.board.every((p) => p.solved) ||
     (now >= g.deadline && g.tier === 5)
   ) {
+    (g.recap ??= []).push({
+      round: g.round,
+      name: g.player.name,
+      solved: g.board.filter((p) => p.solved).length,
+    });
     g.phase = "reveal";
     g.deadline = now + 5000;
   } else if (now >= g.deadline) {
@@ -141,6 +146,9 @@ function view(g, id) {
     nonce,
     tier,
     clues,
+    recap: (g.recap || [])
+      .filter((x) => x.round < round || (x.round === round && phase !== "play"))
+      .map(({ round, name, solved }) => ({ round, name, solved })),
     locked: !!me.solved || me.attempt === tier,
     board: g.board
       .map(({ attempt, ...x }) => x)

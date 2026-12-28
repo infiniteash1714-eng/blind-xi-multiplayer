@@ -168,6 +168,17 @@ function validate(r) {
         new Set(g.used).size === g.round &&
         g.used.at(-1) === g.player.normalizedName,
     );
+    if (g.recap !== undefined) {
+      const limit = g.round - Number(g.phase === "play");
+      assert(Array.isArray(g.recap) && g.recap.length <= limit);
+      for (const [i, x] of g.recap.entries()) {
+        assert(x.round === limit - g.recap.length + i + 1 && int(x.solved, 6));
+        assert(
+          typeof x.name === "string" &&
+            require("./players").normalize(x.name) === g.used[x.round - 1],
+        );
+      }
+    }
     assert(
       require("./games/whoAmI")
         .pool(o.min)
