@@ -34,7 +34,7 @@ The offline importer validates headers and identifiers and replaces data/players
 
 ## Render and reconnects
 
-Serve the entire public directory including match.js and match.css. render.yaml runs npm install and npm start with /health. Use one server instance. Rooms are stored in DATA_DIR/rooms.json (default data/rooms.json). Keep this file private outside public/. A persistent volume is required for reliable recovery across redeploys. Each tab retains its own matching session. Local storage remembers the last room as a fallback. Two tabs sharing a manager compete for the same single action. Refresh on the same browser to resume. Timers continue during disconnections. An expired window advances on the next server tick.
+Serve the entire public directory including match.js and match.css. render.yaml runs `npm ci --omit=dev` and `npm start` with /health. Use one server instance. Rooms are stored in DATA_DIR/rooms.json (default data/rooms.json). Keep this file private outside public/. A persistent volume is required for reliable recovery across redeploys. Each tab retains its own matching session. Local storage remembers the last room as a fallback. Two tabs sharing a manager compete for the same single action. Refresh on the same browser to resume. Timers continue during disconnections. An expired window advances on the next server tick.
 
 ## Pre-production audit
 
@@ -62,7 +62,7 @@ Higher / Lower accuracy counts expired rounds as misses. A correct answer increa
 
 ## Storage and operations
 
-The JSON adapter in storage.js saves a private temporary file then renames it over the snapshot. Same-turn publishes share a snapshot. Mutation success follows atomic replacement. This covers a process restart with intact storage, without guaranteeing survival of a power loss or disk replacement. A failed write stops play and returns HTTP 503 on /health. Restore disk access, verify the snapshot and restart. One process owns the store. A complete temporary snapshot is recoverable when the main file is absent. Unreadable JSON stops startup. Individual malformed rooms are excluded and copied into a private rooms.json.rejected-* file. Treat those files as credentials and remove them after recovery. Preserve both files privately, restore a verified backup and restart. Never put room snapshots in source control or expose them under public. The current adapter uses synchronous full snapshots. It is intended for small private rooms. There is no managed database provisioned.
+The JSON adapter in storage.js syncs a private temporary file, renames it over the snapshot and syncs its Linux directory. Same-turn publishes share a snapshot. Mutation success follows atomic replacement. This covers a process restart with intact storage, without guaranteeing survival of a power loss or disk replacement. A failed write stops play and returns HTTP 503 on /health. Restore disk access, verify the snapshot and restart. One process owns the store. A complete temporary snapshot is recoverable when the main file is absent. Unreadable JSON stops startup. Individual malformed rooms are excluded and copied into a private rooms.json.rejected-* file. Treat those files as credentials and remove them after recovery. Preserve both files privately, restore a verified backup and restart. Never put room snapshots in source control or expose them under public. The current adapter uses synchronous full snapshots. It is intended for small private rooms. There is no managed database provisioned.
 
 For durable hosting, first mount persistent storage at DATA_DIR or replace the adapter with a PostgreSQL repository. For PostgreSQL, drain games and back up the JSON privately. Use one row per code with a version, JSONB state and expiry timestamp. Import and validate each room, protect bearer secrets at rest, and make event handlers await transactions before acknowledgement. Serialize writes per room and use version checks. Rehearse restart, pause recovery, expiry and rollback on an isolated instance. Keep a single clock owner until distributed locking and broadcast routing have been tested. Switch only during a maintenance window. Retain the backup for rollback.
 
@@ -91,3 +91,9 @@ After rebuilding the career extract, run `python scripts/grid-evidence.py PATH_T
 ## Reverse Auction v1.4 ratings review
 
 New games use the offline v3 ratings. Existing rooms use their saved versions. See the [methodology, limitations and reproduction commands](audit/v14/ratings-methodology.md), [20 position reviews](audit/v14/ratings-position-review.md) and [anomaly register](audit/v14/ratings-anomalies.md). Run `npm run ratings:check` for offline verification. Python is only needed for the rating tools.
+
+## Phase 3 integration
+
+See the [release evidence](audit/phase3/FINAL_REPORT.md), [portrait credits and validation](audit/phase3/portrait-licensing.md) and [migration checklist](audit/phase3/deployment-checklist.md). Ship the portrait pack, manifest and routes together. Photo credits are available at /photo-credits. Use `python3 scripts/ratings/phase3.py` for the independent cross-check and `python3 scripts/phase3-photos.py` with Pillow for offline image checks.
+
+The free blueprint has no durable volume. For a provisioned single-writer disk, set DATA_DIR to its absolute path and REQUIRE_ROOM_VOLUME=1 after installing the .rumble-volume marker on the disk. Never place room data under public. Read the [recovery instructions](audit/phase3/persistence-recovery.md) before a cutover.
