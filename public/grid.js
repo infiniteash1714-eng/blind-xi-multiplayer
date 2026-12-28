@@ -154,7 +154,7 @@ function gridArena() {
       room.players.some((p) => p.id === id && p.online),
     );
   document.querySelector("#app").innerHTML = `<main class="gridgame">
- <div class="gridrow"><b>04 / FOOTY TIC-TAC-TOE</b> ${esc(room.code)} ${host ? '<button onclick="endRoom()">End room</button>' : ""}</div>
+ <div class="gridrow"><b>04 / FOOTY TIC-TAC-TOE</b> <span class="grid-code" aria-label="Room code">${esc(room.code)}</span> ${host ? '<button onclick="endRoom()">End room</button>' : ""}</div>
  <div class="gridmeta">${esc(room.options.format || "Classic")} · ${esc(room.options.difficulty)} ${
    s
      ? " · Board " +

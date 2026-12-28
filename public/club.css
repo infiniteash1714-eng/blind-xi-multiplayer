@@ -1636,3 +1636,14 @@ body :is(button, summary, input, select, a):focus-visible {
     width: 52px;
   }
 }
+.gridgame .grid-code {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 430px) {
+  .gridgame .gridrow b {
+    font-size: 19px;
+    text-wrap: balance;
+  }
+}
