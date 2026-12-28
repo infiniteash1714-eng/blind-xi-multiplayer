@@ -30,7 +30,7 @@ function auctionGuide(o) {
         " in a " +
         n +
         "-seat room). Miss out and a " +
-        (hard ? "lower-tier" : "closer-rated") +
+        (hard ? "typically lower-rated" : "typically closer-rated") +
         " player joins at the floor as a penalty.") +
     " Future floors stay reserved. First valid claim received by the server wins. Network delay counts. Highest balanced score wins.</section>"
   );
