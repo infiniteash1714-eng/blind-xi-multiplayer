@@ -76,8 +76,12 @@ function walkthrough() {
       : null,
     scroll = prior?.scrollTop || 0;
   const same = prior?.dataset.step === String(page);
-  const dashboard = `<div class="ra-status"><strong role="status">${waiting ? "Waiting for " + waiting + " of " + room.players.length + " managers to finish reading." : "Everyone is ready"} · ${room.players.length - waiting}/${room.players.length}</strong>
- ${join(room.players, (p) => `<div class="ra-row"><span>${esc(p.name)}${p.id === room.me ? " · You" : ""}</span><b>${!p.online ? "Disconnected" : b.ready.includes(p.id) ? "✓ Ready" : "Reading"}</b>${host && !p.online ? `<button onclick="kickManager('${p.id}')">Remove</button>` : ""}</div>`)}
+  const absent = room.players.filter(p=>!p.online).length;
+  const reason = absent ? "Waiting for reconnection. The host can remove offline managers." :
+    waiting ? "Everyone must finish step 6 and mark ready." :
+    host ? "All ready. Start the auction when you are ready." : "All ready. Waiting for the host to start.";
+  const dashboard = `<div class="ra-status" id="ra-progress"><strong role="status">${room.players.length - waiting}/${room.players.length} ready · ${reason}</strong>
+ ${join(room.players, (p) => `<div class="ra-row"><span>${esc(p.name)}${p.id === room.me ? " · You" : ""}</span><b>${!p.online ? "Disconnected" : b.ready.includes(p.id) ? "✓ Ready" : b.progress?.[p.id]===6 ? "Confirm readiness" : "Reading · "+(b.progress?.[p.id]||1)+"/6"}</b>${host && !p.online ? `<button onclick="kickManager('${p.id}')">Remove</button>` : ""}</div>`)}
  ${b.bots ? `<small>+ ${b.bots} AI · automatically ready</small>` : ""}</div>`;
   document.querySelector("#app").innerHTML =
     `<div class="ra-veil"><section class="ra-dialog" data-step="${page}" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="ra-title">
@@ -86,22 +90,23 @@ function walkthrough() {
    b.launch
      ? `<div class="ra-launch"><h2 id="ra-title">Auction starts in</h2><b class="ra-count" role="timer"></b><p>${config}</p></div>`
      : `
- <div class="ra-steps">${steps.map((_, i) => `<i class="${i < page ? "done" : ""}"></i>`).join("")}</div>
+ <div class="ra-steps" role="progressbar" aria-label="Tutorial step" aria-valuemin="1" aria-valuemax="6" aria-valuenow="${page}">${steps.map((_, i) => `<i class="${i < page ? "done" : ""}"></i>`).join("")}</div>
  <small>${b.again && page === 6 ? "REMATCH · QUICK REMINDER" : "STEP " + page + " / 6"}</small><h2 id="ra-title">${title}</h2><p>${body}</p>${tip ? `<aside>${tip}</aside>` : ""}
- ${page === 6 || host ? dashboard : ""}
+ ${dashboard}
  ${
    watch
      ? ""
      : page === 6
        ? `<label class="ra-confirm"><input id="ra-ready" type="checkbox" ${checked ? "checked" : ""} onchange="review('ready',{value:this.checked})">I've read the rules and I'm ready.</label>
- <div class="ra-row"><button id="ra-back" onclick="review('page',{page:1})">Review rules</button>${host ? `<button id="ra-launch" class="action" ${waiting ? "disabled" : ""} onclick="review('launch')">Start Auction</button>` : ""}</div>`
+ <div class="ra-row"><button id="ra-back" onclick="review('page',{page:1})">Review rules</button>${host ? `<button id="ra-launch" aria-describedby="ra-progress" class="action" ${waiting ? "disabled" : ""} onclick="review('launch')">Start Auction</button>` : ""}</div>`
        : `<div class="ra-row">${page > 1 ? `<button id="ra-back" onclick="review('page',{page:${page - 1}})">Back</button>` : "<span></span>"}<button id="ra-next" class="action" onclick="review('page',{page:${page + 1}})">Next →</button></div>`
  }
  ${host ? `<footer><button onclick="review('edit')">Edit settings · reset ready</button><button onclick="endRoom()">End room</button></footer>` : ""}`
  }</section></div>`;
   const dialog = document.querySelector(".ra-dialog");
-  (document.getElementById(focus) || dialog).focus({ preventScroll: true });
-  if (same) dialog.scrollTop = scroll;
+  const target = same && focus && document.getElementById(focus);
+  (target && !target.disabled ? target : dialog).focus({ preventScroll: true });
+  dialog.scrollTop = same ? scroll : 0;
   dialog.onkeydown = (e) => {
     if (e.key !== "Tab") return;
     const items = Array.from(dialog.querySelectorAll("button:enabled,input"));

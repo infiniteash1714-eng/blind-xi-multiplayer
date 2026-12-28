@@ -96,6 +96,7 @@ function snapshot(r, p) {
     id: b.id,
     again: b.again,
     page: b.page[p.id],
+    progress: { ...b.page },
     launch: b.launch,
     ready: Object.keys(b.ready),
     bots: b.bots.length,

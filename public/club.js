@@ -32,7 +32,7 @@ const playbook = {
   ],
 };
 const crests = {
-  xi: '<path d="M9 19 23 10q9 10 18 0l14 9-7 12-6-3v25H22V28l-6 3Z"/><path d="m28 29 3-2v14m5-12 3-2v14"/>',
+  xi: '<path d="M9 19 23 10q9 10 18 0l14 9-7 12-6-3v25H22V28l-6 3Z"/><path d="M26 29l3-2v14m3-12 3-2v14"/>',
   higher: '<path d="M19 51V11L7 24m12-13 12 13m14-13v40L33 38m12 13 12-13"/>',
   who: '<path d="M11 27V11h16m10 0h16v16M11 37v16h16m10 0h16V37M24 26c1-13 21-8 15 2-3 4-7 3-7 10m0 6v1"/>',
   ttt: '<path d="M23 7v50M41 7v50M7 23h50M7 41h50M9 9l9 9m0-9-9 9m36 27 10 10m0-10L45 55"/><circle cx="32" cy="32" r="5"/><circle cx="50" cy="14" r="5"/>',
