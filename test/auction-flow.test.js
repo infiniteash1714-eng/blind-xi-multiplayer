@@ -144,3 +144,17 @@ test('Speed and claim ordering, replay actions and unique award projection',()=>
  assert.equal(replay.events[0].sale.cost,before)
  }
 })
+test("guest progress is a copy, and changing settings invalidates the entire tutorial", () => {
+  const r=room(), id=r.brief.id;
+  assert(!flow.act(r, people[1], {id,action:"page",page:2}, 1));
+  const view=flow.snapshot(r, people[0]);
+  assert.deepEqual(view.progress,{p0:1,p1:2,p2:1});
+  view.progress.p1=6;
+  assert.equal(r.brief.page.p1,2);
+  assert(flow.act(r,people[1],{id,action:"ready",value:true},2));
+  assert(flow.act(r,people[1],{id,action:"launch"},3));
+  flow.reset(r);
+  assert.notEqual(r.brief.id,id);
+  assert.equal(r.brief.page.p1,1);
+  assert(flow.act(r,people[1],{id,action:"page",page:2},4));
+});

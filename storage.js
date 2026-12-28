@@ -38,6 +38,13 @@ function jsonStore(dir, { requireVolume = false } = {}) {
     }
     if (!data || typeof data !== "object" || Array.isArray(data))
       throw Error("Invalid room snapshot");
+    // During rollback a valid future auction must never be treated as a
+    // corrupt room. Fail before quarantine, temp promotion or any save.
+    for (const r of Object.values(data)) {
+      if (r?.options?.mode === "auction" &&
+          Number.isInteger(r.game?.version) && r.game.version > 4)
+        throw Error("Newer auction registry required. Keep this snapshot intact.");
+    }
     const rejected = Object.create(null);
     for (const [code, r] of Object.entries(data)) {
       try {

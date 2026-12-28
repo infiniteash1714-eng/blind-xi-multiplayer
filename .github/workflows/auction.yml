@@ -30,6 +30,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Reproduce the v4 registry and all validation rows
+        run: |
+          python scripts/phase4/build.py
+          python scripts/phase4/review.py
+          git diff --exit-code -- data/auctionRatingsV4.json audit/phase4
       - run: |
           python -m pip install playwright
           python -m playwright install --with-deps chromium firefox webkit
