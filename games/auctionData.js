@@ -198,12 +198,12 @@ const eligible = (p, s) =>
 // Keep the original objects for rooms saved under the first two rulesets.
 // Only the compact versioned artifact is needed at runtime.
 const grades = require("../data/auctionRatingsV3.json");
-const poolsByEra = {};
+const archiveV3 = {};
 for (const [era, archived] of Object.entries(archiveV2)) {
   const rows = grades[era];
   if (Object.keys(rows).length !== archived.length)
     throw Error("Incomplete v3 auction registry");
-  poolsByEra[era] = archived.map((old) => {
+  archiveV3[era] = archived.map((old) => {
     const [rating, confidence, tier, pos, secondary] = rows[old.id] || [];
     if (
       !Number.isInteger(rating) ||
@@ -232,13 +232,80 @@ for (const [era, archived] of Object.entries(archiveV2)) {
     };
   });
 }
+// V4 is append-only. IDs of new players use a stable source namespace because
+// stripped names collide (for example the keeper Ederson and midfielder Éderson).
+const portraits = require("../data/portrait-routes.json");
+function newPhoto(ref) {
+  if (!ref) return;
+  const [kind, key] = ref.split(":");
+  if (kind === "grid") {
+    const url = require("./gridPhotos").thumbnail(key);
+    if (url) return { ...require("../data/player-images.json")[key], url };
+    return;
+  }
+  const url = portraits.keys.grid[key];
+  const [, author, license, link, source] = portraits.credits[url];
+  return { url, author, license, link, source };
+}
+const poolsByEra = {};
+for (const [era, pool] of Object.entries(archiveV3)) {
+  const byId = new Map(pool.map((p) => [p.id, p]));
+  const rows = require("../data/auctionRatingsV4.json")[era];
+  if (pool.some((p) => !Object.hasOwn(rows, p.id)))
+    throw Error("Incomplete v4 registry");
+  poolsByEra[era] = Object.entries(rows).map(
+    ([id, [rating, confidence, tier, pos, secondary, addition]]) => {
+      let bio = byId.get(id);
+      if (addition) {
+        if (bio || era !== "Current" || !/^tm-[0-9]+$/.test(id))
+          throw Error("Invalid addition");
+        const [name, nation, club, league, ref] = addition;
+        bio = {
+          id,
+          name,
+          nation,
+          club,
+          league,
+          aliases: [],
+          era: "2026/27",
+          photo: newPhoto(ref),
+        };
+      }
+      if (
+        !bio?.name ||
+        !bio.nation ||
+        !bio.club ||
+        !roles.includes(pos) ||
+        !secondary.every((s) => s !== pos && roles.includes(s)) ||
+        !Number.isInteger(rating) ||
+        rating < 1 ||
+        rating > 99 ||
+        !tier ||
+        !["limited", "medium", "high"].includes(confidence)
+      )
+        throw Error("Invalid v4 profile " + id);
+      return {
+        ...bio,
+        version: 4,
+        rating,
+        confidence,
+        tier,
+        pos,
+        secondary,
+        source:
+          era === "Current" ? "Ability and performance v4" : "Peak evidence v4",
+      };
+    },
+  );
+}
 module.exports = {
+  poolsByEra,
   legacy,
   archiveV2,
   roles,
   quick,
   eligible,
   group,
-  poolsByEra,
+  archiveV3,
   key,
 };

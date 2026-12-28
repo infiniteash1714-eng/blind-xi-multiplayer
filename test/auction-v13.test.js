@@ -16,7 +16,7 @@ test("frozen registry and 100k reach including reserves", () => {
   require("../scripts/auction-register");
   const report = require("../audit/v13/after.json");
   for (const [era, pool] of Object.entries(
-    require("../games/auctionData").poolsByEra,
+    require("../games/auctionData").archiveV2,
   )) {
     assert.equal(report[era].reach, pool.length);
   }
