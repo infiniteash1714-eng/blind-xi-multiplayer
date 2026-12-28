@@ -166,11 +166,11 @@ for (const role of new Set(roles)) {
   }
 }
 const legacy = { Current: current, "All-Time": peak.slice(0, 132) };
-const poolsByEra = {
+const archiveV2 = {
   Current: require("./season")(current, profile),
   "All-Time": peak,
 };
-for (const pool of Object.values(poolsByEra))
+for (const pool of Object.values(archiveV2))
   for (const p of pool) {
     p.version = 2;
     const peers = pool.filter((x) => x.pos === p.pos);
@@ -188,11 +188,57 @@ for (const pool of Object.values(poolsByEra))
                 ? "Rotation"
                 : "Fallback";
   }
-for (const pool of Object.values(poolsByEra))
+for (const pool of Object.values(archiveV2))
   if (new Set(pool.map((p) => p.id)).size !== pool.length)
     throw Error("Duplicate footballer");
 const eligible = (p, s) =>
   [p.pos, ...p.secondary].some(
     (x) => x === s || group(x) === s || (s === "FLEX" && x !== "GK"),
   );
-module.exports = { legacy, roles, quick, eligible, group, poolsByEra, key };
+// Keep the original objects for rooms saved under the first two rulesets.
+// Only the compact versioned artifact is needed at runtime.
+const grades = require("../data/auctionRatingsV3.json");
+const poolsByEra = {};
+for (const [era, archived] of Object.entries(archiveV2)) {
+  const rows = grades[era];
+  if (Object.keys(rows).length !== archived.length)
+    throw Error("Incomplete v3 auction registry");
+  poolsByEra[era] = archived.map((old) => {
+    const [rating, confidence, tier, pos, secondary] = rows[old.id] || [];
+    if (
+      !Number.isInteger(rating) ||
+      rating < (era === "Current" ? 67 : 77) ||
+      rating > (era === "Current" ? 97 : 99) ||
+      !["limited", "medium", "high"].includes(confidence) ||
+      !roles.includes(pos) ||
+      !Array.isArray(secondary) ||
+      !secondary.every((s) => roles.includes(s) && s !== pos) ||
+      !tier
+    )
+      throw Error("Invalid v3 auction profile: " + old.id);
+    const { prior, weight, form, ...bio } = old;
+    return {
+      ...bio,
+      pos,
+      secondary,
+      rating,
+      confidence,
+      tier,
+      version: 3,
+      source:
+        era === "Current"
+          ? "League history + " + old.source
+          : "Peak evidence v3",
+    };
+  });
+}
+module.exports = {
+  legacy,
+  archiveV2,
+  roles,
+  quick,
+  eligible,
+  group,
+  poolsByEra,
+  key,
+};

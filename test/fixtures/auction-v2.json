@@ -1,0 +1,381 @@
+{
+  "scheduler": 3,
+  "recent": [],
+  "version": 2,
+  "seed": 4331,
+  "draws": 1,
+  "history": [
+    {
+      "lot": 1,
+      "slot": "GK",
+      "id": "nick-pope",
+      "open": 443,
+      "start": 2500,
+      "closed": 9900,
+      "sale": null,
+      "awards": [
+        {
+          "id": "martin-dubravka",
+          "lot": 1,
+          "index": 0,
+          "slot": "GK",
+          "cost": 76,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 78,
+          "owner": "a"
+        },
+        {
+          "id": "giorgi-mamardashvili",
+          "lot": 1,
+          "index": 0,
+          "slot": "GK",
+          "cost": 76,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 76,
+          "owner": "b"
+        }
+      ]
+    },
+    {
+      "lot": 2,
+      "slot": "DEF",
+      "id": "willian-pacho",
+      "open": 445,
+      "start": 12600,
+      "closed": 20000,
+      "sale": null,
+      "awards": [
+        {
+          "id": "vitalii-mykolenko",
+          "lot": 2,
+          "index": 1,
+          "slot": "DEF",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 78,
+          "owner": "b"
+        },
+        {
+          "id": "timothy-castagne",
+          "lot": 2,
+          "index": 1,
+          "slot": "DEF",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 78,
+          "owner": "a"
+        }
+      ]
+    },
+    {
+      "lot": 3,
+      "slot": "ATT",
+      "id": "serhou-guirassy",
+      "open": 466,
+      "start": 22700,
+      "closed": 30100,
+      "sale": null,
+      "awards": [
+        {
+          "id": "dwight-mcneil",
+          "lot": 3,
+          "index": 3,
+          "slot": "ATT",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 75,
+          "owner": "b"
+        },
+        {
+          "id": "abdul-fatawu",
+          "lot": 3,
+          "index": 3,
+          "slot": "ATT",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 77,
+          "owner": "a"
+        }
+      ]
+    },
+    {
+      "lot": 4,
+      "slot": "MID",
+      "id": "pedri",
+      "open": 509,
+      "start": 32800,
+      "closed": 40200,
+      "sale": null,
+      "awards": [
+        {
+          "id": "romeo-lavia",
+          "lot": 4,
+          "index": 2,
+          "slot": "MID",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 81,
+          "owner": "b"
+        },
+        {
+          "id": "youri-tielemans",
+          "lot": 4,
+          "index": 2,
+          "slot": "MID",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 83,
+          "owner": "a"
+        }
+      ]
+    },
+    {
+      "lot": 5,
+      "slot": "FLEX",
+      "id": "jamal-musiala",
+      "open": 495,
+      "start": 42900,
+      "closed": 50300,
+      "sale": null,
+      "awards": [
+        {
+          "id": "milos-kerkez",
+          "lot": 5,
+          "index": 4,
+          "slot": "FLEX",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 81,
+          "owner": "a"
+        },
+        {
+          "id": "morgan-rogers",
+          "lot": 5,
+          "index": 4,
+          "slot": "FLEX",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 80,
+          "owner": "b"
+        }
+      ],
+      "completion": []
+    }
+  ],
+  "token": "archived",
+  "o": {
+    "era": "Current",
+    "budget": 1000,
+    "squadFormat": "Quick 5",
+    "pace": "Normal",
+    "penalty": "Enabled",
+    "style": "Competitive"
+  },
+  "groups": [
+    {
+      "index": 0,
+      "slot": "GK",
+      "floor": 76,
+      "depth": 26,
+      "lots": ["nick-pope"],
+      "reserve": ["martin-dubravka", "giorgi-mamardashvili"],
+      "gap": 7,
+      "target": 7,
+      "order": [0, 1],
+      "hold": 336
+    },
+    {
+      "index": 1,
+      "slot": "DEF",
+      "floor": 84,
+      "depth": 62,
+      "lots": ["willian-pacho"],
+      "reserve": ["timothy-castagne", "vitalii-mykolenko"],
+      "gap": 7,
+      "target": 7,
+      "order": [1, 0],
+      "hold": 252
+    },
+    {
+      "index": 3,
+      "slot": "ATT",
+      "floor": 84,
+      "depth": 53,
+      "lots": ["serhou-guirassy"],
+      "reserve": ["abdul-fatawu", "dwight-mcneil"],
+      "gap": 9,
+      "target": 7,
+      "order": [1, 0],
+      "hold": 168
+    },
+    {
+      "index": 2,
+      "slot": "MID",
+      "floor": 84,
+      "depth": 48,
+      "lots": ["pedri"],
+      "reserve": ["youri-tielemans", "romeo-lavia"],
+      "gap": 6,
+      "target": 7,
+      "order": [1, 0],
+      "hold": 84
+    },
+    {
+      "index": 4,
+      "slot": "FLEX",
+      "floor": 84,
+      "depth": 80,
+      "lots": ["jamal-musiala"],
+      "reserve": ["milos-kerkez", "morgan-rogers"],
+      "gap": 7,
+      "target": 7,
+      "order": [0, 1],
+      "hold": 0
+    }
+  ],
+  "board": [
+    {
+      "id": "a",
+      "cash": 588,
+      "picks": [
+        {
+          "id": "martin-dubravka",
+          "lot": 1,
+          "index": 0,
+          "slot": "GK",
+          "cost": 76,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 78,
+          "owner": "a"
+        },
+        {
+          "id": "timothy-castagne",
+          "lot": 2,
+          "index": 1,
+          "slot": "DEF",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 78,
+          "owner": "a"
+        },
+        {
+          "id": "abdul-fatawu",
+          "lot": 3,
+          "index": 3,
+          "slot": "ATT",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 77,
+          "owner": "a"
+        },
+        {
+          "id": "youri-tielemans",
+          "lot": 4,
+          "index": 2,
+          "slot": "MID",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 83,
+          "owner": "a"
+        },
+        {
+          "id": "milos-kerkez",
+          "lot": 5,
+          "index": 4,
+          "slot": "FLEX",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 81,
+          "owner": "a"
+        }
+      ]
+    },
+    {
+      "id": "b",
+      "cash": 588,
+      "picks": [
+        {
+          "id": "giorgi-mamardashvili",
+          "lot": 1,
+          "index": 0,
+          "slot": "GK",
+          "cost": 76,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 76,
+          "owner": "b"
+        },
+        {
+          "id": "vitalii-mykolenko",
+          "lot": 2,
+          "index": 1,
+          "slot": "DEF",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 78,
+          "owner": "b"
+        },
+        {
+          "id": "dwight-mcneil",
+          "lot": 3,
+          "index": 3,
+          "slot": "ATT",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 75,
+          "owner": "b"
+        },
+        {
+          "id": "romeo-lavia",
+          "lot": 4,
+          "index": 2,
+          "slot": "MID",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 81,
+          "owner": "b"
+        },
+        {
+          "id": "morgan-rogers",
+          "lot": 5,
+          "index": 4,
+          "slot": "FLEX",
+          "cost": 84,
+          "kind": "Penalty",
+          "loss": 0,
+          "value": 80,
+          "owner": "b"
+        }
+      ]
+    }
+  ],
+  "phase": "finished",
+  "start": 42900,
+  "deadline": null,
+  "i": 5,
+  "j": 0,
+  "round": 5,
+  "unsold": 5,
+  "open": 495,
+  "nonce": "archived-5",
+  "sale": null,
+  "awards": []
+}

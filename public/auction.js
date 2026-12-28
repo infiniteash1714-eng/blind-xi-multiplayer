@@ -30,7 +30,7 @@ function auctionGuide(o) {
         " in a " +
         n +
         "-seat room). Miss out and a " +
-        (hard ? "lower-tier" : "closer-rated") +
+        (hard ? "typically lower-rated" : "typically closer-rated") +
         " player joins at the floor as a penalty.") +
     " Future floors stay reserved. First valid claim received by the server wins. Network delay counts. Highest balanced score wins.</section>"
   );
@@ -116,7 +116,7 @@ function face(p) {
     .map((s) => s[0])
     .slice(0, 2)
     .join("");
-  return `<span class="ra-face" aria-hidden="true">${esc(initials)}${p.photo ? `<img alt="" referrerpolicy="no-referrer" src="${esc(p.photo.url)}" onerror="this.remove()">` : ""}</span>`;
+  return `<span class="ra-face" aria-hidden="true">${esc(initials)}${p.photo ? `<img alt="" referrerpolicy="no-referrer" decoding="async" style="visibility:hidden" onload="this.style.visibility='visible'" src="${esc(p.photo.url)}" onerror="this.remove()">` : ""}</span>`;
 }
 function credits(p) {
   const a = p.photo;
@@ -288,7 +288,7 @@ function summary(b) {
    ],
    ([label, x]) =>
      x
-       ? `<div class="ra-row">${label}<b>${esc(x.p.name)} · ${money(x.cost)}</b></div>`
+       ? `<div class="ra-row">${face(x.p)}${label}<b>${esc(x.p.name)} · ${money(x.cost)}</b></div>`
        : "",
  )}`;
 }
@@ -325,7 +325,7 @@ function replay(g) {
  ${join(
    picks.filter((x) => x.lot === e.lot),
    (x) =>
-     `<p>${x.kind} · ${esc(nameOf(x.owner))} · ${esc(x.p.name)} · ${money(x.cost)}</p>`,
+     `<p>${face(x.p)} ${x.kind} · ${esc(nameOf(x.owner))} · ${esc(x.p.name)} · ${money(x.cost)}</p>`,
  )}</article>`,
  )}</details>`;
 }
@@ -355,7 +355,7 @@ function renderAuction() {
  ${me ? `<div class="ra-funds"><span>Budget<b>${money(me.cash)}</b></span><span>Reserved<b>${money(g.hold + me.locked)}</b></span><span>Max bid<b>${me.filled ? "—" : money(me.cash - g.hold - me.locked)}</b></span><span>After buy<b id="ra-after"></b></span></div>` : ""}
  <button disabled id="ra-claim" onclick="bid('${g.nonce}')">Claim player</button><span class="ra-sr" role="status" id="ra-live"></span>
  ${me ? `<small>Needed · ${slots.filter((s, i) => !me.picks.some((x) => x.index === i)).join(" ") || "Complete"}</small>` : ""}`
-      : `<div class="ra-sold" role="status">${sale ? "SOLD · " + esc(nameOf(sale.owner)) : "UNSOLD"}</div>${join(g.awards || [], (x) => `<div>${x.kind} · ${esc(nameOf(x.owner))} gets ${esc(g.board.find((b) => b.id === x.owner).picks.at(-1).p.name)} · ${money(x.cost)}</div>`)}`;
+      : `<div class="ra-sold" role="status">${sale ? "SOLD · " + esc(nameOf(sale.owner)) : "UNSOLD"}</div>${join(g.awards || [], (x) => `<div>${face(g.board.find(b=>b.id===x.owner).picks.at(-1).p)} ${x.kind} · ${esc(nameOf(x.owner))} gets ${esc(g.board.find((b) => b.id === x.owner).picks.at(-1).p.name)} · ${money(x.cost)}</div>`)}`;
   const stage = end
     ? `<div class="ra-win"><small>FINAL RANKING · BALANCED XI</small><h2>${leaders.map((b) => esc(nameOf(b.id))).join(" & ")} ${leaders.length > 1 ? "draw" : "wins"}</h2><strong>${g.board[0].total.toFixed(2)}</strong><p>70% average · 15% weakest line · 15% lowest player. Cash breaks ties.</p>${back()}</div>${summary(team)}${replay(g)}`
     : g.phase === "intro"
@@ -372,7 +372,7 @@ function renderAuction() {
   const picks = g.board.flatMap((b) => b.picks).sort((a, b) => b.lot - a.lot);
   document.querySelector("#app").innerHTML = `<div class="ra">
  <div class="ra-head"><b>${room.players.some((x) => x.ai) ? "PRACTICE" : "REVERSE AUCTION"}</b><span>${o.era} / ${o.squadFormat}</span><span>${room.code} ${me ? "" : ' · Spectating <a href="/">Exit</a>'} ${room.hostId === room.me ? '<button onclick="endRoom()">End room</button>' : ""}</span></div>
- ${auctionPanel(g)}<div class="ra-grid"><section class="ra-managers"><h3>${end ? "Standings" : "Managers"}</h3>${buttons}<h3>Sales log</h3>${join(picks.slice(0, 5), (x) => `<div class="ra-row"><span>${esc(x.p.name)}<small>${esc(nameOf(x.owner))} · ${x.kind}</small></span><b>${money(x.cost)}</b></div>`) || "No signings yet"}</section>
+ ${auctionPanel(g)}<div class="ra-grid"><section class="ra-managers"><h3>${end ? "Standings" : "Managers"}</h3>${buttons}<h3>Sales log</h3>${join(picks.slice(0, 5), (x) => `<div class="ra-row">${face(x.p)}<span>${esc(x.p.name)}<small>${esc(nameOf(x.owner))} · ${x.kind}</small></span><b>${money(x.cost)}</b></div>`) || "No signings yet"}</section>
  <section class="ra-stage">${stage}</section>
  <section class="ra-squad"><h3>${esc(nameOf(team.id))} · Squad</h3>${ledger(g, team, slots, end)}${field(team, slots)}
  ${join(team.picks, (x) => `<div class="ra-row"><span>${x.slot} · ${esc(x.p.name)}<small>${x.kind} · ${x.p.rating} OVR ${x.loss ? "−2 secondary" : "· full fit"}</small></span><b>${money(x.cost)}</b></div>`)}

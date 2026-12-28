@@ -52,10 +52,11 @@ function begin(r, d, again) {
     Object.entries(auction.choices).some(([k, v]) => !v.includes(r.options[k]))
   )
     return "Invalid settings";
-  // Retain only the prior order for rematch variation. Never send it to clients.
+  // Keep one previous inventory and visible set private during play.
   const previous = again
     ? {
         o: r.game.o,
+        seen: auction.visibleIds(r.game),
         groups: r.game.groups.map(({ slot, index, lots }) => ({
           slot,
           index,

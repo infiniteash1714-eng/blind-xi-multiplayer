@@ -1,6 +1,7 @@
 const { randomUUID, randomInt } = require("node:crypto");
 const {
   legacy,
+  archiveV2,
   roles,
   quick,
   group,
@@ -25,12 +26,23 @@ const maps = Object.fromEntries(
 const lookup = (g, id) =>
   g.version === 1
     ? legacy[g.o.era].find((p) => p.id === id)
-    : maps[g.o.era].get(id);
+    : g.version === 2
+      ? archiveV2[g.o.era].find((p) => p.id === id)
+      : maps[g.o.era].get(id);
 function seeded(seed) {
   return () =>
     (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
 }
-function selectBand(list, slot, n, o, rng) {
+// Exponential race samples without replacement. Consume randomness once per
+// candidate, never from the comparator (sort implementations differ).
+function sample(pool, count, weight, rng) {
+  return pool
+    .map((p) => ({ p, key: -Math.log(Math.max(1e-12, rng())) / weight(p) }))
+    .sort((a, b) => a.key - b.key)
+    .slice(0, count)
+    .map((x) => x.p);
+}
+function selectBand(list, slot, n, o, rng, recent) {
   const points = (p) => p.rating - fit(p, slot);
   const sorted = list.sort((a, b) => points(b) - points(a));
   const penalties = o.penalty === "Enabled",
@@ -41,34 +53,33 @@ function selectBand(list, slot, n, o, rng) {
   // Choose a feasible cut by adjusted rating, then sample from both bands.
   const cap = points(sorted[count - 1]),
     bottom = points(sorted[sorted.length - n]);
-  const gap = Math.max(0, Math.min(target, cap - bottom));
-  const threshold =
-    hard && penalties
-      ? Math.max(bottom + gap, cap - 3)
-      : Math.max(bottom + gap, points(sorted[Math.floor(sorted.length * 0.4)]));
-  const premium = sorted
-    .filter((p) => points(p) >= Math.min(threshold, cap))
-    .slice(0, sorted.length - n);
-  const draw = shuffle(premium, rng);
-  // A reliable headliner helps even small rooms. No identity is forced.
-  const preferred = draw.filter(
-    (p) => p.confidence !== "limited" && points(p) >= points(sorted[0]) - 3,
+  // Occasionally relax the target, but always leave n feasible reserves.
+  const gap = Math.max(0, Math.min(rng() < 0.22 ? 0 : target, cap - bottom));
+  const premium = sorted.slice(0, -n).filter((p) => points(p) >= bottom + gap);
+  const freshness = (p) => (recent.has(p.id) ? 0.055 : 1);
+  const temperature = o.era === "Current" ? 5.5 : 6.5;
+  const offers = sample(
+    premium,
+    count,
+    (p) =>
+      freshness(p) *
+      Math.exp((points(p) - points(sorted[0])) / temperature) *
+      (p.confidence === "limited" ? 0.92 : 1),
+    rng,
   );
-  const star = preferred[0] || draw[0];
-  const offers = [star, ...draw.filter((p) => p !== star)].slice(0, count);
-  check(offers.length === count);
   const worst = Math.min(...offers.map(points));
   const candidates = sorted.filter(
     (p) => !offers.includes(p) && points(p) <= worst - gap,
   );
   check(candidates.length >= n);
-  const width = Math.max(
+  const reserve = sample(
+    candidates,
     n,
-    Math.ceil(candidates.length * (hard && penalties ? 0.7 : 0.45)),
+    (p) =>
+      freshness(p) *
+      Math.exp((points(p) - worst) * (hard && penalties ? -0.12 : 0.25)),
+    rng,
   );
-  const band =
-    hard && penalties ? candidates.slice(-width) : candidates.slice(0, width);
-  const reserve = shuffle(band, rng).slice(0, n);
   return {
     lots: shuffle(offers, rng).map((p) => p.id),
     reserve: reserve.map((p) => p.id),
@@ -94,7 +105,7 @@ const fit = (p, slot) =>
       : 0
     : Infinity;
 // Partition before revealing any lot. Each group owns all its reserves exclusively.
-function inventory(o, n, rng) {
+function inventory(o, n, rng, recent) {
   const full = o.squadFormat === "Full XI",
     slots = full ? roles : quick;
   const buckets = Object.fromEntries([...new Set(slots)].map((s) => [s, []]));
@@ -108,7 +119,7 @@ function inventory(o, n, rng) {
       );
     }
   } else {
-    for (const p of poolsByEra[o.era]) {
+    for (const p of shuffle([...poolsByEra[o.era]], rng)) {
       const from = buckets[p.pos],
         to = p.secondary[0];
       if (
@@ -129,12 +140,14 @@ function inventory(o, n, rng) {
     buckets.CB.sort((a, b) => b.rating - a.rating).forEach((p, i) =>
       (i % 2 ? cb : rest).push(p),
     );
+    for (let i = 0; i < cb.length; i++)
+      if (rng() < 0.5) [cb[i], rest[i]] = [rest[i], cb[i]];
     buckets.CB = rest;
   }
   const groups = slots.map((slot, index) => {
     const list = index === 3 && full ? cb : buckets[slot];
     check(list.length >= 2 * n);
-    const band = selectBand(list, slot, n, o, rng);
+    const band = selectBand(list, slot, n, o, rng, recent);
     const floor = Math.max(
       1,
       Math.round(
@@ -176,6 +189,14 @@ function inventory(o, n, rng) {
     );
   return groups;
 }
+function visibleIds(g) {
+  return [
+    ...new Set([
+      ...(g.history || []).map((e) => e.id),
+      ...(g.board || []).flatMap((b) => b.picks.map((p) => p.id)),
+    ]),
+  ];
+}
 function start(
   options,
   players,
@@ -193,10 +214,16 @@ function start(
   const n = players.length;
   check(n >= 2 && n <= 6 && new Set(players.map((p) => p.id)).size === n);
   rng ??= seeded(seed);
+  const recent = new Set();
+  if (previous?.o.era === o.era && previous.o.squadFormat === o.squadFormat) {
+    const seen = previous.seen ?? visibleIds(previous);
+    check(Array.isArray(seen) && seen.length <= 154);
+    for (const id of seen) if (maps[o.era].has(id)) recent.add(id);
+  }
   let groups,
     draws = 0;
   for (let attempt = 0; attempt < 10; attempt++) {
-    groups = inventory(o, n, rng);
+    groups = inventory(o, n, rng, recent);
     draws++;
     if (
       !previous ||
@@ -222,8 +249,9 @@ function start(
   }
   check(sum <= o.budget);
   return {
-    scheduler: 2,
-    version: 2,
+    scheduler: 3,
+    recent: [...recent],
+    version: 3,
     seed,
     draws,
     history: [],
@@ -446,10 +474,13 @@ function view(g) {
         ? {
             actions: g.actions,
             scheduler: g.scheduler,
+            ...(g.scheduler === 3
+              ? { recent: g.recent, inventory: g.groups }
+              : {}),
             seed: g.seed,
             draws: g.draws,
             version: g.version,
-            pool: g.o.era + "-v2",
+            pool: g.o.era + "-v" + g.version,
             events: g.history.map((e) => ({
               ...e,
               name: lookup(g, e.id).name,
@@ -483,7 +514,7 @@ function view(g) {
 }
 function validate(g, players) {
   check(
-    [1, 2].includes(g.version) &&
+    [1, 2, 3].includes(g.version) &&
       ["intro", "play", "reveal", "finished"].includes(g.phase),
   );
   check(
@@ -504,7 +535,14 @@ function validate(g, players) {
   for (const speed of [g.speed, g.nextSpeed])
     if (speed !== undefined)
       check(Number.isInteger(speed) && speed >= 3500 && speed <= 10500);
-  if (g.version === 2) {
+  if (g.version >= 2) {
+    if (g.scheduler === 3)
+      check(
+        Array.isArray(g.recent) &&
+          g.recent.length <= 154 &&
+          new Set(g.recent).size === g.recent.length &&
+          g.recent.every((id) => maps[g.o.era].has(id)),
+      );
     check(Number.isInteger(g.seed) && g.history.length === g.round);
     g.history.forEach((e, i) =>
       check(
@@ -637,6 +675,7 @@ function practice(g, now) {
 module.exports = {
   practice,
   seeded,
+  visibleIds,
   choices,
   start,
   claim,

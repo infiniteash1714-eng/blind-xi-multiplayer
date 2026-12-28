@@ -15,3 +15,6 @@ data/*.tmp
 !data/grid-evidence.json
 !data/grid-photos/index.json
 data/rooms.json.rejected-*
+
+!data/auctionRatingsV3.json
+__pycache__/
