@@ -4,120 +4,120 @@
   "Current": {
     "reach": 479,
     "display": 474,
-    "overlap": 0.024324691222078313,
-    "topRepeat": 0.033655593699515346,
-    "distinct": 34.66144,
-    "quality": 83.8592775,
+    "overlap": 0.024512811727364532,
+    "topRepeat": 0.033574818255250403,
+    "distinct": 34.65664,
+    "quality": 83.860409375,
     "orders": 25104,
     "comparisons": 49520,
     "first": {
-      "RB": 2247,
-      "GK": 7263,
-      "LB": 2182,
-      "CB": 4975,
-      "DM": 2179,
-      "CM": 2332,
-      "ST": 2229,
-      "AM": 2183,
-      "ATT": 4898,
-      "FLEX": 5023,
-      "DEF": 5135,
-      "MID": 4911,
-      "RW": 2204,
-      "LW": 2239
+      "RB": 2182,
+      "GK": 7249,
+      "LB": 2271,
+      "CB": 5011,
+      "DM": 2198,
+      "CM": 2222,
+      "ST": 2279,
+      "AM": 2177,
+      "ATT": 4986,
+      "FLEX": 5009,
+      "DEF": 4964,
+      "MID": 5021,
+      "RW": 2209,
+      "LW": 2222
     },
     "adjacent": 0,
-    "avgScore": 82.61174384999988,
+    "avgScore": 82.61380059999927,
     "byPosition": {
       "ST": {
         "size": 63,
-        "shown": 168388,
-        "reserveAwards": 15481,
+        "shown": 168416,
+        "reserveAwards": 15410,
         "reach": 63
       },
       "GK": {
         "size": 56,
-        "shown": 194734,
-        "reserveAwards": 14130,
+        "shown": 194825,
+        "reserveAwards": 14144,
         "reach": 56
       },
       "DM": {
         "size": 43,
-        "shown": 139693,
-        "reserveAwards": 11196,
+        "shown": 139130,
+        "reserveAwards": 11327,
         "reach": 43
       },
       "RW": {
         "size": 35,
-        "shown": 131084,
-        "reserveAwards": 8979,
+        "shown": 130555,
+        "reserveAwards": 9042,
         "reach": 35
       },
       "CM": {
         "size": 54,
-        "shown": 155992,
-        "reserveAwards": 12957,
+        "shown": 156436,
+        "reserveAwards": 12880,
         "reach": 54
       },
       "AM": {
         "size": 35,
-        "shown": 141846,
-        "reserveAwards": 9175,
+        "shown": 141791,
+        "reserveAwards": 9127,
         "reach": 35
       },
       "CB": {
         "size": 87,
-        "shown": 286053,
-        "reserveAwards": 21936,
+        "shown": 286603,
+        "reserveAwards": 21975,
         "reach": 87
       },
       "LW": {
         "size": 44,
-        "shown": 132795,
-        "reserveAwards": 13283,
+        "shown": 132960,
+        "reserveAwards": 13050,
         "reach": 44
       },
       "LB": {
         "size": 27,
-        "shown": 121879,
-        "reserveAwards": 9882,
+        "shown": 121686,
+        "reserveAwards": 9903,
         "reach": 27
       },
       "RB": {
         "size": 35,
-        "shown": 127027,
-        "reserveAwards": 16562,
+        "shown": 127095,
+        "reserveAwards": 16477,
         "reach": 35
       }
     },
     "byRating": {
       "70": {
         "size": 6,
-        "shown": 2,
-        "reserveAwards": 12155,
+        "shown": 6,
+        "reserveAwards": 12154,
         "reach": 6
       },
       "75": {
         "size": 107,
-        "shown": 83494,
-        "reserveAwards": 99664,
+        "shown": 83458,
+        "reserveAwards": 99369,
         "reach": 107
       },
       "80": {
         "size": 265,
-        "shown": 760904,
-        "reserveAwards": 21519,
+        "shown": 761256,
+        "reserveAwards": 21547,
         "reach": 265
       },
       "85": {
         "size": 88,
-        "shown": 613467,
-        "reserveAwards": 240,
+        "shown": 613398,
+        "reserveAwards": 262,
         "reach": 88
       },
       "90": {
         "size": 13,
-        "shown": 141624,
+        "shown": 141379,
         "reserveAwards": 3,
         "reach": 13
       }
@@ -126,14 +126,14 @@
     "failed": 0,
     "squads": 200000,
     "complete": 200000,
-    "ms": 11303745269,
-    "lots": 1599491,
-    "unsold": 133072,
-    "claims": 1466419,
-    "overUnit150": 206815,
-    "penalties": 116112,
-    "completion": 17469,
-    "spend": 166586614,
+    "ms": 11300654642,
+    "lots": 1599497,
+    "unsold": 132832,
+    "claims": 1466665,
+    "overUnit150": 208261,
+    "penalties": 116222,
+    "completion": 17113,
+    "spend": 166635306,
     "budgets": 187500000,
     "picks": 1600000,
     "duplicates": 0,
@@ -143,147 +143,147 @@
     "shortages": 0,
     "strategy": {
       "early": {
-        "wins": 4846,
-        "plays": 28647
-      },
-      "patient": {
-        "wins": 11911,
+        "wins": 4771,
         "plays": 28599
       },
+      "patient": {
+        "wins": 11767.5,
+        "plays": 28647
+      },
       "balanced": {
-        "wins": 8486,
-        "plays": 28680
+        "wins": 8428.5,
+        "plays": 28405
       },
       "stars": {
-        "wins": 10881,
-        "plays": 28587
+        "wins": 11187.5,
+        "plays": 28756
       },
       "thrifty": {
-        "wins": 3883,
-        "plays": 28689
+        "wins": 3867.5,
+        "plays": 28327
       },
       "attack": {
-        "wins": 5870,
-        "plays": 28321
+        "wins": 5892.5,
+        "plays": 28491
       },
       "random": {
-        "wins": 4123,
-        "plays": 28477
+        "wins": 4085.5,
+        "plays": 28775
       }
     }
   },
   "All-Time": {
     "reach": 209,
     "display": 206,
-    "overlap": 0.1261549880418946,
-    "topRepeat": 0.14761964862681745,
-    "distinct": 36.72694,
-    "quality": 90.245849375,
-    "orders": 25100,
+    "overlap": 0.10591556506759013,
+    "topRepeat": 0.11578150242326332,
+    "distinct": 36.75762,
+    "quality": 90.21127125,
+    "orders": 25097,
     "comparisons": 49520,
     "first": {
-      "CM": 2189,
-      "LB": 2233,
-      "DM": 2226,
-      "LW": 2225,
-      "CB": 5002,
-      "RW": 2221,
-      "ST": 2154,
-      "AM": 2222,
-      "ATT": 4876,
-      "GK": 7281,
-      "FLEX": 5032,
-      "MID": 4985,
-      "DEF": 5084,
-      "RB": 2270
+      "CM": 2212,
+      "LB": 2254,
+      "DM": 2297,
+      "LW": 2117,
+      "CB": 5026,
+      "RW": 2171,
+      "ST": 2238,
+      "AM": 2187,
+      "ATT": 4945,
+      "GK": 7268,
+      "FLEX": 5048,
+      "MID": 4993,
+      "DEF": 5020,
+      "RB": 2224
     },
     "adjacent": 0,
-    "avgScore": 89.13215124999918,
+    "avgScore": 89.10636514999986,
     "byPosition": {
       "GK": {
         "size": 19,
-        "shown": 194824,
-        "reserveAwards": 14217,
+        "shown": 194915,
+        "reserveAwards": 14149,
         "reach": 19
       },
       "RB": {
         "size": 19,
-        "shown": 136576,
-        "reserveAwards": 19001,
+        "shown": 136145,
+        "reserveAwards": 19338,
         "reach": 19
       },
       "LB": {
         "size": 19,
-        "shown": 158482,
-        "reserveAwards": 13990,
+        "shown": 158425,
+        "reserveAwards": 13962,
         "reach": 19
       },
       "CB": {
         "size": 38,
-        "shown": 281294,
-        "reserveAwards": 35661,
+        "shown": 281370,
+        "reserveAwards": 35758,
         "reach": 38
       },
       "DM": {
         "size": 19,
-        "shown": 148740,
-        "reserveAwards": 20003,
+        "shown": 149040,
+        "reserveAwards": 19919,
         "reach": 19
       },
       "CM": {
         "size": 19,
-        "shown": 142080,
-        "reserveAwards": 16370,
+        "shown": 142900,
+        "reserveAwards": 16514,
         "reach": 19
       },
       "AM": {
         "size": 19,
-        "shown": 145781,
-        "reserveAwards": 12627,
+        "shown": 145794,
+        "reserveAwards": 12783,
         "reach": 19
       },
       "RW": {
         "size": 19,
-        "shown": 152451,
-        "reserveAwards": 17742,
+        "shown": 152761,
+        "reserveAwards": 17872,
         "reach": 19
       },
       "LW": {
         "size": 19,
-        "shown": 153467,
-        "reserveAwards": 14794,
+        "shown": 153381,
+        "reserveAwards": 14874,
         "reach": 19
       },
       "ST": {
         "size": 19,
-        "shown": 145270,
-        "reserveAwards": 12977,
+        "shown": 144958,
+        "reserveAwards": 13023,
         "reach": 19
       }
     },
     "byRating": {
       "80": {
         "size": 42,
-        "shown": 24540,
-        "reserveAwards": 123169,
+        "shown": 25044,
+        "reserveAwards": 124409,
         "reach": 42
       },
       "85": {
         "size": 94,
-        "shown": 621237,
-        "reserveAwards": 52513,
+        "shown": 627826,
+        "reserveAwards": 52189,
         "reach": 94
       },
       "90": {
         "size": 58,
-        "shown": 746027,
-        "reserveAwards": 1676,
+        "shown": 744695,
+        "reserveAwards": 1567,
         "reach": 58
       },
       "95": {
         "size": 15,
-        "shown": 267161,
-        "reserveAwards": 24,
+        "shown": 262124,
+        "reserveAwards": 27,
         "reach": 15
       }
     },
@@ -291,14 +291,14 @@
     "failed": 0,
     "squads": 200000,
     "complete": 200000,
-    "ms": 11813204174,
-    "lots": 1658965,
-    "unsold": 236347,
-    "claims": 1422618,
-    "overUnit150": 197922,
-    "penalties": 125718,
-    "completion": 51664,
-    "spend": 162442173,
+    "ms": 11820412545,
+    "lots": 1659689,
+    "unsold": 237881,
+    "claims": 1421808,
+    "overUnit150": 197365,
+    "penalties": 126129,
+    "completion": 52063,
+    "spend": 162285098,
     "budgets": 187500000,
     "picks": 1600000,
     "duplicates": 0,
@@ -308,32 +308,32 @@
     "shortages": 0,
     "strategy": {
       "early": {
-        "wins": 5859.5,
-        "plays": 28610
+        "wins": 6098,
+        "plays": 28702
       },
       "patient": {
-        "wins": 6523,
-        "plays": 28455
+        "wins": 6422,
+        "plays": 28436
       },
       "balanced": {
-        "wins": 11382.5,
-        "plays": 28651
+        "wins": 11317.5,
+        "plays": 28575
       },
       "stars": {
-        "wins": 8015.5,
-        "plays": 28563
+        "wins": 7926.5,
+        "plays": 28514
       },
       "thrifty": {
-        "wins": 5557,
-        "plays": 28717
+        "wins": 5510,
+        "plays": 28820
       },
       "attack": {
-        "wins": 7382.5,
-        "plays": 28478
+        "wins": 7397,
+        "plays": 28475
       },
       "random": {
-        "wins": 5280,
-        "plays": 28526
+        "wins": 5329,
+        "plays": 28478
       }
     }
   }

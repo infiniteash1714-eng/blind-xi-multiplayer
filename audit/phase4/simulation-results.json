@@ -55,8 +55,8 @@
       "display": 474,
       "onlyReserve": [
         "karl-darlow",
-        "jake-o-brien",
         "abdul-fatawu",
+        "harrison-armstrong",
         "adam-smith",
         "james-mcatee"
       ],
@@ -68,87 +68,87 @@
         "fallbackRate": 0.071374375
       },
       "now": {
-        "overlap": 0.024324691222078313,
-        "eliteRepeat": 0.033655593699515346,
-        "averageScore": 82.61174384999988,
-        "spend": 0.8884619413333333,
-        "fallbackRate": 0.07257
+        "overlap": 0.024512811727364532,
+        "eliteRepeat": 0.033574818255250403,
+        "averageScore": 82.61380059999927,
+        "spend": 0.888721632,
+        "fallbackRate": 0.07263875
       },
       "tiers": {
         "World-class": {
           "profiles": 13,
-          "offers": 141624,
+          "offers": 141379,
           "awards": 3
         },
         "Elite": {
           "profiles": 49,
-          "offers": 395076,
-          "awards": 71
+          "offers": 395749,
+          "awards": 93
         },
         "Strong": {
           "profiles": 160,
-          "offers": 665627,
-          "awards": 3234
+          "offers": 664805,
+          "awards": 3247
         },
         "Rotation": {
           "profiles": 208,
-          "offers": 387255,
-          "awards": 53479
+          "offers": 387765,
+          "awards": 53396
         },
         "Fallback": {
           "profiles": 49,
-          "offers": 9909,
-          "awards": 76794
+          "offers": 9799,
+          "awards": 76596
         }
       },
       "budgets": {
         "1000 Full XI": {
           "games": 6250,
-          "spend": 22327644,
+          "spend": 22367762,
           "available": 25000000,
-          "utilization": 0.89310576
+          "utilization": 0.89471048
         },
         "500 Full XI": {
           "games": 6250,
-          "spend": 11136681,
+          "spend": 11152263,
           "available": 12500000,
-          "utilization": 0.89093448
+          "utilization": 0.89218104
         },
         "750 Full XI": {
           "games": 6250,
-          "spend": 16736271,
+          "spend": 16757635,
           "available": 18750000,
-          "utilization": 0.89260112
+          "utilization": 0.8937405333333334
         },
         "1500 Full XI": {
           "games": 6250,
-          "spend": 33529078,
+          "spend": 33469322,
           "available": 37500000,
-          "utilization": 0.8941087466666666
+          "utilization": 0.8925152533333334
         },
         "1000 Quick 5": {
           "games": 6250,
-          "spend": 22080774,
+          "spend": 22115165,
           "available": 25000000,
-          "utilization": 0.88323096
+          "utilization": 0.8846066
         },
         "500 Quick 5": {
           "games": 6250,
-          "spend": 11054446,
+          "spend": 11061189,
           "available": 12500000,
-          "utilization": 0.88435568
+          "utilization": 0.88489512
         },
         "750 Quick 5": {
           "games": 6250,
-          "spend": 16548444,
+          "spend": 16569712,
           "available": 18750000,
-          "utilization": 0.88258368
+          "utilization": 0.8837179733333334
         },
         "1500 Quick 5": {
           "games": 6250,
-          "spend": 33173276,
+          "spend": 33142258,
           "available": 37500000,
-          "utilization": 0.8846206933333334
+          "utilization": 0.8837935466666667
         }
       }
     },
@@ -176,87 +176,87 @@
         "fallbackRate": 0.071746875
       },
       "now": {
-        "overlap": 0.1261549880418946,
-        "eliteRepeat": 0.14761964862681745,
-        "averageScore": 89.13215124999918,
-        "spend": 0.866358256,
-        "fallbackRate": 0.07857375
+        "overlap": 0.10591556506759013,
+        "eliteRepeat": 0.11578150242326332,
+        "averageScore": 89.10636514999986,
+        "spend": 0.8655205226666667,
+        "fallbackRate": 0.078830625
       },
       "tiers": {
         "World-class": {
           "profiles": 55,
-          "offers": 703407,
-          "awards": 1655
+          "offers": 702438,
+          "awards": 1554
         },
         "Generational": {
           "profiles": 18,
-          "offers": 309781,
-          "awards": 45
+          "offers": 304381,
+          "awards": 40
         },
         "Elite": {
           "profiles": 82,
-          "offers": 591600,
-          "awards": 31260
+          "offers": 598132,
+          "awards": 30706
         },
         "Strong": {
           "profiles": 53,
-          "offers": 54177,
-          "awards": 140941
+          "offers": 54738,
+          "awards": 142349
         },
         "Rotation": {
           "profiles": 1,
           "offers": 0,
-          "awards": 3481
+          "awards": 3543
         }
       },
       "budgets": {
         "1000 Full XI": {
           "games": 6250,
-          "spend": 21658199,
+          "spend": 21667067,
           "available": 25000000,
-          "utilization": 0.86632796
+          "utilization": 0.86668268
         },
         "500 Full XI": {
           "games": 6250,
-          "spend": 10813555,
+          "spend": 10788847,
           "available": 12500000,
-          "utilization": 0.8650844
+          "utilization": 0.86310776
         },
         "750 Full XI": {
           "games": 6250,
-          "spend": 16244166,
+          "spend": 16231357,
           "available": 18750000,
-          "utilization": 0.86635552
+          "utilization": 0.8656723733333334
         },
         "1500 Full XI": {
           "games": 6250,
-          "spend": 32436868,
+          "spend": 32448842,
           "available": 37500000,
-          "utilization": 0.8649831466666666
+          "utilization": 0.8653024533333333
         },
         "1000 Quick 5": {
           "games": 6250,
-          "spend": 21679045,
+          "spend": 21628605,
           "available": 25000000,
-          "utilization": 0.8671618
+          "utilization": 0.8651442
         },
         "500 Quick 5": {
           "games": 6250,
-          "spend": 10839631,
+          "spend": 10833684,
           "available": 12500000,
-          "utilization": 0.86717048
+          "utilization": 0.86669472
         },
         "750 Quick 5": {
           "games": 6250,
-          "spend": 16226547,
+          "spend": 16219095,
           "available": 18750000,
-          "utilization": 0.86541584
+          "utilization": 0.8650184
         },
         "1500 Quick 5": {
           "games": 6250,
-          "spend": 32544162,
+          "spend": 32467601,
           "available": 37500000,
-          "utilization": 0.86784432
+          "utilization": 0.8658026933333334
         }
       }
     }

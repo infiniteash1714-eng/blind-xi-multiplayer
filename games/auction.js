@@ -59,7 +59,10 @@ function selectBand(list, slot, n, o, rng, recent) {
   // Occasionally relax the target, but always leave n feasible reserves.
   const gap = Math.max(0, Math.min(rng() < 0.22 ? 0 : target, cap - bottom));
   const premium = sorted.slice(0, -n).filter((p) => points(p) >= bottom + gap);
-  const freshness = (p) => (recent.has(p.id) ? 0.055 : 1);
+  // The smaller historical pool repeats more after v4 peak compression.
+  // Keep a non-zero draw chance even when most of the slot just appeared.
+  const repeatWeight = o.era === "All-Time" ? 0.015 : 0.055;
+  const freshness = (p) => (recent.has(p.id) ? repeatWeight : 1);
   const temperature = o.era === "Current" ? 5.5 : 6.5;
   const offers = sample(
     premium,
