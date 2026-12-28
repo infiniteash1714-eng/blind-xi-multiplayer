@@ -12,6 +12,7 @@ async def check():
         p = await browser.new_page(viewport={'width':360,'height':740})
         await p.add_style_tag(path='public/grid.css')
         await p.add_script_tag(content='const esc = s => String(s).replaceAll("&","&amp;").replaceAll("<","&lt;").replaceAll(\'"\',"&quot;");')
+        await p.add_script_tag(path='public/portrait.js')
         await p.add_script_tag(path='public/grid.js')
         async def respond(route):
             await asyncio.sleep(0.8)

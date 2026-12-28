@@ -1,0 +1,6 @@
+# Operator checklist for a separately approved release
+
+- Review CI, asset credits, rating limitations, peak memory and [storage constraints](render-readiness.md). Obtain approval for paid resources and any downtime first.
+- Follow the [backup procedure](persistence-recovery.md) before changing plans. Attach one persistent disk to the single service at /var/data/rumble. With the writer stopped, verify the mount, restore the verified snapshot if migrating and create an empty /var/data/rumble/.rumble-volume marker on the actual disk. Set DATA_DIR=/var/data/rumble and REQUIRE_ROOM_VOLUME=1. Use a maintenance startup command for first provisioning if needed. Verify ownership and private permissions.
+- Stage the approved revision with the pinned lockfile. Confirm /health, no storage errors or rejected rooms, two-player create/join, keyboard ready, host pause, timed play and rematch in all modes. Check a spectator cannot claim, missing imagery shows initials and refresh restores a session. Restart a staging instance and check the same session again before releasing traffic.
+- On failure stop new games. Capture the failed state privately. Prefer roll-forward if v3 rooms are active. For rollback restore the previous application and its matching pre-cutover backup as a pair. Communicate any lost interval first. Recheck health and resume before reopening.

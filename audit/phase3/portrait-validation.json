@@ -1,0 +1,34 @@
+{
+ "Current": {
+  "local": 256,
+  "initials": 13
+ },
+ "All-Time": {
+  "local": 184,
+  "initials": 25
+ },
+ "Grid": {
+  "local": 1534,
+  "initials": 6168,
+  "remote": 2586
+ },
+ "Hub": {
+  "initials": 1681,
+  "local": 470
+ },
+ "before": {
+  "Current": {
+   "remote": 32,
+   "monogram": 175,
+   "local": 62
+  },
+  "All-Time": {
+   "monogram": 94,
+   "local": 109,
+   "remote": 6
+  }
+ },
+ "packEntries": 255,
+ "packBytes": 1666228,
+ "verifiedRemoteAvailability": false
+}

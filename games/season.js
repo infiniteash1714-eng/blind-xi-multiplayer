@@ -1,3 +1,4 @@
+// Archived v2 calculation only. Never use these priors as v3 model inputs.
 // Frozen partial-season evidence. Missing fields never become synthetic zeroes.
 const rows = require("../data/auctionSeason.json");
 const fields = {

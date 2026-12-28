@@ -1,0 +1,102 @@
+{
+  "Current/GK": {
+    "local": 7,
+    "remote": 3,
+    "monogram": 16
+  },
+  "Current/RB": {
+    "local": 10,
+    "remote": 1,
+    "monogram": 14
+  },
+  "Current/CB": {
+    "local": 8,
+    "remote": 7,
+    "monogram": 30
+  },
+  "Current/LB": {
+    "local": 5,
+    "remote": 4,
+    "monogram": 13
+  },
+  "Current/DM": {
+    "local": 6,
+    "remote": 4,
+    "monogram": 14
+  },
+  "Current/CM": {
+    "local": 9,
+    "remote": 3,
+    "monogram": 15
+  },
+  "Current/AM": {
+    "local": 2,
+    "remote": 1,
+    "monogram": 18
+  },
+  "Current/RW": {
+    "local": 2,
+    "remote": 3,
+    "monogram": 18
+  },
+  "Current/LW": {
+    "local": 4,
+    "remote": 4,
+    "monogram": 17
+  },
+  "Current/ST": {
+    "local": 9,
+    "remote": 2,
+    "monogram": 20
+  },
+  "All-Time/GK": {
+    "local": 9,
+    "remote": 1,
+    "monogram": 9
+  },
+  "All-Time/RB": {
+    "local": 11,
+    "remote": 0,
+    "monogram": 8
+  },
+  "All-Time/LB": {
+    "local": 9,
+    "remote": 1,
+    "monogram": 9
+  },
+  "All-Time/CB": {
+    "local": 20,
+    "remote": 1,
+    "monogram": 17
+  },
+  "All-Time/DM": {
+    "local": 7,
+    "remote": 0,
+    "monogram": 12
+  },
+  "All-Time/CM": {
+    "local": 11,
+    "remote": 0,
+    "monogram": 8
+  },
+  "All-Time/AM": {
+    "local": 7,
+    "remote": 2,
+    "monogram": 10
+  },
+  "All-Time/RW": {
+    "local": 10,
+    "remote": 0,
+    "monogram": 9
+  },
+  "All-Time/LW": {
+    "local": 14,
+    "remote": 1,
+    "monogram": 4
+  },
+  "All-Time/ST": {
+    "local": 11,
+    "remote": 0,
+    "monogram": 8
+  }
+}

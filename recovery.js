@@ -24,6 +24,28 @@ function validate(r) {
         Array.isArray(b.bots) &&
         b.bots.length + ids.size <= 6,
     );
+    if (b.previous) {
+      const { o, groups, seen } = b.previous;
+      const { roles, quick, poolsByEra } = require("./games/auctionData");
+      const slots = o.squadFormat === "Full XI" ? roles : quick;
+      assert(Object.hasOwn(poolsByEra, o.era));
+      assert(["Full XI", "Quick 5"].includes(o.squadFormat));
+      assert(Array.isArray(groups) && groups.length === slots.length);
+      slots.forEach((slot, index) => {
+        const entry = groups.find((t) => t.index === index);
+        assert(
+          entry?.slot === slot &&
+            Array.isArray(entry.lots) &&
+            entry.lots.length <= 8,
+        );
+      });
+      // Older ready screens stored only the schedule.
+      if (seen !== undefined) {
+        assert(Array.isArray(seen) && seen.length <= slots.length * 14);
+        assert(new Set(seen).size === seen.length);
+        assert(seen.every((id) => poolsByEra[o.era].some((p) => p.id === id)));
+      }
+    }
     assert(Object.keys(b.ready).every((id) => ids.has(id) && b.page[id] === 6));
     for (const id of ids)
       assert(
@@ -146,6 +168,17 @@ function validate(r) {
         new Set(g.used).size === g.round &&
         g.used.at(-1) === g.player.normalizedName,
     );
+    if (g.recap !== undefined) {
+      const limit = g.round - Number(g.phase === "play");
+      assert(Array.isArray(g.recap) && g.recap.length <= limit);
+      for (const [i, x] of g.recap.entries()) {
+        assert(x.round === limit - g.recap.length + i + 1 && int(x.solved, 6));
+        assert(
+          typeof x.name === "string" &&
+            require("./players").normalize(x.name) === g.used[x.round - 1],
+        );
+      }
+    }
     assert(
       require("./games/whoAmI")
         .pool(o.min)

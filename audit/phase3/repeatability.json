@@ -1,0 +1,104 @@
+{
+  "sha256": {
+    "auctionRawBoth": "d24a333de8fd10b20bef75186eaf027c33d1bd882aceec515a3321aed8ad0998",
+    "gridBoth": "2aaeb10b2dd2bd815b5fa996dae58e395f8099cd3d8fa3f4ae62b21c61698081"
+  },
+  "cellCount": 960,
+  "perCellRange": [
+    104,
+    105
+  ],
+  "identicalToV14": {
+    "json": true,
+    "csv": true
+  },
+  "Current": {
+    "scheduleRegenerations": 2631,
+    "tiers": {
+      "Fallback": {
+        "players": 46,
+        "live": 15212,
+        "fallback": 78516
+      },
+      "Strong": {
+        "players": 65,
+        "live": 323313,
+        "fallback": 9231
+      },
+      "Elite": {
+        "players": 53,
+        "live": 625794,
+        "fallback": 365
+      },
+      "World-class": {
+        "players": 48,
+        "live": 343973,
+        "fallback": 2108
+      },
+      "Rotation": {
+        "players": 47,
+        "live": 103431,
+        "fallback": 32653
+      },
+      "Generational": {
+        "players": 10,
+        "live": 162866,
+        "fallback": 11
+      }
+    },
+    "reserveOnly": [
+      "giorgi-mamardashvili",
+      "adam-smith",
+      "archie-gray",
+      "daichi-kamada",
+      "dominic-solanke"
+    ],
+    "spendShare": 0.8954799946666666,
+    "rematchNumerator": 103715,
+    "rematchDenominator": 1681280
+  },
+  "All-Time": {
+    "scheduleRegenerations": 2633,
+    "tiers": {
+      "Elite": {
+        "players": 38,
+        "live": 501453,
+        "fallback": 442
+      },
+      "Generational": {
+        "players": 16,
+        "live": 249807,
+        "fallback": 15
+      },
+      "Strong": {
+        "players": 46,
+        "live": 362388,
+        "fallback": 5841
+      },
+      "World-class": {
+        "players": 32,
+        "live": 330898,
+        "fallback": 1223
+      },
+      "Fallback": {
+        "players": 33,
+        "live": 6633,
+        "fallback": 74377
+      },
+      "Rotation": {
+        "players": 44,
+        "live": 132302,
+        "fallback": 46004
+      }
+    },
+    "reserveOnly": [
+      "guillermo-ochoa",
+      "hugo-lloris",
+      "philippe-senderos",
+      "jermaine-jones"
+    ],
+    "spendShare": 0.893160448,
+    "rematchNumerator": 186629,
+    "rematchDenominator": 1695036
+  }
+}

@@ -1414,3 +1414,236 @@ body .pitch-main,
     scroll-behavior: auto !important;
   }
 }
+
+/* Shared match portraits. Reserve space even while the image is decoding. */
+.credits-footer {
+  text-align: center;
+  padding: 22px 0 32px;
+}
+.credits-footer a,
+.photo-link {
+  color: var(--muted);
+  font: 13px system-ui;
+  text-underline-offset: 4px;
+  padding: 9px;
+}
+.hub-face,
+.gridgame .face,
+.gridpick .face {
+  display: inline-grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 50%;
+  color: #ffebbc;
+  font: 800 15px/1 system-ui;
+  background: linear-gradient(155deg, #385873, #14293c);
+  box-shadow: inset 0 0 0 1px #ffffff38;
+}
+.hub-face {
+  width: 68px;
+  height: 68px;
+  justify-self: center;
+  vertical-align: middle;
+}
+.hub-face img,
+.ra .ra-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 22%;
+}
+.mystery-icon:has(.hub-face) {
+  clip-path: none;
+  background: none;
+}
+.mystery-icon .hub-face {
+  width: 31px;
+  height: 31px;
+  font-size: 11px;
+}
+.ra .ra-stage h2,
+.arena h2,
+.arena .clue,
+.manager-meta b,
+.matrix button span,
+.stat-card .identity b {
+  overflow-wrap: anywhere;
+}
+.ra .ra-stage h2,
+.arena .versus strong {
+  text-wrap: balance;
+}
+.ra .ra-stage #ra-claim:disabled {
+  color: #d6e1eb;
+  background: #24384b;
+  border-color: #5b7084;
+  opacity: 1;
+}
+.ra #ra-feedback:not(:empty) {
+  color: var(--mint);
+  font-weight: 700;
+}
+.ra #ra-time,
+.ra .ra-funds b {
+  font-variant-numeric: tabular-nums;
+}
+.ra .ra-art .ra-face {
+  box-shadow:
+    0 0 0 4px #0b192a6b,
+    0 8px 20px #06152170;
+}
+.ra #ra-track {
+  transition: transform 0.11s linear;
+}
+.gridgame .matrix .won {
+  outline: 3px solid var(--gold);
+  outline-offset: -4px;
+}
+.arena .versus.chosen {
+  box-shadow: inset 0 0 0 2px var(--gold);
+}
+.arena .versus.winner progress {
+  accent-color: var(--mint);
+}
+.quiz-night .steps span[aria-current] {
+  box-shadow: 0 3px 0 var(--gold);
+}
+.quiz-night #suggest button {
+  min-height: 44px;
+  text-align: left;
+}
+.quiz-recap {
+  margin: 24px auto;
+  text-align: left;
+  max-width: 680px;
+}
+.quiz-recap summary {
+  color: var(--gold);
+  cursor: pointer;
+  padding: 12px 0;
+}
+.quiz-recap p {
+  border-bottom: 1px solid var(--edge);
+  padding: 10px 0;
+  overflow-wrap: anywhere;
+}
+.fixtures button .fixture-meta {
+  display: block;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 750;
+  margin-top: 4px;
+}
+.lobby-v2 .manager-entry .kick-btn {
+  min-height: 32px;
+}
+.lobby-v2 .ready-indicator {
+  font-variant-numeric: tabular-nums;
+}
+@media (min-width: 1100px) {
+  .lobby-v2 .lobby-body {
+    align-items: start;
+    gap: 30px !important;
+  }
+  .lobby-v2 .lobby-side {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+  }
+  .lobby-v2 .lobby-side > * {
+    margin-block: 0;
+  }
+}
+@media (max-width: 470px) {
+  .versus .hub-face {
+    width: 46px;
+    height: 46px;
+  }
+  .arena .versus strong {
+    font-size: clamp(20px, 6vw, 27px);
+  }
+  .arena .clue {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .lobby-v2 .manager-status {
+    white-space: normal;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .ra .ra-stage .ra-art {
+    height: 54px;
+    margin: 4px 0;
+  }
+  .ra .ra-stage .ra-art .ra-face {
+    height: 52px;
+    width: 52px;
+  }
+  .ra .ra-stage h2 {
+    font-size: 24px;
+    margin: 3px;
+  }
+  .ra .ra-stage #ra-price {
+    font-size: 34px;
+    margin: 4px;
+  }
+}
+body :is(button, summary, input, select, a):focus-visible {
+  outline: 3px solid #ffdc86;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ra #ra-track {
+    transition: none;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .arena.challenge h1,
+  .arena.challenge h2 {
+    font-size: 24px;
+    margin-block: 3px;
+  }
+  .arena.challenge p,
+  .arena.challenge .kicker {
+    margin-block: 4px;
+  }
+  .arena.challenge .versus {
+    gap: 3px;
+    padding: 7px;
+  }
+  .arena.challenge .hub-face {
+    width: 36px;
+    height: 36px;
+  }
+}
+/* A short viewport caps the art panel independently of the width breakpoints. */
+@media (max-height: 710px) {
+  .ra .ra-stage .ra-art {
+    padding-block: 0;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .ra .ra-stage .ra-art .ra-face {
+    max-height: 100%;
+    width: min(78px, 30%);
+    font-size: 26px;
+  }
+}
+@media (orientation: landscape) and (max-height: 500px) {
+  .ra .ra-stage .ra-art .ra-face {
+    width: 52px;
+  }
+}
+.gridgame .grid-code {
+  flex: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+@media (max-width: 430px) {
+  .gridgame .gridrow b {
+    font-size: 19px;
+    text-wrap: balance;
+  }
+}

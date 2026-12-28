@@ -3,6 +3,6 @@ services:
     name: blind-xi-multiplayer
     runtime: node
     plan: free
-    buildCommand: npm install
+    buildCommand: npm ci --omit=dev
     startCommand: npm start
     healthCheckPath: /health

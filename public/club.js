@@ -8,7 +8,7 @@ const playbook = {
   ],
   higher: [
     "Survival",
-    "Back your football knowledge.",
+    "Pick the right stat. Keep your lives.",
     "Choose the player who matches Higher or Lower for the stat on screen. Per 90 adjusts for playing time.",
     "A wrong answer or timeout costs one life. Last survivor wins. If the last survivors go out together, they draw.",
   ],
@@ -20,7 +20,7 @@ const playbook = {
   ],
   ttt: [
     "Head to head",
-    "Find the footballer that links both.",
+    "Link two categories. Claim three in a row.",
     "Pick a square and name an unused player who matches both headers. A wrong answer or timeout passes the turn.",
     "Three in a row wins. A full board or 12 consecutive misses goes to the most squares. Equal counts draw.",
   ],
@@ -71,12 +71,12 @@ function club(pre) {
  <section class="marquee"><div class="poster" aria-hidden="true"></div>
  <div class="headline"><div class="eyebrow">Private rooms &nbsp; / &nbsp; 2–6 managers</div>
  <h1>Five games.<br><em>One rivalry.</em></h1>
- <p>Five football games. Your friends. One place to compete.</p></div></section>
+ <p>Create a room and share the code, or join your friends below.</p></div></section>
  <div class="ticket ${pre ? "invited" : ""}">
  <form class="entry" onsubmit="event.preventDefault();enterClub(this,'create')"><label><span id="hostLabel">${preferredMode ? modes[preferredMode] + " · Your name" : "Your manager name"}</span><input id="hostName" autocomplete="nickname" placeholder="Enter your name" maxlength="28"></label><button class="action">Create private room →</button></form>
  <form class="entry" onsubmit="event.preventDefault();enterClub(this,'join')"><label>Joining friends?<input id="joinName" autocomplete="nickname" placeholder="Your name" maxlength="28"></label><label>Room code<input id="joinCode" autocapitalize="characters" maxlength="6" value="${esc(pre)}" placeholder="ABC123"></label><button>Join room →</button></form></div>
  <div class="lineup"><h2>The line-up</h2><button onclick="spectate()">◉ &nbsp; Watch live auction</button></div>
- <div class="fixtures">${join(Object.keys(modes), (k, i) => `<button data-mode="${k}" onclick="learn('${k}')"><span class="poster-icon"><small>0${i + 1}</small>${emblem(k)}<span>↗</span></span><b>${modes[k]}</b><span>${playbook[k][1]}</span></button>`)}</div>
+ <div class="fixtures">${join(Object.keys(modes), (k, i) => `<button data-mode="${k}" onclick="learn('${k}')"><span class="poster-icon"><small>0${i + 1}</small>${emblem(k)}<span>↗</span></span><b>${modes[k]}</b><span>${playbook[k][1]}<span class="fixture-meta">${k === "ttt" ? "2 play · up to 6 rotate" : k === "auction" ? "2–6 or solo practice" : "2–6 managers"} · Rules ↗</span></span></button>`)}</div>
  </main>`;
 }
 function enterClub(form, action) {

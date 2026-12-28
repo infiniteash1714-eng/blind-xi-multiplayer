@@ -1,0 +1,40 @@
+{
+  "seed": 237701,
+  "completed": 100000,
+  "turns": 1115952,
+  "claims": 721742,
+  "wrong": 229811,
+  "duplicate": 59467,
+  "timeout": 104932,
+  "first": 56010,
+  "second": 43589,
+  "draw": 401,
+  "reasons": {
+    "12 consecutive misses · square count": 401,
+    "Three in a row": 90309,
+    "Full board · square count": 9290
+  },
+  "wait": 199928,
+  "entries": 199980,
+  "ms": 13424496276,
+  "levels": {
+    "Casual": {
+      "boards": 33335,
+      "candidates": 4012142,
+      "min": 6,
+      "max": 55
+    },
+    "Standard": {
+      "boards": 33335,
+      "candidates": 2551237,
+      "min": 3,
+      "max": 50
+    },
+    "Expert": {
+      "boards": 33330,
+      "candidates": 1375966,
+      "min": 2,
+      "max": 14
+    }
+  }
+}

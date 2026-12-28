@@ -9,15 +9,10 @@ function portrait(p) {
       : p.local && /^(cantona|[0-9]+)$/.test(p.id)
         ? "/portraits/" + p.id + ".jpg"
         : url;
-  return `<span class="face" role="img" aria-label="${esc(p.name || "Player")}">${esc(
-    (p.name || "?")
-      .split(" ")
-      .map((x) => x[0])
-      .slice(0, 2)
-      .join(""),
-  )}${/^https:\/\/(thumb|upload)\.wikimedia\.org\/wikipedia\/commons\/thumb\//.test(url) ? `<img loading="lazy" decoding="async" referrerpolicy="no-referrer" alt="" src="${esc(src)}" data-remote="${esc(url)}" onerror="if(this.src!==this.dataset.remote && this.dataset.remote){const remote=this.dataset.remote;delete this.dataset.remote;this.src=remote}else this.remove()">` : ""}</span>`;
+  return playerImage(p.name,"face",window.footballPhotos?.grid[p.id] || src,true);
 }
 function credit(p) {
+  if(window.footballPhotos?.grid[p.id]) return creditLink();
   const a = p.photo;
   return a
     ? `<small class="credit">Photo${p.thumbnail ? " (resized WebP, same licence)" : ""} · ${esc(a.author)} · <a target="_blank" rel="noopener" href="${esc(a.source)}">Commons</a> · <a target="_blank" rel="noopener" href="${esc(a.link)}">${esc(a.license)}</a></small>`
@@ -159,7 +154,7 @@ function gridArena() {
       room.players.some((p) => p.id === id && p.online),
     );
   document.querySelector("#app").innerHTML = `<main class="gridgame">
- <div class="gridrow"><b>04 / FOOTY TIC-TAC-TOE</b> ${esc(room.code)} ${host ? '<button onclick="endRoom()">End room</button>' : ""}</div>
+ <div class="gridrow"><b>04 / FOOTY TIC-TAC-TOE</b> <span class="grid-code" aria-label="Room code">${esc(room.code)}</span> ${host ? '<button onclick="endRoom()">End room</button>' : ""}</div>
  <div class="gridmeta">${esc(room.options.format || "Classic")} · ${esc(room.options.difficulty)} ${
    s
      ? " · Board " +
@@ -276,7 +271,7 @@ function gridPick(cell, restored) {
               send.focus();
             };
             list.append(b);
-            if (p.photo)
+            if (credit(p))
               b.insertAdjacentHTML(
                 "afterend",
                 '<details class="source"><summary>Photo credit</summary>' +

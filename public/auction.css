@@ -881,3 +881,8 @@
 .lobby-v2 .ra-presets button{display:grid;grid-template-rows:auto 1fr auto;align-items:start;justify-content:stretch;gap:5px;width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}
 .lobby-v2 .ra-presets button small,.lobby-v2 .ra-config {margin:0;letter-spacing:normal;text-transform:none;line-height:1.45;font-weight:500;font-size:13px}
 .lobby-v2 .ra-presets button small:last-child {color:#86dcca}
+/* The monogram stays visible until a portrait loads. */
+.ra-face {flex:none;isolation:isolate;letter-spacing:.035em;color:#fff3c2;background:radial-gradient(ellipse at 50% 120%,#39787a,transparent 70%),repeating-linear-gradient(120deg,#17353d 0 7px,#1a4048 7px 14px)}
+.ra-face img {inset:0;z-index:1}
+.ra-history .ra-face,.ra-row .ra-face,#ra-awards .ra-face,.ra-sold~div .ra-face {width:26px;height:26px;vertical-align:middle;font-size:10px}
+.ra-row span,.ra-stage h2 {min-width:0;overflow-wrap:anywhere}

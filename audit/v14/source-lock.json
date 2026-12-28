@@ -1,0 +1,9 @@
+{
+  "audit/v13/register.csv": "97311eb5b45c8210e699a794fbe03dc17a2ac04a77696a2087f607ffc34f6a97",
+  "audit/v14/current-input.json": "2b152a6b9380d3b76f63db1d3049bf3db8039b4de4cf77d5096271a84bbf2f79",
+  "audit/v14/historical-input.json": "54ec60494361d889dad45ba7b524600a6a0f1a06b15dc8e8629d152253cf3112",
+  "data/auctionSeason.json": "919de6629ab0775b6c1ad197c53fe6c0d68f14b29ac6c82031a043a3d6d9f3be",
+  "data/peaks.txt": "ee36f4af36d0ef94b084e13819e91c81965006bd3a9f81b9d8de637ac9019616",
+  "audit/v14/lineups.json": "d779511fddc8a4ab8c1199c6c581855188c9c71534826ba1d2e669030a6cc966",
+  "audit/v14/role-mentions.json": "ef73cc670f0d94a2400151407e944df7b4875fad91ddaa5c92c0e8858a3f5206"
+}
