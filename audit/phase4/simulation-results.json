@@ -1,0 +1,264 @@
+{
+  "grid": {
+    "seed": 237701,
+    "completed": 100000,
+    "turns": 1115952,
+    "claims": 721742,
+    "wrong": 229811,
+    "duplicate": 59467,
+    "timeout": 104932,
+    "first": 56010,
+    "second": 43589,
+    "draw": 401,
+    "reasons": {
+      "12 consecutive misses · square count": 401,
+      "Three in a row": 90309,
+      "Full board · square count": 9290
+    },
+    "wait": 199928,
+    "entries": 199980,
+    "ms": 13424496276,
+    "levels": {
+      "Casual": {
+        "boards": 33335,
+        "candidates": 4012142,
+        "min": 6,
+        "max": 55
+      },
+      "Standard": {
+        "boards": 33335,
+        "candidates": 2551237,
+        "min": 3,
+        "max": 50
+      },
+      "Expert": {
+        "boards": 33330,
+        "candidates": 1375966,
+        "min": 2,
+        "max": 14
+      }
+    }
+  },
+  "seed": 72519,
+  "settings": 960,
+  "auctions": {
+    "Current": {
+      "games": 50000,
+      "complete": 200000,
+      "failed": 0,
+      "invalidAccepted": 0,
+      "duplicates": 0,
+      "negative": 0,
+      "illegal": 0,
+      "shortages": 0,
+      "reach": 479,
+      "display": 474,
+      "onlyReserve": [
+        "karl-darlow",
+        "jake-o-brien",
+        "abdul-fatawu",
+        "adam-smith",
+        "james-mcatee"
+      ],
+      "prior": {
+        "overlap": 0.0616881185763228,
+        "eliteRepeat": 0.08454159935379645,
+        "averageScore": 83.50107115000016,
+        "spend": 0.8954799946666666,
+        "fallbackRate": 0.071374375
+      },
+      "now": {
+        "overlap": 0.024324691222078313,
+        "eliteRepeat": 0.033655593699515346,
+        "averageScore": 82.61174384999988,
+        "spend": 0.8884619413333333,
+        "fallbackRate": 0.07257
+      },
+      "tiers": {
+        "World-class": {
+          "profiles": 13,
+          "offers": 141624,
+          "awards": 3
+        },
+        "Elite": {
+          "profiles": 49,
+          "offers": 395076,
+          "awards": 71
+        },
+        "Strong": {
+          "profiles": 160,
+          "offers": 665627,
+          "awards": 3234
+        },
+        "Rotation": {
+          "profiles": 208,
+          "offers": 387255,
+          "awards": 53479
+        },
+        "Fallback": {
+          "profiles": 49,
+          "offers": 9909,
+          "awards": 76794
+        }
+      },
+      "budgets": {
+        "1000 Full XI": {
+          "games": 6250,
+          "spend": 22327644,
+          "available": 25000000,
+          "utilization": 0.89310576
+        },
+        "500 Full XI": {
+          "games": 6250,
+          "spend": 11136681,
+          "available": 12500000,
+          "utilization": 0.89093448
+        },
+        "750 Full XI": {
+          "games": 6250,
+          "spend": 16736271,
+          "available": 18750000,
+          "utilization": 0.89260112
+        },
+        "1500 Full XI": {
+          "games": 6250,
+          "spend": 33529078,
+          "available": 37500000,
+          "utilization": 0.8941087466666666
+        },
+        "1000 Quick 5": {
+          "games": 6250,
+          "spend": 22080774,
+          "available": 25000000,
+          "utilization": 0.88323096
+        },
+        "500 Quick 5": {
+          "games": 6250,
+          "spend": 11054446,
+          "available": 12500000,
+          "utilization": 0.88435568
+        },
+        "750 Quick 5": {
+          "games": 6250,
+          "spend": 16548444,
+          "available": 18750000,
+          "utilization": 0.88258368
+        },
+        "1500 Quick 5": {
+          "games": 6250,
+          "spend": 33173276,
+          "available": 37500000,
+          "utilization": 0.8846206933333334
+        }
+      }
+    },
+    "All-Time": {
+      "games": 50000,
+      "complete": 200000,
+      "failed": 0,
+      "invalidAccepted": 0,
+      "duplicates": 0,
+      "negative": 0,
+      "illegal": 0,
+      "shortages": 0,
+      "reach": 209,
+      "display": 206,
+      "onlyReserve": [
+        "hugo-lloris",
+        "vincent-enyeama",
+        "jermaine-jones"
+      ],
+      "prior": {
+        "overlap": 0.11010326624331282,
+        "eliteRepeat": 0.12197849353796446,
+        "averageScore": 92.14546229999941,
+        "spend": 0.893160448,
+        "fallbackRate": 0.071746875
+      },
+      "now": {
+        "overlap": 0.1261549880418946,
+        "eliteRepeat": 0.14761964862681745,
+        "averageScore": 89.13215124999918,
+        "spend": 0.866358256,
+        "fallbackRate": 0.07857375
+      },
+      "tiers": {
+        "World-class": {
+          "profiles": 55,
+          "offers": 703407,
+          "awards": 1655
+        },
+        "Generational": {
+          "profiles": 18,
+          "offers": 309781,
+          "awards": 45
+        },
+        "Elite": {
+          "profiles": 82,
+          "offers": 591600,
+          "awards": 31260
+        },
+        "Strong": {
+          "profiles": 53,
+          "offers": 54177,
+          "awards": 140941
+        },
+        "Rotation": {
+          "profiles": 1,
+          "offers": 0,
+          "awards": 3481
+        }
+      },
+      "budgets": {
+        "1000 Full XI": {
+          "games": 6250,
+          "spend": 21658199,
+          "available": 25000000,
+          "utilization": 0.86632796
+        },
+        "500 Full XI": {
+          "games": 6250,
+          "spend": 10813555,
+          "available": 12500000,
+          "utilization": 0.8650844
+        },
+        "750 Full XI": {
+          "games": 6250,
+          "spend": 16244166,
+          "available": 18750000,
+          "utilization": 0.86635552
+        },
+        "1500 Full XI": {
+          "games": 6250,
+          "spend": 32436868,
+          "available": 37500000,
+          "utilization": 0.8649831466666666
+        },
+        "1000 Quick 5": {
+          "games": 6250,
+          "spend": 21679045,
+          "available": 25000000,
+          "utilization": 0.8671618
+        },
+        "500 Quick 5": {
+          "games": 6250,
+          "spend": 10839631,
+          "available": 12500000,
+          "utilization": 0.86717048
+        },
+        "750 Quick 5": {
+          "games": 6250,
+          "spend": 16226547,
+          "available": 18750000,
+          "utilization": 0.86541584
+        },
+        "1500 Quick 5": {
+          "games": 6250,
+          "spend": 32544162,
+          "available": 37500000,
+          "utilization": 0.86784432
+        }
+      }
+    }
+  }
+}

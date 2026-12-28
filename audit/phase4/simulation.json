@@ -1,0 +1,340 @@
+{
+  "seed": 72519,
+  "cells": 960,
+  "Current": {
+    "reach": 479,
+    "display": 474,
+    "overlap": 0.024324691222078313,
+    "topRepeat": 0.033655593699515346,
+    "distinct": 34.66144,
+    "quality": 83.8592775,
+    "orders": 25104,
+    "comparisons": 49520,
+    "first": {
+      "RB": 2247,
+      "GK": 7263,
+      "LB": 2182,
+      "CB": 4975,
+      "DM": 2179,
+      "CM": 2332,
+      "ST": 2229,
+      "AM": 2183,
+      "ATT": 4898,
+      "FLEX": 5023,
+      "DEF": 5135,
+      "MID": 4911,
+      "RW": 2204,
+      "LW": 2239
+    },
+    "adjacent": 0,
+    "avgScore": 82.61174384999988,
+    "byPosition": {
+      "ST": {
+        "size": 63,
+        "shown": 168388,
+        "reserveAwards": 15481,
+        "reach": 63
+      },
+      "GK": {
+        "size": 56,
+        "shown": 194734,
+        "reserveAwards": 14130,
+        "reach": 56
+      },
+      "DM": {
+        "size": 43,
+        "shown": 139693,
+        "reserveAwards": 11196,
+        "reach": 43
+      },
+      "RW": {
+        "size": 35,
+        "shown": 131084,
+        "reserveAwards": 8979,
+        "reach": 35
+      },
+      "CM": {
+        "size": 54,
+        "shown": 155992,
+        "reserveAwards": 12957,
+        "reach": 54
+      },
+      "AM": {
+        "size": 35,
+        "shown": 141846,
+        "reserveAwards": 9175,
+        "reach": 35
+      },
+      "CB": {
+        "size": 87,
+        "shown": 286053,
+        "reserveAwards": 21936,
+        "reach": 87
+      },
+      "LW": {
+        "size": 44,
+        "shown": 132795,
+        "reserveAwards": 13283,
+        "reach": 44
+      },
+      "LB": {
+        "size": 27,
+        "shown": 121879,
+        "reserveAwards": 9882,
+        "reach": 27
+      },
+      "RB": {
+        "size": 35,
+        "shown": 127027,
+        "reserveAwards": 16562,
+        "reach": 35
+      }
+    },
+    "byRating": {
+      "70": {
+        "size": 6,
+        "shown": 2,
+        "reserveAwards": 12155,
+        "reach": 6
+      },
+      "75": {
+        "size": 107,
+        "shown": 83494,
+        "reserveAwards": 99664,
+        "reach": 107
+      },
+      "80": {
+        "size": 265,
+        "shown": 760904,
+        "reserveAwards": 21519,
+        "reach": 265
+      },
+      "85": {
+        "size": 88,
+        "shown": 613467,
+        "reserveAwards": 240,
+        "reach": 88
+      },
+      "90": {
+        "size": 13,
+        "shown": 141624,
+        "reserveAwards": 3,
+        "reach": 13
+      }
+    },
+    "games": 50000,
+    "failed": 0,
+    "squads": 200000,
+    "complete": 200000,
+    "ms": 11303745269,
+    "lots": 1599491,
+    "unsold": 133072,
+    "claims": 1466419,
+    "overUnit150": 206815,
+    "penalties": 116112,
+    "completion": 17469,
+    "spend": 166586614,
+    "budgets": 187500000,
+    "picks": 1600000,
+    "duplicates": 0,
+    "illegal": 0,
+    "negative": 0,
+    "invalidAccepted": 0,
+    "shortages": 0,
+    "strategy": {
+      "early": {
+        "wins": 4846,
+        "plays": 28647
+      },
+      "patient": {
+        "wins": 11911,
+        "plays": 28599
+      },
+      "balanced": {
+        "wins": 8486,
+        "plays": 28680
+      },
+      "stars": {
+        "wins": 10881,
+        "plays": 28587
+      },
+      "thrifty": {
+        "wins": 3883,
+        "plays": 28689
+      },
+      "attack": {
+        "wins": 5870,
+        "plays": 28321
+      },
+      "random": {
+        "wins": 4123,
+        "plays": 28477
+      }
+    }
+  },
+  "All-Time": {
+    "reach": 209,
+    "display": 206,
+    "overlap": 0.1261549880418946,
+    "topRepeat": 0.14761964862681745,
+    "distinct": 36.72694,
+    "quality": 90.245849375,
+    "orders": 25100,
+    "comparisons": 49520,
+    "first": {
+      "CM": 2189,
+      "LB": 2233,
+      "DM": 2226,
+      "LW": 2225,
+      "CB": 5002,
+      "RW": 2221,
+      "ST": 2154,
+      "AM": 2222,
+      "ATT": 4876,
+      "GK": 7281,
+      "FLEX": 5032,
+      "MID": 4985,
+      "DEF": 5084,
+      "RB": 2270
+    },
+    "adjacent": 0,
+    "avgScore": 89.13215124999918,
+    "byPosition": {
+      "GK": {
+        "size": 19,
+        "shown": 194824,
+        "reserveAwards": 14217,
+        "reach": 19
+      },
+      "RB": {
+        "size": 19,
+        "shown": 136576,
+        "reserveAwards": 19001,
+        "reach": 19
+      },
+      "LB": {
+        "size": 19,
+        "shown": 158482,
+        "reserveAwards": 13990,
+        "reach": 19
+      },
+      "CB": {
+        "size": 38,
+        "shown": 281294,
+        "reserveAwards": 35661,
+        "reach": 38
+      },
+      "DM": {
+        "size": 19,
+        "shown": 148740,
+        "reserveAwards": 20003,
+        "reach": 19
+      },
+      "CM": {
+        "size": 19,
+        "shown": 142080,
+        "reserveAwards": 16370,
+        "reach": 19
+      },
+      "AM": {
+        "size": 19,
+        "shown": 145781,
+        "reserveAwards": 12627,
+        "reach": 19
+      },
+      "RW": {
+        "size": 19,
+        "shown": 152451,
+        "reserveAwards": 17742,
+        "reach": 19
+      },
+      "LW": {
+        "size": 19,
+        "shown": 153467,
+        "reserveAwards": 14794,
+        "reach": 19
+      },
+      "ST": {
+        "size": 19,
+        "shown": 145270,
+        "reserveAwards": 12977,
+        "reach": 19
+      }
+    },
+    "byRating": {
+      "80": {
+        "size": 42,
+        "shown": 24540,
+        "reserveAwards": 123169,
+        "reach": 42
+      },
+      "85": {
+        "size": 94,
+        "shown": 621237,
+        "reserveAwards": 52513,
+        "reach": 94
+      },
+      "90": {
+        "size": 58,
+        "shown": 746027,
+        "reserveAwards": 1676,
+        "reach": 58
+      },
+      "95": {
+        "size": 15,
+        "shown": 267161,
+        "reserveAwards": 24,
+        "reach": 15
+      }
+    },
+    "games": 50000,
+    "failed": 0,
+    "squads": 200000,
+    "complete": 200000,
+    "ms": 11813204174,
+    "lots": 1658965,
+    "unsold": 236347,
+    "claims": 1422618,
+    "overUnit150": 197922,
+    "penalties": 125718,
+    "completion": 51664,
+    "spend": 162442173,
+    "budgets": 187500000,
+    "picks": 1600000,
+    "duplicates": 0,
+    "illegal": 0,
+    "negative": 0,
+    "invalidAccepted": 0,
+    "shortages": 0,
+    "strategy": {
+      "early": {
+        "wins": 5859.5,
+        "plays": 28610
+      },
+      "patient": {
+        "wins": 6523,
+        "plays": 28455
+      },
+      "balanced": {
+        "wins": 11382.5,
+        "plays": 28651
+      },
+      "stars": {
+        "wins": 8015.5,
+        "plays": 28563
+      },
+      "thrifty": {
+        "wins": 5557,
+        "plays": 28717
+      },
+      "attack": {
+        "wins": 7382.5,
+        "plays": 28478
+      },
+      "random": {
+        "wins": 5280,
+        "plays": 28526
+      }
+    }
+  }
+}
