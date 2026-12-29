@@ -94,3 +94,18 @@ test(
     await s.stop("SIGTERM");
   },
 );
+test("refuse an auction from a newer server before isolating or replacing any room", t => {
+  const dir = temp(t);
+  const file = path.join(dir,"rooms.json");
+  const saved = JSON.stringify({
+    BROKEN: {},
+    ABCDEF: {options:{mode:"auction"}, game:{version:5}}
+  });
+  for(const location of [file+".tmp",file]){
+    fs.writeFileSync(location,saved);
+    assert.throws(()=>jsonStore(dir).load(),/Newer auction registry/);
+    assert.equal(fs.readFileSync(location,"utf8"),saved);
+    assert.deepEqual(fs.readdirSync(dir),[path.basename(location)]);
+    fs.unlinkSync(location);
+  }
+});

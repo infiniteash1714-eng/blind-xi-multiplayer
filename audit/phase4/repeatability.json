@@ -1,0 +1,23 @@
+{
+  "sourceCheckpoint": "ca8a258f068ce9577d2123e7d987cbf32e7f40d9",
+  "sourceSha256": {
+    "games/auction.js": "af5aae55b686215b8dc1a56d74917bb104355e1d96bc678d3996e905eb80464b",
+    "games/auctionData.js": "b4f4543dcb452ec16fde04662119be1c8957863ac9fe65a7343c3d5e97d1216a",
+    "data/auctionRatingsV4.json": "3fd5c7e935d2344b317dda413cefe06617592e0322e994754467b206f8964ab6",
+    "scripts/diversity.js": "9b221abf2c4f11c8a17951ae3ff71b6af2930af393bef343f90ebc0136ab589c",
+    "scripts/diversity-report.js": "777a677c8adf76696ed9c570f094277b5e22aa9d361b24c1ae8528fb43440055",
+    "games/ticTacToe.js": "ff658b936f7109db931ccbbcddffb587a0650f05ae295ec2cc099abfbf90b17d",
+    "games/gridDifficulty.js": "c9471277bfde9b6165b0d88e19488175975bf257be4ad7c05e175d3ac634ffbe",
+    "scripts/grid-sim.js": "42c4c30628262588cd86725bde9ae963feb4562c92d3638eaa092ec162c4a59e"
+  },
+  "retainedOutputSha256": {
+    "final.json": "b950d13221062c8d32ae138f18334ca8cca5aa9d8492e31b02d9a6b2aac5e817",
+    "grid4": "2aaeb10b2dd2bd815b5fa996dae58e395f8099cd3d8fa3f4ae62b21c61698081",
+    "repeatA": "b94a75e1c33400bccca1100a1777a62b859b1c85bf02a8bb42dcf3f33ccba256",
+    "repeatB": "b94a75e1c33400bccca1100a1777a62b859b1c85bf02a8bb42dcf3f33ccba256"
+  },
+  "identicalSeededInventoryChecks": 5264,
+  "repeatedGamesPerRun": 1920,
+  "cells": 960,
+  "games": 100000
+}

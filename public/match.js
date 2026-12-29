@@ -106,12 +106,19 @@ function controls() {
       .forEach((x) => (x.disabled = true));
 }
 function readyPanel(host) {
-  if (host && room.options.mode === "auction" && room.players.length === 1)
-    return practicePanel();
-  if (room.options.mode === "auction")
-    return host
-      ? `<button class="action start-v2" onclick="request('start')" ${room.players.every((p) => p.online) ? "" : "disabled"}>Start Game</button><p>Everyone reviews the rules before kickoff.</p>`
-      : "Waiting for the host to open How to Play.";
+  if (room.options.mode === "auction") {
+    const offline = room.players.filter(p=>!p.online).length;
+    const solo = room.players.length === 1;
+    const message = offline
+      ? "Offline seats block the tutorial. Reconnecting restores the seat. " + (host ? "Wait or remove offline managers." : "Only the host can remove a manager.")
+      : solo ? "Invite a friend to unlock the shared tutorial, or practise below."
+      : host ? "Open six steps for everyone. Start Auction unlocks when every manager is online and ready."
+      : "The host opens the tutorial for everyone. Read all six steps on your device, then mark yourself ready.";
+    return `<section class="tutorial-entry" aria-label="Auction tutorial">
+      <small>01 &nbsp; Rules &nbsp; / &nbsp; 02 &nbsp; Ready &nbsp; / &nbsp; 03 &nbsp; Kickoff</small>
+      ${host ? `<button class="action start-v2" aria-describedby="tutorial-help" onclick="request('start')" ${offline || solo ? "disabled":""}>Start How to Play →</button>` : "<strong>Waiting for the host</strong>"}
+      <p id="tutorial-help" role="status">${message}</p></section>${solo && host ? practicePanel() : ""}`;
+  }
   const me = room.players.find((x) => x.id === room.me);
   const online = room.players.filter((x) => x.online).length;
   const waiting = room.players.filter(

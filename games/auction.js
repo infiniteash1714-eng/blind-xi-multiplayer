@@ -2,6 +2,7 @@ const { randomUUID, randomInt } = require("node:crypto");
 const {
   legacy,
   archiveV2,
+  archiveV3,
   roles,
   quick,
   group,
@@ -28,7 +29,9 @@ const lookup = (g, id) =>
     ? legacy[g.o.era].find((p) => p.id === id)
     : g.version === 2
       ? archiveV2[g.o.era].find((p) => p.id === id)
-      : maps[g.o.era].get(id);
+      : g.version === 3
+        ? archiveV3[g.o.era].find((p) => p.id === id)
+        : maps[g.o.era].get(id);
 function seeded(seed) {
   return () =>
     (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
@@ -56,7 +59,10 @@ function selectBand(list, slot, n, o, rng, recent) {
   // Occasionally relax the target, but always leave n feasible reserves.
   const gap = Math.max(0, Math.min(rng() < 0.22 ? 0 : target, cap - bottom));
   const premium = sorted.slice(0, -n).filter((p) => points(p) >= bottom + gap);
-  const freshness = (p) => (recent.has(p.id) ? 0.055 : 1);
+  // The smaller historical pool repeats more after v4 peak compression.
+  // Keep a non-zero draw chance even when most of the slot just appeared.
+  const repeatWeight = o.era === "All-Time" ? 0.015 : 0.055;
+  const freshness = (p) => (recent.has(p.id) ? repeatWeight : 1);
   const temperature = o.era === "Current" ? 5.5 : 6.5;
   const offers = sample(
     premium,
@@ -251,7 +257,7 @@ function start(
   return {
     scheduler: 3,
     recent: [...recent],
-    version: 3,
+    version: 4,
     seed,
     draws,
     history: [],
@@ -514,7 +520,7 @@ function view(g) {
 }
 function validate(g, players) {
   check(
-    [1, 2, 3].includes(g.version) &&
+    [1, 2, 3, 4].includes(g.version) &&
       ["intro", "play", "reveal", "finished"].includes(g.phase),
   );
   check(
@@ -541,7 +547,7 @@ function validate(g, players) {
         Array.isArray(g.recent) &&
           g.recent.length <= 154 &&
           new Set(g.recent).size === g.recent.length &&
-          g.recent.every((id) => maps[g.o.era].has(id)),
+          g.recent.every((id) => lookup(g, id)),
       );
     check(Number.isInteger(g.seed) && g.history.length === g.round);
     g.history.forEach((e, i) =>

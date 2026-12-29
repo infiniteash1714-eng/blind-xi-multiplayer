@@ -36,10 +36,10 @@ function auctionGuide(o) {
   );
 }
 function practicePanel() {
-  return `<div class="ra-practice"><b>Private practice</b><p>Play solo while this room is empty. AI managers use the same auction rules.</p>
+  return `<div class="ra-practice"><b>Solo practice</b><p>Learn the same rules against AI. This option closes when a friend joins.</p>
  <label>Opponents <select id="ai-count">${join([1, 2, 3, 4, 5], (i) => `<option ${i === 2 ? "selected" : ""}>${i}</option>`)}</select></label>
  <label>Style <select id="ai-style">${join(["Mixed", "Balanced", "Stars", "Patient"], (v) => "<option>" + v + "</option>")}</select></label>
- <button class="action" onclick="request('start',{practice:+document.getElementById('ai-count').value,strategy:document.getElementById('ai-style').value})">Start practice</button></div>`;
+ <button class="action" onclick="request('start',{practice:+document.getElementById('ai-count').value,strategy:document.getElementById('ai-style').value})">Start practice tutorial →</button></div>`;
 }
 let cueKey = "",
   restored = false,

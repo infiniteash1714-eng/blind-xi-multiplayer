@@ -90,10 +90,16 @@ After rebuilding the career extract, run `python scripts/grid-evidence.py PATH_T
 
 ## Reverse Auction v1.4 ratings review
 
-New games use the offline v3 ratings. Existing rooms use their saved versions. See the [methodology, limitations and reproduction commands](audit/v14/ratings-methodology.md), [20 position reviews](audit/v14/ratings-position-review.md) and [anomaly register](audit/v14/ratings-anomalies.md). Run `npm run ratings:check` for offline verification. Python is only needed for the rating tools.
+Version 3 remains frozen for saved auctions. Existing rooms use their saved versions. See the [methodology, limitations and reproduction commands](audit/v14/ratings-methodology.md), [20 position reviews](audit/v14/ratings-position-review.md) and [anomaly register](audit/v14/ratings-anomalies.md). Run `npm run ratings:check` for offline verification. Python is only needed for the rating tools.
 
 ## Phase 3 integration
 
 See the [release evidence](audit/phase3/FINAL_REPORT.md), [portrait credits and validation](audit/phase3/portrait-licensing.md) and [migration checklist](audit/phase3/deployment-checklist.md). Ship the portrait pack, manifest and routes together. Photo credits are available at /photo-credits. Use `python3 scripts/ratings/phase3.py` for the independent cross-check and `python3 scripts/phase3-photos.py` with Pillow for offline image checks.
 
 The free blueprint has no durable volume. For a provisioned single-writer disk, set DATA_DIR to its absolute path and REQUIRE_ROOM_VOLUME=1 after installing the .rumble-volume marker on the disk. Never place room data under public. Read the [recovery instructions](audit/phase3/persistence-recovery.md) before a cutover.
+
+## Reverse Auction · Phase 4
+
+New rooms use the offline **v4** provider with 479 Current and 209 All-Time profiles. Existing auctions retain their original provider. Ship every versioned registry and the matching portrait routes and local assets. A newer snapshot version stops recovery to protect the original file. Drain rooms and back up the private data directory before switching releases.
+
+See the [release review](audit/phase4/FINAL_REPORT.md), [player coverage](audit/phase4/player-coverage-before-after.md), [role rankings](audit/phase4/ratings-position-review.md) and [source limitations](audit/phase4/source-comparison.md). The [offline reproduction guide](audit/phase4/ratings-methodology.md) covers the Python checks. Normal startup needs only Node and the committed assets.

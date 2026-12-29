@@ -1647,3 +1647,80 @@ body :is(button, summary, input, select, a):focus-visible {
     text-wrap: balance;
   }
 }
+
+/* Room setup and shared rules */
+.setup-label, .tutorial-entry small {
+  display:block;
+  color:var(--mint);
+  font:750 12px/1.5 system-ui;
+  margin-bottom:10px;
+  text-transform:uppercase;
+  letter-spacing:.065em;
+}
+.lobby-v2 .tutorial-entry {
+  text-align:left;
+  border-radius:16px;
+  background:linear-gradient(135deg,#173439,#112531);
+  border:1px solid #327168;
+  margin-block:12px;
+  padding:16px;
+}
+.lobby-v2 .tutorial-entry .start-v2 {width:100%;min-height:48px;margin:0}
+.lobby-v2 .tutorial-entry p,.lobby-v2 .ra-practice p {
+  margin:10px 0 0;color:#c5d6e3;font:500 14px/1.45 system-ui;
+}
+.lobby-v2 .tutorial-entry strong {font-size:20px;color:var(--gold)}
+.lobby-v2 .manager-entry.offline {opacity:1}
+.lobby-v2 .manager-entry.offline .manager-status {color:#ffad96}
+.lobby-v2 .manager-entry .manager-status {color:var(--mint)}
+.lobby-v2 .manager-entry .kick-btn {min-height:40px}
+.lobby-v2 .ra-practice {text-align:left;border-style:dashed}
+.lobby-v2 .ra-practice p {margin-bottom:10px}
+.lobby-v2 .ra-practice .action {background:var(--raised);color:var(--type);border:1px solid var(--edge)}
+.lobby-v2 .ra-presets button[aria-pressed=true] {box-shadow:inset 0 3px var(--gold)}
+.auction-setup .waiting-spots {display:none}
+.auction-setup .invite-code {font-size:clamp(34px,10vw,48px);letter-spacing:.11em}
+.lobby-v2 .mode-strip .mode {min-height:48px}
+.lobby-v2 .mode-strip .mode:disabled:not(.chosen-mode){opacity:.78}
+.ra-status .ra-row b {color:var(--mint);text-align:right}
+.ra-status .ra-row span {overflow-wrap:anywhere}
+.ra-status .ra-row {gap:6px}
+.ra-veil .ra-dialog .ra-status {font-size:14px;line-height:1.4}
+.ra-veil .ra-dialog button {min-height:44px}
+@media(min-width:900px) {
+ .auction-setup .lobby-intro {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .auction-setup .lobby-intro > :not(label) {grid-column:1/-1;margin-block:0}
+ .auction-setup .lobby-intro .choice-summary {margin-top:9px}
+ .auction-setup .lobby-intro .host-settings {margin:0;display:grid;gap:6px;grid-template-columns:minmax(0,1fr)}
+ .auction-setup .lobby-intro select {width:100%}
+}
+@media(min-width:1051px) {
+ .auction-setup .lobby-body:has(> .tutorial-entry) {grid-template-rows:auto 1fr;row-gap:12px!important;align-items:start}
+ .auction-setup .lobby-body > .tutorial-entry {grid-area:1 / 2;margin:0}
+ .auction-setup .lobby-body:has(> .tutorial-entry) .lobby-intro {grid-area:1 / 1 / 3 / 2}
+ .auction-setup .lobby-body:has(> .tutorial-entry) .lobby-side {grid-area:2 / 2}
+}
+@media(max-width:1050px) {
+ .auction-setup .lobby-body > .tutorial-entry {margin-block:0}
+ .auction-setup .tutorial-entry small {font-size:10px;letter-spacing:0}
+ .lobby-v2 .mode-strip button.mode {flex-basis:42%;padding:9px}
+ .lobby-v2 .squad-head h1 {font-size:clamp(29px,7vw,40px)}
+ .auction-setup .lobby-intro .choice-summary {margin-block:14px 8px}
+ .auction-setup .lobby-side .manager-box {padding:12px}
+ .auction-setup .lobby-side .manager-entry {flex-wrap:wrap}
+ .auction-setup .lobby-side .manager-meta {min-width:70px;flex:1}
+ .auction-setup .manager-status {font-size:12px}
+ .ra-veil .ra-dialog .ra-status {padding:10px}
+}
+.gridgame .duel {margin:8px 0}
+.gridgame .duel > div {display:flex;align-items:center;justify-content:space-between;gap:4px;text-align:left;min-width:0}
+.gridgame .duel b {font:800 22px/1 system-ui;font-variant-numeric:tabular-nums}
+.gridgame .timer-pill {display:flex;justify-content:center;align-items:center;gap:12px;min-height:40px;margin:5px 0}
+.gridgame #pick-clock {color:var(--gold);font-variant-numeric:tabular-nums}
+.gridgame .matrix {margin-top:6px;gap:4px;padding:6px;grid-template-columns:minmax(0,.88fr) repeat(3,minmax(0,1fr))}
+.gridgame .matrix > :nth-child(-n+4) {min-height:54px}
+.gridgame .matrix button,.gridgame .matrix > :nth-child(n+5) {min-height:clamp(71px,21vw,100px)}
+.gridgame .matrix .face {--size:clamp(34px,10vw,55px);width:var(--size);height:var(--size);border:1px solid currentColor}
+.gridgame .matrix .criterion {line-height:1.2;gap:3px;min-width:0}
+.gridgame .matrix .criterion :is(img,small) {margin:0}
+.gridgame p[role=status]:not(.miss) {color:var(--mint);font-weight:700;margin-block:9px}

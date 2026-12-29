@@ -1,0 +1,21 @@
+Local Playwright runs on an isolated server. The status entries are per command, in run order.
+WebKit first needed additional Linux libraries. The final run completed.
+hub 0
+grid 0
+practice 0
+chromium 0
+firefox 0
+webkit 1
+webkit 1
+webkit 0
+{'load': 1251.600000000035, 'shift': 0.060407271798844205, 'bytes': 370304, 'medianFrame': 16.5}
+xi passed
+higher passed
+who passed
+chromium PASS
+chromium 688 fallbacks and 497 local profiles passed
+chromium 158.0.8127.0 passed
+firefox 688 fallbacks and 497 local profiles passed
+firefox 153.0 passed
+webkit 688 fallbacks and 497 local profiles passed
+webkit 26.5 passed

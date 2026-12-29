@@ -1,0 +1,7034 @@
+{
+ "total": 688,
+ "changed": {
+  "Current": 229,
+  "All-Time": 200
+ },
+ "existing": {
+  "Current": 269,
+  "All-Time": 209
+ },
+ "split": {
+  "development": {
+   "v3": {
+    "n": 190,
+    "gradeN": 186,
+    "usage": 0.049,
+    "grade": 0.632,
+    "concordance": 0.724,
+    "indexMAE": 2.756
+   },
+   "index": {
+    "n": 190,
+    "gradeN": 186,
+    "usage": 0.006,
+    "grade": 0.58,
+    "concordance": 0.71,
+    "indexMAE": 0.0
+   },
+   "0.2": {
+    "n": 190,
+    "gradeN": 186,
+    "usage": -0.018,
+    "grade": 0.602,
+    "concordance": 0.716,
+    "indexMAE": 0.493
+   },
+   "0.35": {
+    "n": 190,
+    "gradeN": 186,
+    "usage": -0.035,
+    "grade": 0.614,
+    "concordance": 0.72,
+    "indexMAE": 0.862
+   },
+   "0.5": {
+    "n": 190,
+    "gradeN": 186,
+    "usage": -0.045,
+    "grade": 0.613,
+    "concordance": 0.719,
+    "indexMAE": 1.232
+   },
+   "0.7": {
+    "n": 190,
+    "gradeN": 186,
+    "usage": -0.059,
+    "grade": 0.612,
+    "concordance": 0.719,
+    "indexMAE": 1.725
+   },
+   "served": {
+    "n": 190,
+    "gradeN": 186,
+    "usage": -0.03,
+    "grade": 0.599,
+    "concordance": 0.715,
+    "indexMAE": 0.544
+   }
+  },
+  "holdout": {
+   "v3": {
+    "n": 79,
+    "gradeN": 77,
+    "usage": 0.18,
+    "grade": 0.49,
+    "concordance": 0.675,
+    "indexMAE": 2.726
+   },
+   "index": {
+    "n": 79,
+    "gradeN": 77,
+    "usage": 0.277,
+    "grade": 0.679,
+    "concordance": 0.741,
+    "indexMAE": 0.0
+   },
+   "0.2": {
+    "n": 79,
+    "gradeN": 77,
+    "usage": 0.238,
+    "grade": 0.659,
+    "concordance": 0.73,
+    "indexMAE": 0.501
+   },
+   "0.35": {
+    "n": 79,
+    "gradeN": 77,
+    "usage": 0.216,
+    "grade": 0.631,
+    "concordance": 0.721,
+    "indexMAE": 0.877
+   },
+   "0.5": {
+    "n": 79,
+    "gradeN": 77,
+    "usage": 0.185,
+    "grade": 0.592,
+    "concordance": 0.71,
+    "indexMAE": 1.253
+   },
+   "0.7": {
+    "n": 79,
+    "gradeN": 77,
+    "usage": 0.142,
+    "grade": 0.532,
+    "concordance": 0.689,
+    "indexMAE": 1.755
+   },
+   "served": {
+    "n": 79,
+    "gradeN": 77,
+    "usage": 0.245,
+    "grade": 0.657,
+    "concordance": 0.731,
+    "indexMAE": 0.513
+   }
+  }
+ },
+ "groups": {
+  "Current/GK": {
+   "n": 56,
+   "min": 75,
+   "median": 81.0,
+   "max": 89,
+   "confidence": {
+    "high": 37,
+    "limited": 7,
+    "medium": 12
+   },
+   "tiers": {
+    "Elite": 11,
+    "Strong": 14,
+    "Rotation": 26,
+    "Fallback": 5
+   },
+   "comparison": {
+    "v3": {
+     "n": 26,
+     "gradeN": 25,
+     "usage": 0.557,
+     "grade": 0.503,
+     "concordance": 0.669,
+     "indexMAE": 2.781
+    },
+    "index": {
+     "n": 26,
+     "gradeN": 25,
+     "usage": 0.364,
+     "grade": 0.091,
+     "concordance": 0.533,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 26,
+     "gradeN": 25,
+     "usage": 0.363,
+     "grade": 0.088,
+     "concordance": 0.525,
+     "indexMAE": 0.468
+    },
+    "0.35": {
+     "n": 26,
+     "gradeN": 25,
+     "usage": 0.383,
+     "grade": 0.117,
+     "concordance": 0.538,
+     "indexMAE": 0.819
+    },
+    "0.5": {
+     "n": 26,
+     "gradeN": 25,
+     "usage": 0.366,
+     "grade": 0.122,
+     "concordance": 0.545,
+     "indexMAE": 1.171
+    },
+    "0.7": {
+     "n": 26,
+     "gradeN": 25,
+     "usage": 0.408,
+     "grade": 0.153,
+     "concordance": 0.562,
+     "indexMAE": 1.639
+    },
+    "served": {
+     "n": 26,
+     "gradeN": 25,
+     "usage": 0.37,
+     "grade": 0.093,
+     "concordance": 0.53,
+     "indexMAE": 0.579
+    }
+   }
+  },
+  "Current/RB": {
+   "n": 35,
+   "min": 72,
+   "median": 80,
+   "max": 89,
+   "confidence": {
+    "high": 23,
+    "medium": 11,
+    "limited": 1
+   },
+   "tiers": {
+    "Elite": 2,
+    "Strong": 10,
+    "Rotation": 16,
+    "Fallback": 7
+   },
+   "comparison": {
+    "v3": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.062,
+     "grade": 0.698,
+     "concordance": 0.755,
+     "indexMAE": 2.911
+    },
+    "index": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": -0.195,
+     "grade": 0.43,
+     "concordance": 0.649,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": -0.205,
+     "grade": 0.445,
+     "concordance": 0.658,
+     "indexMAE": 0.433
+    },
+    "0.35": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": -0.205,
+     "grade": 0.452,
+     "concordance": 0.665,
+     "indexMAE": 0.758
+    },
+    "0.5": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": -0.201,
+     "grade": 0.454,
+     "concordance": 0.662,
+     "indexMAE": 1.083
+    },
+    "0.7": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": -0.147,
+     "grade": 0.486,
+     "concordance": 0.677,
+     "indexMAE": 1.516
+    },
+    "served": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": -0.192,
+     "grade": 0.447,
+     "concordance": 0.66,
+     "indexMAE": 0.525
+    }
+   }
+  },
+  "Current/CB": {
+   "n": 87,
+   "min": 74,
+   "median": 81,
+   "max": 89,
+   "confidence": {
+    "high": 51,
+    "medium": 30,
+    "limited": 6
+   },
+   "tiers": {
+    "Elite": 11,
+    "Strong": 29,
+    "Rotation": 35,
+    "Fallback": 12
+   },
+   "comparison": {
+    "v3": {
+     "n": 48,
+     "gradeN": 47,
+     "usage": 0.105,
+     "grade": 0.634,
+     "concordance": 0.719,
+     "indexMAE": 2.243
+    },
+    "index": {
+     "n": 48,
+     "gradeN": 47,
+     "usage": 0.048,
+     "grade": 0.644,
+     "concordance": 0.724,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 48,
+     "gradeN": 47,
+     "usage": 0.053,
+     "grade": 0.647,
+     "concordance": 0.724,
+     "indexMAE": 0.469
+    },
+    "0.35": {
+     "n": 48,
+     "gradeN": 47,
+     "usage": 0.045,
+     "grade": 0.656,
+     "concordance": 0.73,
+     "indexMAE": 0.82
+    },
+    "0.5": {
+     "n": 48,
+     "gradeN": 47,
+     "usage": 0.043,
+     "grade": 0.642,
+     "concordance": 0.723,
+     "indexMAE": 1.171
+    },
+    "0.7": {
+     "n": 48,
+     "gradeN": 47,
+     "usage": 0.03,
+     "grade": 0.599,
+     "concordance": 0.714,
+     "indexMAE": 1.64
+    },
+    "served": {
+     "n": 48,
+     "gradeN": 47,
+     "usage": 0.038,
+     "grade": 0.652,
+     "concordance": 0.728,
+     "indexMAE": 0.509
+    }
+   }
+  },
+  "Current/LB": {
+   "n": 27,
+   "min": 75,
+   "median": 81,
+   "max": 90,
+   "confidence": {
+    "medium": 10,
+    "high": 15,
+    "limited": 2
+   },
+   "tiers": {
+    "World-class": 1,
+    "Elite": 1,
+    "Strong": 10,
+    "Rotation": 13,
+    "Fallback": 2
+   },
+   "comparison": {
+    "v3": {
+     "n": 19,
+     "gradeN": 18,
+     "usage": -0.001,
+     "grade": 0.645,
+     "concordance": 0.739,
+     "indexMAE": 3.284
+    },
+    "index": {
+     "n": 19,
+     "gradeN": 18,
+     "usage": -0.247,
+     "grade": 0.546,
+     "concordance": 0.699,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 19,
+     "gradeN": 18,
+     "usage": -0.267,
+     "grade": 0.511,
+     "concordance": 0.68,
+     "indexMAE": 0.554
+    },
+    "0.35": {
+     "n": 19,
+     "gradeN": 18,
+     "usage": -0.286,
+     "grade": 0.484,
+     "concordance": 0.66,
+     "indexMAE": 0.97
+    },
+    "0.5": {
+     "n": 19,
+     "gradeN": 18,
+     "usage": -0.311,
+     "grade": 0.494,
+     "concordance": 0.68,
+     "indexMAE": 1.385
+    },
+    "0.7": {
+     "n": 19,
+     "gradeN": 18,
+     "usage": -0.318,
+     "grade": 0.449,
+     "concordance": 0.667,
+     "indexMAE": 1.94
+    },
+    "served": {
+     "n": 19,
+     "gradeN": 18,
+     "usage": -0.281,
+     "grade": 0.53,
+     "concordance": 0.69,
+     "indexMAE": 0.494
+    }
+   }
+  },
+  "Current/DM": {
+   "n": 43,
+   "min": 75,
+   "median": 81,
+   "max": 91,
+   "confidence": {
+    "medium": 17,
+    "high": 22,
+    "limited": 4
+   },
+   "tiers": {
+    "World-class": 2,
+    "Elite": 2,
+    "Strong": 16,
+    "Rotation": 19,
+    "Fallback": 4
+   },
+   "comparison": {
+    "v3": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.058,
+     "grade": 0.748,
+     "concordance": 0.77,
+     "indexMAE": 2.956
+    },
+    "index": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": 0.096,
+     "grade": 0.697,
+     "concordance": 0.761,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": 0.045,
+     "grade": 0.754,
+     "concordance": 0.783,
+     "indexMAE": 0.507
+    },
+    "0.35": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": 0.019,
+     "grade": 0.746,
+     "concordance": 0.783,
+     "indexMAE": 0.887
+    },
+    "0.5": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.017,
+     "grade": 0.747,
+     "concordance": 0.783,
+     "indexMAE": 1.268
+    },
+    "0.7": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.077,
+     "grade": 0.702,
+     "concordance": 0.772,
+     "indexMAE": 1.775
+    },
+    "served": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": 0.001,
+     "grade": 0.737,
+     "concordance": 0.779,
+     "indexMAE": 0.47
+    }
+   }
+  },
+  "Current/CM": {
+   "n": 54,
+   "min": 72,
+   "median": 82.0,
+   "max": 91,
+   "confidence": {
+    "high": 23,
+    "medium": 25,
+    "limited": 6
+   },
+   "tiers": {
+    "World-class": 1,
+    "Elite": 7,
+    "Strong": 20,
+    "Rotation": 22,
+    "Fallback": 4
+   },
+   "comparison": {
+    "v3": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.221,
+     "grade": 0.722,
+     "concordance": 0.773,
+     "indexMAE": 2.71
+    },
+    "index": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.084,
+     "grade": 0.819,
+     "concordance": 0.835,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.134,
+     "grade": 0.813,
+     "concordance": 0.825,
+     "indexMAE": 0.501
+    },
+    "0.35": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.179,
+     "grade": 0.774,
+     "concordance": 0.8,
+     "indexMAE": 0.877
+    },
+    "0.5": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.193,
+     "grade": 0.771,
+     "concordance": 0.8,
+     "indexMAE": 1.254
+    },
+    "0.7": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.222,
+     "grade": 0.712,
+     "concordance": 0.764,
+     "indexMAE": 1.755
+    },
+    "served": {
+     "n": 24,
+     "gradeN": 24,
+     "usage": -0.123,
+     "grade": 0.809,
+     "concordance": 0.822,
+     "indexMAE": 0.601
+    }
+   }
+  },
+  "Current/AM": {
+   "n": 35,
+   "min": 72,
+   "median": 82,
+   "max": 90,
+   "confidence": {
+    "high": 16,
+    "medium": 13,
+    "limited": 6
+   },
+   "tiers": {
+    "World-class": 1,
+    "Elite": 5,
+    "Strong": 18,
+    "Rotation": 8,
+    "Fallback": 3
+   },
+   "comparison": {
+    "v3": {
+     "n": 21,
+     "gradeN": 21,
+     "usage": -0.479,
+     "grade": 0.443,
+     "concordance": 0.655,
+     "indexMAE": 3.536
+    },
+    "index": {
+     "n": 21,
+     "gradeN": 21,
+     "usage": -0.018,
+     "grade": 0.265,
+     "concordance": 0.595,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 21,
+     "gradeN": 21,
+     "usage": -0.129,
+     "grade": 0.321,
+     "concordance": 0.624,
+     "indexMAE": 0.697
+    },
+    "0.35": {
+     "n": 21,
+     "gradeN": 21,
+     "usage": -0.264,
+     "grade": 0.366,
+     "concordance": 0.643,
+     "indexMAE": 1.22
+    },
+    "0.5": {
+     "n": 21,
+     "gradeN": 21,
+     "usage": -0.397,
+     "grade": 0.343,
+     "concordance": 0.629,
+     "indexMAE": 1.744
+    },
+    "0.7": {
+     "n": 21,
+     "gradeN": 21,
+     "usage": -0.459,
+     "grade": 0.303,
+     "concordance": 0.619,
+     "indexMAE": 2.441
+    },
+    "served": {
+     "n": 21,
+     "gradeN": 21,
+     "usage": -0.14,
+     "grade": 0.344,
+     "concordance": 0.631,
+     "indexMAE": 0.764
+    }
+   }
+  },
+  "Current/RW": {
+   "n": 35,
+   "min": 74,
+   "median": 81,
+   "max": 91,
+   "confidence": {
+    "high": 19,
+    "limited": 4,
+    "medium": 12
+   },
+   "tiers": {
+    "World-class": 3,
+    "Elite": 3,
+    "Strong": 7,
+    "Rotation": 20,
+    "Fallback": 2
+   },
+   "comparison": {
+    "v3": {
+     "n": 21,
+     "gradeN": 19,
+     "usage": 0.215,
+     "grade": 0.583,
+     "concordance": 0.713,
+     "indexMAE": 2.595
+    },
+    "index": {
+     "n": 21,
+     "gradeN": 19,
+     "usage": 0.33,
+     "grade": 0.586,
+     "concordance": 0.719,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 21,
+     "gradeN": 19,
+     "usage": 0.334,
+     "grade": 0.589,
+     "concordance": 0.719,
+     "indexMAE": 0.487
+    },
+    "0.35": {
+     "n": 21,
+     "gradeN": 19,
+     "usage": 0.29,
+     "grade": 0.533,
+     "concordance": 0.69,
+     "indexMAE": 0.853
+    },
+    "0.5": {
+     "n": 21,
+     "gradeN": 19,
+     "usage": 0.286,
+     "grade": 0.588,
+     "concordance": 0.719,
+     "indexMAE": 1.218
+    },
+    "0.7": {
+     "n": 21,
+     "gradeN": 19,
+     "usage": 0.179,
+     "grade": 0.57,
+     "concordance": 0.702,
+     "indexMAE": 1.705
+    },
+    "served": {
+     "n": 21,
+     "gradeN": 19,
+     "usage": 0.327,
+     "grade": 0.598,
+     "concordance": 0.716,
+     "indexMAE": 0.464
+    }
+   }
+  },
+  "Current/LW": {
+   "n": 44,
+   "min": 75,
+   "median": 81.0,
+   "max": 90,
+   "confidence": {
+    "high": 23,
+    "medium": 13,
+    "limited": 8
+   },
+   "tiers": {
+    "World-class": 1,
+    "Elite": 4,
+    "Strong": 13,
+    "Rotation": 21,
+    "Fallback": 5
+   },
+   "comparison": {
+    "v3": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.196,
+     "grade": 0.72,
+     "concordance": 0.782,
+     "indexMAE": 2.283
+    },
+    "index": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.109,
+     "grade": 0.734,
+     "concordance": 0.775,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.128,
+     "grade": 0.772,
+     "concordance": 0.794,
+     "indexMAE": 0.477
+    },
+    "0.35": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.084,
+     "grade": 0.75,
+     "concordance": 0.778,
+     "indexMAE": 0.834
+    },
+    "0.5": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.123,
+     "grade": 0.757,
+     "concordance": 0.782,
+     "indexMAE": 1.192
+    },
+    "0.7": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.086,
+     "grade": 0.72,
+     "concordance": 0.769,
+     "indexMAE": 1.669
+    },
+    "served": {
+     "n": 26,
+     "gradeN": 26,
+     "usage": 0.108,
+     "grade": 0.748,
+     "concordance": 0.775,
+     "indexMAE": 0.504
+    }
+   }
+  },
+  "Current/ST": {
+   "n": 63,
+   "min": 75,
+   "median": 81,
+   "max": 91,
+   "confidence": {
+    "high": 32,
+    "medium": 21,
+    "limited": 10
+   },
+   "tiers": {
+    "World-class": 4,
+    "Elite": 3,
+    "Strong": 23,
+    "Rotation": 28,
+    "Fallback": 5
+   },
+   "comparison": {
+    "v3": {
+     "n": 34,
+     "gradeN": 33,
+     "usage": 0.013,
+     "grade": 0.742,
+     "concordance": 0.778,
+     "indexMAE": 2.846
+    },
+    "index": {
+     "n": 34,
+     "gradeN": 33,
+     "usage": -0.031,
+     "grade": 0.629,
+     "concordance": 0.738,
+     "indexMAE": 0.0
+    },
+    "0.2": {
+     "n": 34,
+     "gradeN": 33,
+     "usage": -0.039,
+     "grade": 0.683,
+     "concordance": 0.758,
+     "indexMAE": 0.45
+    },
+    "0.35": {
+     "n": 34,
+     "gradeN": 33,
+     "usage": -0.033,
+     "grade": 0.723,
+     "concordance": 0.769,
+     "indexMAE": 0.788
+    },
+    "0.5": {
+     "n": 34,
+     "gradeN": 33,
+     "usage": -0.028,
+     "grade": 0.735,
+     "concordance": 0.769,
+     "indexMAE": 1.126
+    },
+    "0.7": {
+     "n": 34,
+     "gradeN": 33,
+     "usage": -0.036,
+     "grade": 0.73,
+     "concordance": 0.769,
+     "indexMAE": 1.577
+    },
+    "served": {
+     "n": 34,
+     "gradeN": 33,
+     "usage": -0.046,
+     "grade": 0.664,
+     "concordance": 0.746,
+     "indexMAE": 0.494
+    }
+   }
+  },
+  "All-Time/GK": {
+   "n": 19,
+   "min": 84,
+   "median": 91,
+   "max": 98,
+   "confidence": {
+    "high": 12,
+    "medium": 6,
+    "limited": 1
+   },
+   "tiers": {
+    "Generational": 3,
+    "World-class": 8,
+    "Elite": 6,
+    "Strong": 2
+   }
+  },
+  "All-Time/RB": {
+   "n": 19,
+   "min": 82,
+   "median": 88,
+   "max": 92,
+   "confidence": {
+    "high": 6,
+    "limited": 4,
+    "medium": 9
+   },
+   "tiers": {
+    "World-class": 4,
+    "Elite": 8,
+    "Strong": 7
+   }
+  },
+  "All-Time/CB": {
+   "n": 38,
+   "min": 83,
+   "median": 88.0,
+   "max": 96,
+   "confidence": {
+    "high": 22,
+    "medium": 13,
+    "limited": 3
+   },
+   "tiers": {
+    "Generational": 1,
+    "World-class": 7,
+    "Elite": 20,
+    "Strong": 10
+   }
+  },
+  "All-Time/LB": {
+   "n": 19,
+   "min": 83,
+   "median": 89,
+   "max": 93,
+   "confidence": {
+    "high": 10,
+    "medium": 7,
+    "limited": 2
+   },
+   "tiers": {
+    "World-class": 9,
+    "Elite": 6,
+    "Strong": 4
+   }
+  },
+  "All-Time/DM": {
+   "n": 19,
+   "min": 82,
+   "median": 88,
+   "max": 96,
+   "confidence": {
+    "high": 10,
+    "medium": 8,
+    "limited": 1
+   },
+   "tiers": {
+    "Generational": 1,
+    "World-class": 4,
+    "Elite": 8,
+    "Strong": 6
+   }
+  },
+  "All-Time/CM": {
+   "n": 19,
+   "min": 81,
+   "median": 88,
+   "max": 92,
+   "confidence": {
+    "high": 9,
+    "medium": 7,
+    "limited": 3
+   },
+   "tiers": {
+    "World-class": 6,
+    "Elite": 9,
+    "Strong": 3,
+    "Rotation": 1
+   }
+  },
+  "All-Time/AM": {
+   "n": 19,
+   "min": 82,
+   "median": 88,
+   "max": 97,
+   "confidence": {
+    "high": 12,
+    "limited": 2,
+    "medium": 5
+   },
+   "tiers": {
+    "Generational": 3,
+    "World-class": 6,
+    "Elite": 6,
+    "Strong": 4
+   }
+  },
+  "All-Time/RW": {
+   "n": 19,
+   "min": 82,
+   "median": 88,
+   "max": 98,
+   "confidence": {
+    "high": 11,
+    "limited": 3,
+    "medium": 5
+   },
+   "tiers": {
+    "Generational": 1,
+    "World-class": 5,
+    "Elite": 8,
+    "Strong": 5
+   }
+  },
+  "All-Time/LW": {
+   "n": 19,
+   "min": 82,
+   "median": 88,
+   "max": 98,
+   "confidence": {
+    "high": 11,
+    "limited": 1,
+    "medium": 7
+   },
+   "tiers": {
+    "Generational": 4,
+    "World-class": 2,
+    "Elite": 6,
+    "Strong": 7
+   }
+  },
+  "All-Time/ST": {
+   "n": 19,
+   "min": 82,
+   "median": 89,
+   "max": 95,
+   "confidence": {
+    "high": 8,
+    "medium": 9,
+    "limited": 2
+   },
+   "tiers": {
+    "Generational": 5,
+    "World-class": 4,
+    "Elite": 5,
+    "Strong": 5
+   }
+  }
+ },
+ "profiles": {
+  "Current/gianluigi-donnarumma": {
+   "grade": 89,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5152,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/thibaut-courtois": {
+   "grade": 89,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5580,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jan-oblak": {
+   "grade": 88,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5940,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/david-raya": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6750,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/gregor-kobel": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5940,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-561613": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6120,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-459763": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6390,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-182906": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6591,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alisson": {
+   "grade": 86,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 4849,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/diogo-costa": {
+   "grade": 86,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-338670": {
+   "grade": 86,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6840,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/emiliano-martinez": {
+   "grade": 85,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6031,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jordan-pickford": {
+   "grade": 85,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6840,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-318470": {
+   "grade": 84,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 2228,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-262396": {
+   "grade": 84,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5220,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/yann-sommer": {
+   "grade": 84,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5931,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-59377": {
+   "grade": 83,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6480,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-238223": {
+   "grade": 83,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-238537": {
+   "grade": 83,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6840,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/giorgi-mamardashvili": {
+   "grade": 82,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 3928,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/manuel-neuer": {
+   "grade": 82,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 3840,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-55089": {
+   "grade": 82,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5580,
+   "flags": [
+    "event divergence"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-743515": {
+   "grade": 82,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 2970,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/senne-lammens": {
+   "grade": 82,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 2880,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-207834": {
+   "grade": 82,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-226012": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6840,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/dean-henderson": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6750,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-316884": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5400,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-229604": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5670,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-242359": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": 720,
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-463600": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 4590,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/matz-sels": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6087,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-301238": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5625,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-284270": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 4700,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-234811": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 1350,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-257474": {
+   "grade": 81,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5760,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alex-meret": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 3986,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-537844": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/bart-verbruggen": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6660,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-361256": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 2834,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-346551": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5646,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-128969": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 4500,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-403151": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5921,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/robin-roefs": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 3150,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-292199": {
+   "grade": 80,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-284430": {
+   "grade": 79,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 3240,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/caoimhin-kelleher": {
+   "grade": 79,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 4230,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/james-trafford": {
+   "grade": 79,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": 360,
+   "flags": [
+    "material shift",
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-834397": {
+   "grade": 79,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 2970,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/bernd-leno": {
+   "grade": 78,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6840,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/-or-e-petrovic": {
+   "grade": 78,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 6210,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-912902": {
+   "grade": 77,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 5485,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nick-pope": {
+   "grade": 77,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 4937,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/antonin-kinsky": {
+   "grade": 76,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 1170,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/martin-dubravka": {
+   "grade": 76,
+   "position": "GK",
+   "confidence": "high",
+   "sample": 4050,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/karl-darlow": {
+   "grade": 75,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": 1980,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/achraf-hakimi": {
+   "grade": 89,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 3441,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-282411": {
+   "grade": 86,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4697,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jules-kounde": {
+   "grade": 85,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4875,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-223967": {
+   "grade": 85,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 3701,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jurrien-timber": {
+   "grade": 84,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4879,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-601883": {
+   "grade": 84,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4547,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/reece-james": {
+   "grade": 84,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 3033,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/trent-alexander-arnold": {
+   "grade": 84,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 3546,
+   "flags": [
+    "no second EA match"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/pedro-porro": {
+   "grade": 83,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 5420,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/denzel-dumfries": {
+   "grade": 82,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 3278,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-169880": {
+   "grade": 82,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 5608,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/julian-ryerson": {
+   "grade": 82,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4542,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/daniel-munoz": {
+   "grade": 81,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 5636,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jeremie-frimpong": {
+   "grade": 81,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 3394,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-483046": {
+   "grade": 81,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 2740,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ben-white": {
+   "grade": 80,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 1926,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/matty-cash": {
+   "grade": 80,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 5097,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/michael-kayode": {
+   "grade": 80,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 3801,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nordi-mukiele": {
+   "grade": 80,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 3691,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-157672": {
+   "grade": 80,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4091,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-964580": {
+   "grade": 80,
+   "position": "RB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "role split with LB",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-331505": {
+   "grade": 80,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4708,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/conor-bradley": {
+   "grade": 78,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 1687,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/diogo-dalot": {
+   "grade": 78,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 5429,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-895937": {
+   "grade": 78,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 3084,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/mats-wieffer": {
+   "grade": 78,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 2959,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nahuel-molina": {
+   "grade": 78,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 2913,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ola-aina": {
+   "grade": 78,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4593,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/kenny-tete": {
+   "grade": 77,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 3581,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/trai-hume": {
+   "grade": 77,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 3037,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/james-justin": {
+   "grade": 75,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4844,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/jayden-bogle": {
+   "grade": 75,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 2809,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/timothy-castagne": {
+   "grade": 75,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 3523,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/jake-o-brien": {
+   "grade": 74,
+   "position": "RB",
+   "confidence": "high",
+   "sample": 4705,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/adam-smith": {
+   "grade": 72,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": 2699,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/gabriel-magalhaes": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5116,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/virgil-van-dijk": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6750,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/marquinhos": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2774,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/william-saliba": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5656,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/willian-pacho": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4045,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/dayot-upamecano": {
+   "grade": 87,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3558,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jonathan-tah": {
+   "grade": 87,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4994,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nico-schlotterbeck": {
+   "grade": 87,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4504,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ruben-dias": {
+   "grade": 87,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4422,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/alessandro-bastoni": {
+   "grade": 86,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4669,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/pau-cubarsi": {
+   "grade": 86,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5328,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-176553": {
+   "grade": 85,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2060,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-516716": {
+   "grade": 85,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2715,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-466794": {
+   "grade": 85,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4305,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ibrahima-konate": {
+   "grade": 85,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5665,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-193004": {
+   "grade": 85,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4827,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/antonio-rudiger": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3790,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ezri-konsa": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5973,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/josko-gvardiol": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4653,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/marc-guehi": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6210,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/minjae-kim": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3910,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/piero-hincapie": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2670,
+   "flags": [
+    "role split with LB"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/eder-militao": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2081,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-257732": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5206,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-404418": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2434,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-256448": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6210,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/harry-maguire": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3431,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-284730": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4840,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-124502": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5401,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-93740": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5174,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-763079": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1933,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-564545": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5087,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-371149": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6103,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-425918": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1132,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-243028": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2535,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-303219": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4576,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-186590": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 994,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/malick-thiaw": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4767,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-326031": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3298,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-291200": {
+   "grade": 82,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5483,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-386446": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4445,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-890290": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4459,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jan-paul-van-hecke": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6171,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-250845": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 3171,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-93128": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-480762": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2991,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/luka-vuskovic": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2441,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-844637": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1382,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/marcos-senesi": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4409,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/maxence-lacroix": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6205,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-204069": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": 381,
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/murillo": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5324,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-361914": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 3162,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nikola-milenkovic": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6705,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-974982": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-399776": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3696,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-351809": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3942,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-361093": {
+   "grade": 81,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2256,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/benjamin-pavard": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1584,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-524000": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5176,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-341429": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "no second EA match",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-549006": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/james-tarkowski": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6254,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/joachim-andersen": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5547,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-281769": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2096,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/micky-van-de-ven": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4061,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-585949": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5617,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ronald-araujo": {
+   "grade": 80,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1838,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jarrad-branthwaite": {
+   "grade": 79,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 3214,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/levi-colwill": {
+   "grade": 79,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 3149,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/omar-alderete": {
+   "grade": 79,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5780,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/chris-richards": {
+   "grade": 78,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 4751,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/joe-gomez": {
+   "grade": 78,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1170,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-1018938": {
+   "grade": 78,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3150,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nathan-collins": {
+   "grade": 78,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 6392,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/calvin-bassey": {
+   "grade": 77,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5618,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/dan-ballard": {
+   "grade": 77,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2148,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/james-hill": {
+   "grade": 77,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2576,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jeremy-jacquet": {
+   "grade": 77,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2602,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-923831": {
+   "grade": 77,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2917,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-655217": {
+   "grade": 77,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1832,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/sepp-van-den-berg": {
+   "grade": 77,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 5349,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/antonio-silva": {
+   "grade": 76,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "material shift",
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/joe-rodon": {
+   "grade": 76,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2953,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/michael-keane": {
+   "grade": 76,
+   "position": "CB",
+   "confidence": "high",
+   "sample": 3665,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/pascal-struijk": {
+   "grade": 75,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 2937,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ethan-pinnock": {
+   "grade": 74,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": 1913,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nuno-mendes": {
+   "grade": 90,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 2934,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/federico-dimarco": {
+   "grade": 86,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 4933,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alejandro-grimaldo": {
+   "grade": 85,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 5167,
+   "flags": [
+    "role split with LW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/marc-cucurella": {
+   "grade": 85,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 5700,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-282660": {
+   "grade": 84,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 4670,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alejandro-balde": {
+   "grade": 83,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 4166,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-318204": {
+   "grade": 83,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 4344,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/lewis-hall": {
+   "grade": 83,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 4371,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alphonso-davies": {
+   "grade": 82,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 2095,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-743413": {
+   "grade": 82,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 3180,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-339808": {
+   "grade": 82,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 2696,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-811778": {
+   "grade": 82,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 2340,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-459658": {
+   "grade": 81,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 5016,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-323910": {
+   "grade": 81,
+   "position": "LB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/milos-kerkez": {
+   "grade": 81,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 5643,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/riccardo-calafiori": {
+   "grade": 81,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 2691,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/adrien-truffert": {
+   "grade": 80,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 6142,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/andrew-robertson": {
+   "grade": 80,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 3680,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/antonee-robinson": {
+   "grade": 80,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 4659,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-572675": {
+   "grade": 80,
+   "position": "LB",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "role split with LW",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/neco-williams": {
+   "grade": 80,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 5805,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/ian-maatsen": {
+   "grade": 79,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 2779,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tyrick-mitchell": {
+   "grade": 79,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 6355,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/gabriel-gudmundsson": {
+   "grade": 78,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 4448,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/luke-shaw": {
+   "grade": 78,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 3231,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/vitalii-mykolenko": {
+   "grade": 76,
+   "position": "LB",
+   "confidence": "high",
+   "sample": 6044,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/leif-davis": {
+   "grade": 75,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": 2746,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/vitinha": {
+   "grade": 91,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 4156,
+   "flags": [
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/rodri": {
+   "grade": 90,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 1513,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/joshua-kimmich": {
+   "grade": 89,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5127,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/moises-caicedo": {
+   "grade": 86,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 6158,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/aurelien-tchouameni": {
+   "grade": 85,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5314,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-111455": {
+   "grade": 85,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5794,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/hakan-calhanoglu": {
+   "grade": 85,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 3610,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-265088": {
+   "grade": 85,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5844,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ryan-gravenberch": {
+   "grade": 85,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 6164,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/aleksandar-pavlovic": {
+   "grade": 84,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 2916,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-443710": {
+   "grade": 84,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5493,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/martin-zubimendi": {
+   "grade": 84,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5963,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/sandro-tonali": {
+   "grade": 84,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5174,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/boubacar-kamara": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 3151,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/elliot-anderson": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 6076,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-461496": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-225083": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/stanislav-lobotka": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 5087,
+   "flags": [
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-16306": {
+   "grade": 82,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 4106,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/james-garner": {
+   "grade": 82,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5013,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/adam-wharton": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 3898,
+   "flags": [
+    "material shift",
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-485706": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 3407,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-84301": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5026,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-334526": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 4182,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-257455": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 2883,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-318077": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-133179": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 5762,
+   "flags": [
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-404950": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 4784,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-167799": {
+   "grade": 81,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 5381,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-199248": {
+   "grade": 80,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 5150,
+   "flags": [
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/mateus-fernandes": {
+   "grade": 80,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 5943,
+   "flags": [
+    "material shift",
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/anton-stach": {
+   "grade": 79,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 4968,
+   "flags": [
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/ethan-ampadu": {
+   "grade": 79,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 3123,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-347900": {
+   "grade": 79,
+   "position": "DM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "role split with CB",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-689505": {
+   "grade": 79,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 3035,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-667457": {
+   "grade": 79,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 2838,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-973085": {
+   "grade": 78,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 4347,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/marc-bernal": {
+   "grade": 78,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 795,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tyler-adams": {
+   "grade": 78,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 3743,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/romeo-lavia": {
+   "grade": 77,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 1178,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/vitaly-janelt": {
+   "grade": 77,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 3736,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/yehor-yarmoliuk": {
+   "grade": 77,
+   "position": "DM",
+   "confidence": "high",
+   "sample": 4137,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tim-iroegbunam": {
+   "grade": 75,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": 2087,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/pedri": {
+   "grade": 91,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4999,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/joao-neves": {
+   "grade": 89,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 3144,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/declan-rice": {
+   "grade": 88,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 5932,
+   "flags": [
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/federico-valverde": {
+   "grade": 88,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 5778,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/fabian-ruiz": {
+   "grade": 87,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 3058,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/frenkie-de-jong": {
+   "grade": 87,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2787,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/nicolo-barella": {
+   "grade": 87,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 5059,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-27992": {
+   "grade": 86,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4651,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-261504": {
+   "grade": 85,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4133,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/bruno-guimaraes": {
+   "grade": 85,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 5737,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/enzo-fernandez": {
+   "grade": 85,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 6067,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-406640": {
+   "grade": 85,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 3695,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-315969": {
+   "grade": 85,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2793,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/youri-tielemans": {
+   "grade": 85,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4894,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-182913": {
+   "grade": 84,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 5033,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/warren-zaire-emery": {
+   "grade": 84,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4505,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alexis-mac-allister": {
+   "grade": 83,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 5282,
+   "flags": [
+    "no second EA match"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-401578": {
+   "grade": 83,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2255,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/gavi": {
+   "grade": 83,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 1678,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-775605": {
+   "grade": 83,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4002,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-181136": {
+   "grade": 83,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 3039,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-255901": {
+   "grade": 83,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2113,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/corentin-tolisso": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4646,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/eduardo-camavinga": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2628,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-74229": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4163,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-454567": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-926993": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-607854": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-223367": {
+   "grade": 81,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/john-mcginn": {
+   "grade": 81,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 4416,
+   "flags": [
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-463618": {
+   "grade": 81,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4790,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-918969": {
+   "grade": 81,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 3915,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-338424": {
+   "grade": 81,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2632,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-357885": {
+   "grade": 81,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4701,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-1097139": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 3492,
+   "flags": [
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-553469": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/kiernan-dewsbury-hall": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2635,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/kobbie-mainoo": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 3326,
+   "flags": [
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-106987": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 3435,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-232454": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4571,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-332889": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 4332,
+   "flags": [
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-332697": {
+   "grade": 80,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 5161,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/enzo-le-fee": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2944,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-333241": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4357,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-927353": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2094,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-727089": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2894,
+   "flags": [
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-485963": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "high",
+   "sample": 4375,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/pascal-gro-": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2956,
+   "flags": [
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-903693": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2494,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-849410": {
+   "grade": 79,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2170,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/diego-gomez": {
+   "grade": 77,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 2648,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/joao-gomes": {
+   "grade": 77,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 5830,
+   "flags": [
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/archie-gray": {
+   "grade": 76,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": 3264,
+   "flags": [
+    "material shift",
+    "role split with DM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/harrison-armstrong": {
+   "grade": 72,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": 537,
+   "flags": [
+    "material shift",
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/jude-bellingham": {
+   "grade": 90,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 4411,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/bruno-fernandes": {
+   "grade": 88,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 6090,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jamal-musiala": {
+   "grade": 88,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 2489,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/florian-wirtz": {
+   "grade": 87,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 4743,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/fermin-lopez": {
+   "grade": 86,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 3052,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/rayan-cherki": {
+   "grade": 86,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 3847,
+   "flags": [
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/cole-palmer": {
+   "grade": 85,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 5160,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/dominik-szoboszlai": {
+   "grade": 85,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 5729,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-88755": {
+   "grade": 85,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 2884,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/martin-degaard": {
+   "grade": 85,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 3698,
+   "flags": [
+    "material shift",
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/arda-guler": {
+   "grade": 84,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 3299,
+   "flags": [
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-241641": {
+   "grade": 84,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 5561,
+   "flags": [
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/dani-olmo": {
+   "grade": 84,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 3299,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-479999": {
+   "grade": 84,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 4500,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/phil-foden": {
+   "grade": 84,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 3892,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/morgan-rogers": {
+   "grade": 83,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 6414,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/nicolas-paz": {
+   "grade": 83,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 5581,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-435772": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 4267,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/florian-thauvin": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 4431,
+   "flags": [
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-137576": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-296622": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": 745,
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/morgan-gibbs-white": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 5932,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-261927": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-606752": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-324278": {
+   "grade": 81,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 4411,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/kang-in-lee": {
+   "grade": 81,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 3187,
+   "flags": [
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-571020": {
+   "grade": 81,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 3429,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-258626": {
+   "grade": 81,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-566931": {
+   "grade": 81,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 2157,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-905011": {
+   "grade": 80,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 1859,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/julio-enciso": {
+   "grade": 78,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 3070,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/marcus-tavernier": {
+   "grade": 78,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 4676,
+   "flags": [
+    "role split with LW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-654982": {
+   "grade": 77,
+   "position": "AM",
+   "confidence": "high",
+   "sample": 3837,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/daichi-kamada": {
+   "grade": 77,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": 3502,
+   "flags": [
+    "material shift",
+    "role split with CM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/james-mcatee": {
+   "grade": 72,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": 362,
+   "flags": [
+    "limited",
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/lamine-yamal": {
+   "grade": 91,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 5129,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-28003": {
+   "grade": 90,
+   "position": "RW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "role split with AM",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/michael-olise": {
+   "grade": 90,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4663,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/bukayo-saka": {
+   "grade": 87,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 3960,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/desire-doue": {
+   "grade": 87,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 3090,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-148455": {
+   "grade": 86,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 5525,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/antoine-semenyo": {
+   "grade": 84,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 6409,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/mason-greenwood": {
+   "grade": 84,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 5283,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-412363": {
+   "grade": 84,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 2617,
+   "flags": [
+    "role split with LW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/bryan-mbeumo": {
+   "grade": 83,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 6036,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-315779": {
+   "grade": 83,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 4100,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/giuliano-simeone": {
+   "grade": 82,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4059,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-343052": {
+   "grade": 82,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 3891,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-602105": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 2459,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-177843": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 1970,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-487474": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 3440,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-72047": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 2902,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-314875": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 6384,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/leroy-sane": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 1633,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/mohammed-kudus": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 4146,
+   "flags": [
+    "no second EA match"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/pedro-neto": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4924,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-368482": {
+   "grade": 81,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4015,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/brahim-diaz": {
+   "grade": 80,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 2689,
+   "flags": [
+    "no second EA match"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/federico-chiesa": {
+   "grade": 80,
+   "position": "RW",
+   "confidence": "limited",
+   "sample": 400,
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/harry-wilson": {
+   "grade": 80,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 3854,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/ismaila-sarr": {
+   "grade": 80,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4895,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/noni-madueke": {
+   "grade": 80,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 3286,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/yankuba-minteh": {
+   "grade": 80,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 4252,
+   "flags": [
+    "no second EA match"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/amad-diallo": {
+   "grade": 79,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4252,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/dango-ouattara": {
+   "grade": 79,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4291,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-668951": {
+   "grade": 79,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": 3966,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-358504": {
+   "grade": 79,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 5253,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jamie-leweling": {
+   "grade": 78,
+   "position": "RW",
+   "confidence": "high",
+   "sample": 4050,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-945021": {
+   "grade": 77,
+   "position": "RW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/abdul-fatawu": {
+   "grade": 74,
+   "position": "RW",
+   "confidence": "limited",
+   "sample": 577,
+   "flags": [
+    "material shift",
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/vinicius-junior": {
+   "grade": 90,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 5082,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/khvicha-kvaratskhelia": {
+   "grade": 89,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2670,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/luis-diaz": {
+   "grade": 89,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4860,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/raphinha": {
+   "grade": 89,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4232,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/bradley-barcola": {
+   "grade": 86,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3942,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jeremy-doku": {
+   "grade": 85,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3317,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-845654": {
+   "grade": 85,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 5246,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-709187": {
+   "grade": 85,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3685,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/yan-diomande": {
+   "grade": 85,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 3027,
+   "flags": [
+    "material shift",
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/karim-adeyemi": {
+   "grade": 83,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2661,
+   "flags": [
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/marcus-rashford": {
+   "grade": 83,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3188,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/matheus-cunha": {
+   "grade": 83,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 5103,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/rafael-leao": {
+   "grade": 83,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4189,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/anthony-gordon": {
+   "grade": 82,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4261,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-451677": {
+   "grade": 82,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/iliman-ndiaye": {
+   "grade": 82,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 5226,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-426620": {
+   "grade": 82,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-200512": {
+   "grade": 82,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-724520": {
+   "grade": 81,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-733576": {
+   "grade": 81,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 5217,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/cody-gakpo": {
+   "grade": 81,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4699,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jack-grealish": {
+   "grade": 81,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2366,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/kaoru-mitoma": {
+   "grade": 81,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4329,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-548111": {
+   "grade": 81,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4174,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-670103": {
+   "grade": 80,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-655488": {
+   "grade": 80,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 3379,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/harvey-barnes": {
+   "grade": 80,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3727,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-42460": {
+   "grade": 80,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-283735": {
+   "grade": 80,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4819,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-894914": {
+   "grade": 79,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3599,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-541537": {
+   "grade": 79,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/chris-fuhrich": {
+   "grade": 79,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3713,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-321247": {
+   "grade": 79,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 1784,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-1168219": {
+   "grade": 79,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 1957,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-195332": {
+   "grade": 79,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/alex-iwobi": {
+   "grade": 78,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 5428,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/bazoumana-toure": {
+   "grade": 78,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2943,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/kevin-schade": {
+   "grade": 78,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 5066,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/mathys-tel": {
+   "grade": 78,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2292,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alejandro-garnacho": {
+   "grade": 77,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 3478,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/callum-hudson-odoi": {
+   "grade": 77,
+   "position": "LW",
+   "confidence": "high",
+   "sample": 4067,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-926952": {
+   "grade": 77,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2303,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/dwight-mcneil": {
+   "grade": 75,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2564,
+   "flags": [
+    "role split with RW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/jaidon-anthony": {
+   "grade": 75,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": 2743,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/erling-haaland": {
+   "grade": 91,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 5699,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/harry-kane": {
+   "grade": 91,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4771,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/kylian-mbappe": {
+   "grade": 91,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 5519,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/ousmane-dembele": {
+   "grade": 90,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2798,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/lautaro-martinez": {
+   "grade": 87,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4755,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-339314": {
+   "grade": 86,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3981,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/serhou-guirassy": {
+   "grade": 86,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4949,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/alexander-isak": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3483,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-8198": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/ferran-torres": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3093,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/hugo-ekitike": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4388,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/julian-alvarez": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4420,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/marcus-thuram": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4211,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-38253": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4337,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/victor-osimhen": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/viktor-gyokeres": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2254,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-125781": {
+   "grade": 84,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3957,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-242086": {
+   "grade": 84,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3689,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-206050": {
+   "grade": 84,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2775,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/serge-gnabry": {
+   "grade": 84,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2477,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-406040": {
+   "grade": 83,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2885,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/alexander-s-rloth": {
+   "grade": 83,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3541,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-326029": {
+   "grade": 83,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 1478,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-462250": {
+   "grade": 83,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 383,
+   "flags": [
+    "limited",
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-416090": {
+   "grade": 83,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-333647": {
+   "grade": 82,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3460,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/joao-pedro": {
+   "grade": 82,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4627,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-351478": {
+   "grade": 82,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4976,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-324358": {
+   "grade": 82,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 5462,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-445939": {
+   "grade": 82,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2188,
+   "flags": [
+    "role split with LW"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-46413": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 5919,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/benjamin-sesko": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4042,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/igor-thiago": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3284,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/kai-havertz": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2457,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-424784": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/maximilian-beier": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3626,
+   "flags": [
+    "role split with AM"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-364135": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4757,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/romelu-lukaku": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2870,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-324503": {
+   "grade": 81,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-521127": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-278359": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3881,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-108725": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3882,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/danny-welbeck": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4390,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-335457": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3367,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-503770": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 2871,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jean-philippe-mateta": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4876,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/jonathan-david": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4353,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-455661": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 1636,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-388165": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3466,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-433049": {
+   "grade": 80,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/georges-mikautadze": {
+   "grade": 79,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3562,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-955357": {
+   "grade": 79,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/lois-openda": {
+   "grade": 79,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3138,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/nicolas-jackson": {
+   "grade": 79,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3275,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/tm-991268": {
+   "grade": 79,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": 0,
+   "flags": [
+    "limited",
+    "index only"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/dominic-calvert-lewin": {
+   "grade": 78,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4355,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/dominic-solanke": {
+   "grade": 78,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3206,
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "Current/evanilson": {
+   "grade": 78,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 5094,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/tm-724129": {
+   "grade": 77,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 3443,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/rasmus-h-jlund": {
+   "grade": 77,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4783,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/liam-delap": {
+   "grade": 76,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 3751,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/thierno-barry": {
+   "grade": 75,
+   "position": "ST",
+   "confidence": "high",
+   "sample": 4254,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "Current/zian-flemming": {
+   "grade": 75,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": 1808,
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/iker-casillas": {
+   "grade": 98,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "184",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/manuel-neuer": {
+   "grade": 98,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "128",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gianluigi-buffon": {
+   "grade": 96,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "119",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/peter-schmeichel": {
+   "grade": 93,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "138",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/sepp-maier": {
+   "grade": 93,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "102",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/edwin-van-der-sar": {
+   "grade": 92,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "94",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/lev-yashin": {
+   "grade": 92,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "81",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/dino-zoff": {
+   "grade": 91,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "150",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ederson": {
+   "grade": 91,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "105",
+   "flags": [
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/gordon-banks": {
+   "grade": 91,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": "68",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/petr-cech": {
+   "grade": 90,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": "69",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/alisson": {
+   "grade": 89,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": "67",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/keylor-navas": {
+   "grade": 89,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/claudio-bravo": {
+   "grade": 88,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": "69",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/guillermo-ochoa": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "112",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/thibaut-courtois": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": "74",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/tim-howard": {
+   "grade": 87,
+   "position": "GK",
+   "confidence": "high",
+   "sample": "111",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/vincent-enyeama": {
+   "grade": 85,
+   "position": "GK",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/hugo-lloris": {
+   "grade": 84,
+   "position": "GK",
+   "confidence": "medium",
+   "sample": "107",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/berti-vogts": {
+   "grade": 92,
+   "position": "RB",
+   "confidence": "high",
+   "sample": "122",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/philipp-lahm": {
+   "grade": 91,
+   "position": "RB",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/dani-alves": {
+   "grade": 90,
+   "position": "RB",
+   "confidence": "high",
+   "sample": "131",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/manfred-kaltz": {
+   "grade": 90,
+   "position": "RB",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "material shift",
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/lilian-thuram": {
+   "grade": 89,
+   "position": "RB",
+   "confidence": "high",
+   "sample": "129",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/maicon": {
+   "grade": 89,
+   "position": "RB",
+   "confidence": "high",
+   "sample": "93",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/cafu": {
+   "grade": 88,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "86",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/carlos-alberto-torres": {
+   "grade": 88,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "78",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/djalma-santos": {
+   "grade": 88,
+   "position": "RB",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/giuseppe-bergomi": {
+   "grade": 88,
+   "position": "RB",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/pablo-zabaleta": {
+   "grade": 88,
+   "position": "RB",
+   "confidence": "high",
+   "sample": "86",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/wim-suurbier": {
+   "grade": 88,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "90",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/dani-carvajal": {
+   "grade": 85,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "55",
+   "flags": [
+    "material shift",
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/stephan-lichtsteiner": {
+   "grade": 85,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "122",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/bacary-sagna": {
+   "grade": 84,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "103",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/kyle-walker": {
+   "grade": 84,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "71",
+   "flags": [
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/alvaro-arbeloa": {
+   "grade": 84,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "82",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/darijo-srna": {
+   "grade": 83,
+   "position": "RB",
+   "confidence": "medium",
+   "sample": "129",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/glen-johnson": {
+   "grade": 82,
+   "position": "RB",
+   "confidence": "limited",
+   "sample": "76",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/franz-beckenbauer": {
+   "grade": 96,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "169",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/fabio-cannavaro": {
+   "grade": 92,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "74",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/franco-baresi": {
+   "grade": 92,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "214",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/sergio-ramos": {
+   "grade": 92,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "136",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/matthias-sammer": {
+   "grade": 91,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "71",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/bobby-moore": {
+   "grade": 90,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "198",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/claudio-gentile": {
+   "grade": 90,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/virgil-van-dijk": {
+   "grade": 90,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "90",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/carles-puyol": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "107",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gerard-pique": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/john-terry": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "105",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/leonardo-bonucci": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "99",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/nemanja-vidic": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "125",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/rio-ferdinand": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "92",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ronald-koeman": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "124",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ruben-dias": {
+   "grade": 89,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "87",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/alessandro-nesta": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "128",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gaetano-scirea": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/gary-cahill": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "126",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/giorgio-chiellini": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "99",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/mats-hummels": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "84",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/pepe": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "78",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/thiago-silva": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "76",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/vincent-kompany": {
+   "grade": 88,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "122",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/daniel-passarella": {
+   "grade": 87,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "140",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/marcel-desailly": {
+   "grade": 87,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "137",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/antonio-rudiger": {
+   "grade": 86,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "66",
+   "flags": [
+    "material shift",
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/diego-godin": {
+   "grade": 86,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "134",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/john-stones": {
+   "grade": 85,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "37",
+   "flags": [
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/kolo-toure": {
+   "grade": 85,
+   "position": "CB",
+   "confidence": "high",
+   "sample": "131",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/per-mertesacker": {
+   "grade": 84,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/daniel-agger": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "78",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/diego-lugano": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "78",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/joseph-yobo": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "limited",
+   "sample": "124",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/martin-demichelis": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "104",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/philippe-senderos": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "33",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/robert-huth": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "49",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/winston-reid": {
+   "grade": 83,
+   "position": "CB",
+   "confidence": "medium",
+   "sample": "140",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/giacinto-facchetti": {
+   "grade": 93,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "159",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/paul-breitner": {
+   "grade": 93,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/roberto-carlos": {
+   "grade": 93,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "172",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/andreas-brehme": {
+   "grade": 92,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": "63",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/marcelo": {
+   "grade": 92,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/paolo-maldini": {
+   "grade": 92,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "174",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/antonio-cabrini": {
+   "grade": 90,
+   "position": "LB",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/junior": {
+   "grade": 90,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "55",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ruud-krol": {
+   "grade": 90,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": "101",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/nilton-santos": {
+   "grade": 89,
+   "position": "LB",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/daley-blind": {
+   "grade": 88,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": "63",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/david-alaba": {
+   "grade": 88,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "100",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/leighton-baines": {
+   "grade": 88,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "141",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ashley-cole": {
+   "grade": 87,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/patrice-evra": {
+   "grade": 87,
+   "position": "LB",
+   "confidence": "high",
+   "sample": "134",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/alphonso-davies": {
+   "grade": 85,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": "35",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/fabio-coentrao": {
+   "grade": 85,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": "49",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/fabio-grosso": {
+   "grade": 84,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": "69",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/yuto-nagatomo": {
+   "grade": 83,
+   "position": "LB",
+   "confidence": "medium",
+   "sample": "107",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/lothar-matthaus": {
+   "grade": 96,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/fernando-redondo": {
+   "grade": 90,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "86",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/frank-rijkaard": {
+   "grade": 90,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "142",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/rodri": {
+   "grade": 90,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "103",
+   "flags": [
+    "material shift",
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/sergio-busquets": {
+   "grade": 90,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "116",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/jorginho": {
+   "grade": 89,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "59",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/joshua-kimmich": {
+   "grade": 89,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "94",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/xabi-alonso": {
+   "grade": 89,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "158",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/andrea-pirlo": {
+   "grade": 88,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "156",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/claude-makelele": {
+   "grade": 88,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "97",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gennaro-gattuso": {
+   "grade": 88,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "155",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/n-golo-kante": {
+   "grade": 88,
+   "position": "DM",
+   "confidence": "high",
+   "sample": "157",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/pep-guardiola": {
+   "grade": 88,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "92",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/casemiro": {
+   "grade": 84,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "78",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/john-obi-mikel": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "97",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/kyle-beckerman": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "limited",
+   "sample": "61",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/nigel-de-jong": {
+   "grade": 83,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "87",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gilberto-silva": {
+   "grade": 82,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "113",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/javier-mascherano": {
+   "grade": 82,
+   "position": "DM",
+   "confidence": "medium",
+   "sample": "93",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/xavi": {
+   "grade": 92,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "166",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/andres-iniesta": {
+   "grade": 91,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "116",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/jean-tigana": {
+   "grade": 91,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": "60",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/marco-tardelli": {
+   "grade": 91,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "68",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/steven-gerrard": {
+   "grade": 91,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "163",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/johan-neeskens": {
+   "grade": 90,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": "124",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/didi": {
+   "grade": 89,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/frank-lampard": {
+   "grade": 89,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "245",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/luka-modric": {
+   "grade": 89,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "83",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/toni-kroos": {
+   "grade": 88,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/vitinha": {
+   "grade": 88,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": "57",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/bastian-schweinsteiger": {
+   "grade": 87,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "138",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/clarence-seedorf": {
+   "grade": 87,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": "158",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/michael-essien": {
+   "grade": 86,
+   "position": "CM",
+   "confidence": "high",
+   "sample": "102",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/pedri": {
+   "grade": 86,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": "61",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/sulley-muntari": {
+   "grade": 84,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": "54",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/michael-bradley": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": "35",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/sami-khedira": {
+   "grade": 82,
+   "position": "CM",
+   "confidence": "medium",
+   "sample": "78",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/jermaine-jones": {
+   "grade": 81,
+   "position": "CM",
+   "confidence": "limited",
+   "sample": "55",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/michel-platini": {
+   "grade": 97,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/diego-maradona": {
+   "grade": 95,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "140",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/zico": {
+   "grade": 95,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "75",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/bobby-charlton": {
+   "grade": 92,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "121",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/socrates": {
+   "grade": 92,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "42",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/zinedine-zidane": {
+   "grade": 92,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "122",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/pele": {
+   "grade": 91,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "material shift",
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/francesco-totti": {
+   "grade": 90,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "136",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gheorghe-hagi": {
+   "grade": 90,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "107",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/jude-bellingham": {
+   "grade": 88,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": "28",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/kaka": {
+   "grade": 88,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "102",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/clint-dempsey": {
+   "grade": 87,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "103",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/cole-palmer": {
+   "grade": 87,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": "70",
+   "flags": [
+    "material shift",
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/kevin-de-bruyne": {
+   "grade": 87,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "141",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/mesut-ozil": {
+   "grade": 86,
+   "position": "AM",
+   "confidence": "high",
+   "sample": "103",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/wesley-sneijder": {
+   "grade": 85,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": "26",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/hakan-yakin": {
+   "grade": 84,
+   "position": "AM",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/keisuke-honda": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": "76",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/tim-cahill": {
+   "grade": 82,
+   "position": "AM",
+   "confidence": "medium",
+   "sample": "131",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/lionel-messi": {
+   "grade": 98,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "237",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/george-best": {
+   "grade": 92,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "201",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/garrincha": {
+   "grade": 91,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "92",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/luis-figo": {
+   "grade": 91,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "101",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/arjen-robben": {
+   "grade": 90,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "89",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/david-beckham": {
+   "grade": 90,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "133",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/mohamed-salah": {
+   "grade": 89,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "180",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gareth-bale": {
+   "grade": 88,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "126",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/jairzinho": {
+   "grade": 88,
+   "position": "RW",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "material shift",
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/landon-donovan": {
+   "grade": 88,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "72",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ousmane-dembele": {
+   "grade": 88,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": "55",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/angel-di-maria": {
+   "grade": 87,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "144",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/lamine-yamal": {
+   "grade": 86,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": "72",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/stanley-matthews": {
+   "grade": 86,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": "120",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/shaun-wright-phillips": {
+   "grade": 85,
+   "position": "RW",
+   "confidence": "high",
+   "sample": "99",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/dirk-kuyt": {
+   "grade": 83,
+   "position": "RW",
+   "confidence": "limited",
+   "sample": "140",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/aaron-lennon": {
+   "grade": 82,
+   "position": "RW",
+   "confidence": "limited",
+   "sample": "114",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/jesus-navas": {
+   "grade": 82,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": "121",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/joaquin": {
+   "grade": 82,
+   "position": "RW",
+   "confidence": "medium",
+   "sample": "180",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/cristiano-ronaldo": {
+   "grade": 98,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "236",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ronaldinho": {
+   "grade": 95,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "96",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/thierry-henry": {
+   "grade": 95,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "171",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/hristo-stoichkov": {
+   "grade": 94,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "100",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/rivaldo": {
+   "grade": 93,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "137",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/kylian-mbappe": {
+   "grade": 91,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "129",
+   "flags": [
+    "material shift",
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/neymar": {
+   "grade": 89,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "123",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/vinicius-junior": {
+   "grade": 89,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "94",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/dragan-dzajic": {
+   "grade": 88,
+   "position": "LW",
+   "confidence": "limited",
+   "sample": "",
+   "flags": [
+    "limited",
+    "club spell"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/eden-hazard": {
+   "grade": 88,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "107",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ryan-giggs": {
+   "grade": 88,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "112",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/franck-ribery": {
+   "grade": 87,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": "59",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/andre-ayew": {
+   "grade": 85,
+   "position": "LW",
+   "confidence": "high",
+   "sample": "151",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gervinho": {
+   "grade": 84,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": "67",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/lukas-podolski": {
+   "grade": 84,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": "88",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/florent-malouda": {
+   "grade": 83,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": "102",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/luis-garcia": {
+   "grade": 83,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": "60",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/damien-duff": {
+   "grade": 82,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": "81",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/salomon-kalou": {
+   "grade": 82,
+   "position": "LW",
+   "confidence": "medium",
+   "sample": "93",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/gerd-muller": {
+   "grade": 95,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "166",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/johan-cruyff": {
+   "grade": 95,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "89",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/marco-van-basten": {
+   "grade": 95,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "132",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/eusebio": {
+   "grade": 94,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "103",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/ronaldo-nazario": {
+   "grade": 94,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "32",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/romario": {
+   "grade": 93,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "33",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/robert-lewandowski": {
+   "grade": 92,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "93",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/kenny-dalglish": {
+   "grade": 90,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "244",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/luis-suarez": {
+   "grade": 90,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "62",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/erling-haaland": {
+   "grade": 89,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "35",
+   "flags": [
+    "material shift",
+    "after 2020 panel",
+    "later Current higher"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/george-weah": {
+   "grade": 89,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "26",
+   "flags": [
+    "material shift"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/karim-benzema": {
+   "grade": 89,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "66",
+   "flags": [
+    "material shift",
+    "after 2020 panel"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/didier-drogba": {
+   "grade": 86,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "140",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/miroslav-klose": {
+   "grade": 86,
+   "position": "ST",
+   "confidence": "high",
+   "sample": "89",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/hernan-crespo": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "54",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/roque-santa-cruz": {
+   "grade": 85,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "37",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/asamoah-gyan": {
+   "grade": 83,
+   "position": "ST",
+   "confidence": "medium",
+   "sample": "31",
+   "flags": [],
+   "disposition": "retain"
+  },
+  "All-Time/emile-heskey": {
+   "grade": 82,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": "83",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  },
+  "All-Time/peter-crouch": {
+   "grade": 82,
+   "position": "ST",
+   "confidence": "limited",
+   "sample": "85",
+   "flags": [
+    "limited"
+   ],
+   "disposition": "retain with caveat"
+  }
+ }
+}

@@ -32,6 +32,12 @@ with sync_playwright() as pw:
   local=[dict(name=r['name'],photo=photos[r['id']]) for r in profiles if r['portrait']=='local']
   routes=json.loads((root/'data/portrait-routes.json').read_text(encoding='utf8'))['keys']['auction']
   local.extend(dict(name=r['name'],id=r['id']) for r in profiles if r['id'] in routes)
+  # Resolve the expansion through the runtime provider so photo routes cannot drift.
+  import subprocess
+  additions=json.loads(subprocess.check_output(['node','-e',"""console.log(JSON.stringify(require('./games/auctionData').poolsByEra.Current.filter(p=>p.id.startsWith('tm-'))))"""],cwd=root))
+  assert len(additions)==210
+  profiles.extend(additions)
+  local.extend(p for p in additions if p.get('photo'))
   assert h.evaluate("""async ([names,local])=>{
     const el=document.createElement('div')
     el.innerHTML=names.map(name=>face({name})).join('')
@@ -87,9 +93,27 @@ with sync_playwright() as pw:
    p.goto(h.url);p.fill('#joinName',name);p.get_by_text('Join room →').click()
    p.wait_for_selector('.manager-list')
   until(h,'room.players.length===3')
+  assert 'How to Play' in h.inner_text('.start-v2')
+  assert 'host opens' in x.inner_text('#tutorial-help')
+  assert not x.locator('.start-v2').count()
+  for page,width in [(x,320),(x,768),(x,844),(h,1440)]:
+   page.set_viewport_size({'width':width,'height':390 if width==844 else 800})
+   assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
+   assert page.locator('#tutorial-help').bounding_box()['y']<390
+   page.screenshot(path=out/(engine+'-setup'+str(width)+'.jpg'),quality=78,full_page=True)
+  x.set_viewport_size({'width':390,'height':844})
+  x.evaluate('socket.disconnect()')
+  until(h,'!room.players[1].online')
+  assert h.locator('.start-v2').is_disabled()
+  assert 'block' in h.inner_text('#tutorial-help')
+  x.reload()
+  h.wait_for_selector('.start-v2:enabled')
   h.click('.start-v2')
   for p in (h,x,y):p.wait_for_selector('.ra-dialog')
   snap(h,'rules')
+  assert x.locator('#ra-progress .ra-row').count()==3
+  assert h.locator('[role=progressbar]').get_attribute('aria-valuenow')=='1'
+  assert x.evaluate("document.activeElement.closest('.ra-dialog')!==null")
   assert not h.evaluate('room.game||room.deadline')
   for p,w,height in [(h,360,667),(x,390,844),(y,430,932)]:
    p.set_viewport_size({'width':w,'height':height})
