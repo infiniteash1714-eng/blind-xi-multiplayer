@@ -10,6 +10,7 @@ Run from repository root with Python 3.12 and Node 22 or newer.
 python scripts/ratings/check.py
 python scripts/phase4/build.py
 python scripts/phase4/review.py
+python scripts/phase4/coverage.py
 node scripts/phase4/portraits.js
 git diff --exit-code -- data/auctionRatingsV4.json audit/phase4
 ```
