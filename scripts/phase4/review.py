@@ -88,6 +88,27 @@ for i, p in signals.items():
     assert len(set(x[0] for x in p["events"])) == len(p["events"])
     if i in old:
         assert old[i]["dob"] == p["dob"] and old[i]["tm"] == p["tm"]
+        assert p["reason"] == "incumbent"
+    else:
+        league, champions, europa = p["minutes"][1]
+        europe = champions + europa
+        wc = p["international"]
+        # Eligibility evidence can be checked without republishing raw FC attributes.
+        eligible = {
+            "established": league >= 540 or europe >= 270 or wc >= 120,
+            "European or international regular": europe >= 450 or wc >= 240,
+            "young starter": league >= 1350 and p["dob"] >= "2004-01-01",
+            "league standout": league >= 1650 and any(
+                row[0] == "25" and row[3] >= 1800 and row[-1] is not None and row[-1] >= 7.2
+                for row in p["events"]
+            ),
+        }
+        assert eligible[p["reason"]], i
+        assert registry["Current"][i][5][:4] == [
+            p[key] for key in ("name", "nation", "club", "league")
+        ]
+    assert p["pos"] in roles and set(p["secondary"]) <= set(roles) - {p["pos"]}
+    assert len(p["secondary"]) == len(set(p["secondary"]))
 assert all(len(v) == 1 for v in sofa.values())
 performance(signals.values())
 byid = {x["id"]: x for x in current}
@@ -480,3 +501,68 @@ def peer_study():
 
 
 peer_study()
+
+
+def stress_test():
+    """Leave-one-out influence and alternative event shares, never used for fitting."""
+    lines = [
+        "# Rating stability by position",
+        "",
+        "These checks use all incumbent profiles with a provider grade. The interval is the range of Spearman correlations after omitting each player once. It measures influence, not sampling uncertainty. The last column doubles the maximum event share to 40% for diagnosis only.",
+        "",
+        "|Role|N|v3|Index alone|Served|Omit one range|40% events|",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for pos in roles:
+        ids = [
+            i for i, r in old.items() if r["holdout"] and signals[i]["pos"] == pos
+        ]
+
+        def score(pred, omitted=None):
+            return corr(
+                [(pred(i), float(old[i]["holdout"])) for i in ids if i != omitted]
+            )
+
+        def served(i):
+            return int(byid[i]["new"])
+
+        estimated = [score(served, i) for i in ids]
+        v3 = score(lambda i: int(old[i]["new"]))
+        index = score(lambda i: signals[i]["benchmark"])
+        alt = score(lambda i: round(estimate(signals[i], 0.4)))
+        lines.append(
+            f"|{pos}|{len(ids)}|{v3}|{index}|{score(served)}|{min(estimated)} to {max(estimated)}|{alt}|"
+        )
+    lines += [
+        "",
+        "## Selection effects",
+        "",
+        "Groups overlap. The role check compares a single game position against the auction primary. Index-only means zero usable event mass. Grade N and correlations use incumbents only. Current roster counts cover all 479. A dash means insufficient variation or sample size.",
+        "",
+        "|Group|N|Limited|Index-only|Grade N|v3 ρ|Served ρ|",
+        "|---|---:|---:|---:|---:|---:|---:|",
+    ]
+    for key, fn in [
+        ("Age ≤22", lambda r: int(r["age"]) <= 22),
+        ("Age 23–29", lambda r: 23 <= int(r["age"]) <= 29),
+        ("Age ≥30", lambda r: int(r["age"]) >= 30),
+        ("Role split", lambda r: r["diagnostic"] == "role split"),
+        ("Aligned", lambda r: r["diagnostic"] == "aligned"),
+        ("No European exposure", lambda r: float(r["europe"]) == 0),
+        ("Some European exposure", lambda r: float(r["europe"]) > 0),
+        ("Premier League", lambda r: r["league"] == "Premier League"),
+        ("All other leagues", lambda r: r["league"] != "Premier League"),
+    ]:
+        group = [r for r in current if fn(r)]
+        limited = sum(r["confidence"] == "limited" for r in group)
+        sole = sum(float(r["eventMass"]) == 0 for r in group)
+        matched = [r for r in group if r["id"] in old and old[r["id"]]["holdout"]]
+        values = [
+            number(corr([(int(r[k]), float(old[r["id"]]["holdout"])) for r in matched]))
+            for k in ("old", "new")
+        ]
+        lines.append(f"|{key}|{len(group)}|{limited}|{sole}|{len(matched)}|{'|'.join(map(str,values))}|")
+    save("rating-stability.md", lines)
+
+
+stress_test()
