@@ -148,3 +148,26 @@ test("v4 admissions, evidence and eligibility are one-to-one, including namesake
   }
   assert.notEqual(signals["tm-238223"].dob, signals["tm-607854"].dob);
 });
+
+// Frozen with the original 05b5c7e engine. Two managers, Quick 5, penalties
+// disabled, LCG seed 444 (1664525, 1013904223) and five deadline advances.
+// Expected values come from completing those games on that same revision.
+test("v1 restores retain original assignments, balances and results in both eras", () => {
+  const fixtures = require("./fixtures/auction-v1.json");
+  assert.deepEqual(fixtures.map(x => x.saved.o.era), a.choices.era);
+  for (const { saved, expected } of fixtures) {
+    const game = structuredClone(saved);
+    assert.equal(game.version, 1);
+    assert(a.validate(game, game.board));
+    while (game.phase !== "finished") assert(a.advance(game, game.deadline));
+    assert(a.validate(game, game.board));
+    assert.deepEqual(
+      a.rank(game).map(({ id, total, cash, picks }) => [
+        id, total, cash, picks.map(p => [p.id, p.value]),
+      ]),
+      expected,
+    );
+    assert.equal(a.view(game).version, 1);
+    assert.equal(a.view(game).replay, undefined);
+  }
+});
