@@ -1,0 +1,14 @@
+✔ all v3 identities, role samples, values and recalculated tiers agree with the audit (31.584426ms)
+✔ a pre-migration v2 saved room still scores and replays with the original profile set (9.082408ms)
+✔ new games and restored rematches score v4 acquisitions in both eras (142.19234ms)
+✔ frozen pre-upgrade v3 inventory resolves through v3 until completion (21.515134ms)
+✔ v4 admissions, evidence and eligibility are one-to-one, including namesakes (21.128726ms)
+✔ v1 restores retain original assignments, balances and results in both eras (7.03518ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1397.016446
