@@ -4,6 +4,11 @@ const finalsUI = (() => {
     celebrate = false,
     selected = 0,
     lastKey;
+  let reconnecting = false;
+  socket.on("disconnect", () => {
+    reconnecting = true;
+    clearInterval(replayTimer);
+  });
   const by = (s) => document.querySelector(s);
   const layouts = {
     11: [[9, 10, 8], [7], [5, 6], [4, 3, 2, 1], [0]],
@@ -60,7 +65,7 @@ const finalsUI = (() => {
           const player = room.game?.board
             .find((x) => x.id === row.id)
             ?.picks.find((x) => x.index === i)?.p;
-          return `<div>${player ? face(player) : hubFace(p)}<small>${p.slot} · ${p.rating}</small><b>${esc(p.name)}</b>${p.cost != null ? money(p.cost) : p.value} ${p.fit ? "✓" : "−2"}</div>`;
+          return `<div>${player ? face(player) : hubFace(p)}<small>${p.slot} · ${p.rating}</small><b>${esc(p.name)}</b>${p.cost != null ? money(p.cost) : p.value} ${p.fit ? "✓" : player ? "−2" : "75% fit"}</div>`;
         })}</div>`,
     )}</div>`;
   }
@@ -324,7 +329,13 @@ const finalsUI = (() => {
       };
       setTimeout(skip.onclick, 1550);
     }
-    by("#fr-share").onclick = () => card(r);
+    by("#fr-share").onclick = () => {
+      try {
+        card(r);
+      } catch {
+        warn("Preview unavailable. Try again or use a screenshot.");
+      }
+    };
     section.querySelectorAll("[data-team]").forEach(
       (b) =>
         (b.onclick = () => {
@@ -348,11 +359,13 @@ const finalsUI = (() => {
     render,
     transition: (before, after) => {
       celebrate =
+        !reconnecting &&
         !!after.result &&
         ["playing", "draft"].includes(before?.status) &&
         before.code === after.code &&
         (before.game?.match || before.generation) ===
           (after.game?.match || after.generation);
+      reconnecting = false;
     },
   };
 })();

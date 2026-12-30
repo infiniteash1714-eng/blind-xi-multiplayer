@@ -123,3 +123,77 @@ test("mystery points share rank and old recaps never earn speed awards", () => {
   assert.deepEqual(result.winners, ["a", "b"]);
   assert(result.rows.every((x) => !x.awards.includes("Quick Thinker")));
 });
+
+test(
+  "finished room restarts preserve one record and ignore broken optional detail",
+  { timeout: 20000 },
+  async (t) => {
+    const fs = require("node:fs"),
+      { spawn } = require("node:child_process"),
+      { once } = require("node:events"),
+      higher = require("../games/higherLower");
+    const dir = fs.mkdtempSync(require("node:os").tmpdir() + "/fr-final-");
+    t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+    const options = {
+      mode: "higher",
+      league: "All",
+      pool: "all",
+      lives: 1,
+      seconds: 12,
+    };
+    const game = higher.start(options, players, 10);
+    higher.advance(game, game.deadline);
+    higher.advance(game, game.deadline);
+    const room = {
+      players,
+      code: "TEST05",
+      hostId: "a",
+      generation: "generation",
+      status: "finished",
+      options,
+      game,
+      deadline: null,
+    };
+    const result = build(room, {
+      players,
+      options,
+      game: higher.view(game, "a"),
+    });
+    record(room, result, Date.now());
+    room.finals.push({ version: 1, rows: null });
+    room.game.review = [null];
+    require("../storage").jsonStore(dir).save({ TEST05: room });
+    for (let pass = 0; pass < 2; pass++) {
+      const child = spawn(process.execPath, ["server.js"], {
+        env: { ...process.env, DATA_DIR: dir, PORT: "0" },
+        stdio: ["ignore", "pipe", "inherit"],
+      });
+      let s;
+      try {
+        const [msg] = await once(child.stdout, "data");
+        const port = Number(String(msg).trim().split(" ").pop());
+        s = require("socket.io-client").io("http://127.0.0.1:" + port, {
+          reconnection: false,
+        });
+        const packet = once(s, "room");
+        const reply = await s.timeout(3000).emitWithAck("resume", {
+          code: room.code,
+          secret: players[0].secret,
+        });
+        assert(reply.ok);
+        const [v] = await packet;
+        assert.equal(v.result.title, "Draw");
+        assert(!v.result.review);
+        assert.equal(v.finals.length, 1);
+        assert(!JSON.stringify(v).includes('"private"'));
+      } finally {
+        s?.close();
+        if (child.exitCode == null) {
+          const stopped = once(child, "exit");
+          child.kill();
+          await stopped;
+        }
+      }
+    }
+  },
+);

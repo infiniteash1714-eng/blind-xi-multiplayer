@@ -25,7 +25,22 @@ def verify(page, engine):
     page.locator("#fr-compare").screenshot(path=f"{prefix}-analysis.jpg")
     page.click(".fr-history summary")
     page.locator(".fr-history").screenshot(path=f"{prefix}-history.jpg")
+    page.evaluate("""() => {
+      window.cardText = [];
+      const draw = CanvasRenderingContext2D.prototype.fillText;
+      CanvasRenderingContext2D.prototype.fillText = function(text, ...rest) {
+        window.cardText.push(String(text));
+        return draw.call(this,text,...rest);
+      };
+    }""")
     page.click("#fr-share")
+    assert page.evaluate("""() => {
+      const labels = window.cardText.join(" ");
+      return labels.includes(room.result.rows[0].name) &&
+        labels.includes(String(room.result.rows[0].score)) &&
+        !labels.includes(room.code) && !labels.includes(room.generation) &&
+        !labels.includes(session?.secret);
+    }""")
     page.locator(".fr-card").screenshot(path=f"{prefix}-share.jpg")
     with page.expect_download() as dl:
         page.click(".fr-card a")
@@ -39,5 +54,10 @@ def verify(page, engine):
         page.click(".recap .fr-actions button:nth-child(3)")
         page.click(".recap .fr-actions button:last-child")
     page.set_viewport_size(old)
+    old_result = page.evaluate("room.result")
+    page.reload()
+    page.wait_for_selector(".fr-final")
+    assert page.evaluate("room.result") == old_result
+    assert not page.locator(".fr-enter").count()
     page.evaluate("scrollTo(0,0)")
     print(engine, mode, "results verified",flush=True)
