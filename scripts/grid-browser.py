@@ -28,6 +28,10 @@ with tempfile.TemporaryDirectory() as tmp, sync_playwright() as pw:
    b.click('.ready')
    a.click('.start-v2')
    a.wait_for_selector('.matrix')
+   a.click('.help-trigger')
+   assert a.text_content('.book-copy p')==a.evaluate('playbook.ttt[0]')
+   a.keyboard.press('Escape')
+   a.wait_for_selector('.playbook',state='detached')
    for w,h in [(320,640),(360,740),(360,800),(375,667),(390,844),(414,896),(430,932),(768,1024),(1440,900)]:
     a.set_viewport_size(dict(width=w,height=h))
     assert a.evaluate('document.documentElement.scrollWidth<=innerWidth && [...document.querySelectorAll(".criterion")].every(e=>e.scrollWidth<=e.clientWidth)'),w
