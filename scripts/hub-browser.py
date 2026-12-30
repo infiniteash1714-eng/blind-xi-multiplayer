@@ -30,7 +30,7 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
  server=subprocess.Popen(['node','server.js'],stdout=subprocess.PIPE,env=dict(os.environ,DATA_DIR=data,PORT='3515'))
  try:
   assert b'listening' in server.stdout.readline()
-  b=pw.chromium.launch(executable_path=os.getenv('CHROME'),args=['--disable-gpu'])
+  b=getattr(pw,os.getenv('HUB_ENGINE','chromium')).launch(executable_path=os.getenv('CHROME'),args=[] if os.getenv('HUB_ENGINE') else ['--disable-gpu'])
   errors=[]
   a,c=[b.new_page(viewport=dict(width=1440,height=900),has_touch=True,reduced_motion='reduce') for _ in range(2)]
   for p in [a,c]:
@@ -95,6 +95,8 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
      for p in [a,c]:
       p.fill('#guess',name);p.press('#guess','Enter')
    wait(a,"room.status==='finished'")
+   from result_qa import verify
+   verify(a,os.getenv("HUB_ENGINE","chromium"))
    snap(a,key+'-result',sizes)
    a.get_by_text('Back to hub',exact=False).first.click()
    for p in (a,c):p.wait_for_selector('.mode')

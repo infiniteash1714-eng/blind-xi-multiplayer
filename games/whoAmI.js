@@ -35,7 +35,14 @@ function next(g, now) {
     deadline: now + 1000 * g.options.interval,
   });
   for (const p of g.board)
-    Object.assign(p, { attempt: 0, solved: 0, base: 0, bonus: 0 });
+    Object.assign(p, {
+      elapsed: null,
+      tries: [],
+      attempt: 0,
+      solved: 0,
+      base: 0,
+      bonus: 0,
+    });
 }
 function start(options, players, now) {
   if (
@@ -73,7 +80,9 @@ function answer(g, id, x, now) {
     return false;
   p.attempt = g.tier;
   p.guesses++;
+  (p.tries ??= []).push(g.tier);
   if (normalize(x) === g.player.normalizedName) {
+    p.elapsed = now - g.start;
     p.solved = g.tier;
     p.hits++;
     p.tiers += g.tier;
@@ -110,6 +119,14 @@ function advance(g, now) {
     (g.recap ??= []).push({
       round: g.round,
       name: g.player.name,
+      clues: view(g, g.board[0].id).clues,
+      answers: g.board.map((p) => ({
+        id: p.id,
+        tier: p.solved,
+        tries: p.tries,
+        ms: p.elapsed,
+        points: p.base + p.bonus,
+      })),
       solved: g.board.filter((p) => p.solved).length,
     });
     g.phase = "reveal";
@@ -151,7 +168,7 @@ function view(g, id) {
       .map(({ round, name, solved }) => ({ round, name, solved })),
     locked: !!me.solved || me.attempt === tier,
     board: g.board
-      .map(({ attempt, ...x }) => x)
+      .map(({ attempt, elapsed, tries, ...x }) => x)
       .sort((a, b) => b.total - a.total),
     ...(phase === "play" ? {} : { player: p, snapshot }),
   };

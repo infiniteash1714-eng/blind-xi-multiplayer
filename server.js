@@ -55,6 +55,8 @@ const auction = require("./games/auction");
 const flow = require("./games/auctionFlow");
 const seats = (r) =>
   r.game?.bots ? [...r.players, ...r.game.bots] : r.players;
+const results = require("./results");
+const completed = new WeakMap();
 const rooms = storage.load();
 let failed = false;
 for (const r of Object.values(rooms)) {
@@ -189,7 +191,19 @@ function flush() {
     for (const r of new Set(batch.map(([r]) => r)))
       if (rooms[r.code] === r) broadcast(r);
 }
+function finalize(r, at) {
+  if (r.status !== "finished") return completed.delete(r);
+  const key = r.game?.token || r.generation;
+  if (completed.get(r)?.key === key) return;
+  const snapshot = view(r, r.players[0]);
+  const result = results.build(r, snapshot, scoreTeam);
+  results.record(r, result, at);
+  completed.set(r, { key, result });
+}
+for (const r of Object.values(rooms)) finalize(r);
+
 function commitRoom(r, done) {
+  finalize(r, Date.now());
   queue.push([r, done]);
   if (queue.length === 1) setImmediate(flush);
 }
@@ -446,6 +460,12 @@ function view(room, viewer, projection) {
             return { id: p.id, ...scoreTeam(picks) };
           })
         : null,
+    result:
+      room.status === "finished" ? completed.get(room)?.result : undefined,
+    finals:
+      room.status === "finished" || room.status === "lobby"
+        ? results.history(room).map(({ key, ...summary }) => summary)
+        : undefined,
     finished: room.status === "finished",
   };
 }
@@ -1078,7 +1098,10 @@ io.on("connection", (socket) => {
     if (room.status !== "draft" || !r || r.picks.length !== room.players.length)
       return error(cb, "Finish all picks first");
     room.index++;
-    if (room.index >= room.rounds.length) room.status = "finished";
+    if (room.index >= room.rounds.length) {
+      room.status = "finished";
+      finalize(room, Date.now());
+    }
     resetClock(room);
     save();
     reply(cb, {});

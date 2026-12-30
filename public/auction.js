@@ -312,7 +312,12 @@ function ledger(g, team, slots, end) {
 function replay(g) {
   if (!g.replay) return "";
   const picks = g.board.flatMap((b) => b.picks);
-  return `<details class="ra-history"><summary>Replay · ${g.round} lots</summary><p>Rules v${g.version} · ${g.replay.pool} · Seed ${g.replay.seed}</p><small>${g.match}</small>
+  const cash = new Map(g.board.map(b=>[b.id, room.options.budget]));
+  const remaining = x => {
+    cash.set(x.owner,cash.get(x.owner)-x.cost);
+    return money(cash.get(x.owner));
+  };
+  return `<details class="ra-history"><summary>Replay · ${g.round} lots</summary><p>Rules v${g.version} · ${g.replay.pool} · Seed ${g.replay.seed}</p>
  ${join(
    g.replay.events,
    (
@@ -321,7 +326,7 @@ function replay(g) {
  ${join(
    picks.filter((x) => x.lot === e.lot),
    (x) =>
-     `<p>${face(x.p)} ${x.kind} · ${esc(nameOf(x.owner))} · ${esc(x.p.name)} · ${money(x.cost)}</p>`,
+     `<p>${face(x.p)} ${x.kind} · ${esc(nameOf(x.owner))} · ${esc(x.p.name)} · ${money(x.cost)} · ${remaining(x)} left</p>`,
  )}</article>`,
  )}</details>`;
 }
