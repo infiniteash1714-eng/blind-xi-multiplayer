@@ -177,9 +177,20 @@ test(
     assert.equal(seen.size, 66);
     assert.equal(r.teams[0].picks.length, 11);
     assert.equal(r.scores[0].fit, 15);
+    assert.equal(
+      r.result.rows[0].score,
+      Math.max(...r.scores.map((x) => x.total)),
+    );
+    assert.equal(r.result.rows[0].picks.length, 11);
+    assert.equal(r.finals.length, 1);
+    const report = r.result;
+    [a, r] = await resume(a);
+    assert.deepEqual(r.result, report);
+    assert.equal(r.finals.length, 1);
     await send(a, "hub");
     await send(a, "settings", { key: "mode", value: "higher" });
     r = await send(a, "start", { override: true });
+    assert(!r.result && !r.finals);
     const nonce = r.game.nonce;
     r = await send(a, "answer", { nonce, value: 0 });
     const expires = r.deadline;
@@ -190,6 +201,9 @@ test(
     r = await send(b, "answer", { nonce, value: 1 });
     assert(r.game.values);
     while (r.status !== "finished") r = (await once(a, "room"))[0];
+    assert.equal(r.result.review.length, 1);
+    assert.equal(r.finals.length, 2);
+    assert.equal(r.result.winners.length, 1);
     await send(a, "hub");
     await send(a, "settings", { key: "mode", value: "who" });
     r = await send(a, "start", { override: true });

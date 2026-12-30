@@ -189,6 +189,8 @@ with sync_playwright() as pw:
    p.evaluate("window.auto=setInterval(()=>document.querySelector('#ra-claim:enabled')?.click(),250)")
   h.wait_for_selector('.ra-history',timeout=130000)
   assert h.evaluate('room.game.board.every(b=>b.picks.length===5)')
+  from result_qa import verify
+  verify(h,engine)
   snap(h,'results')
   snap(x,'results390')
   h.reload();h.wait_for_selector('.ra-history')

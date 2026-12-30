@@ -181,6 +181,12 @@ async function main() {
         resume.push(Date.now() - t);
         reconnected++;
       });
+      const watchers = new Map();
+      await together(async ([h]) => {
+        const w = await enter();
+        watchers.set(h,w);
+        await ok(w,"watchAuction",{code:h.auth.code});
+      });
       // Drive subsequent lots from public state only, including the scheduled speed.
       await together(async (group) => {
         const h = group[0];
@@ -215,11 +221,27 @@ async function main() {
               b.cash >= 0 && new Set(b.picks.map((x) => x.index)).size === 5,
           ),
         );
+        const watcher = watchers.get(h);
+        await wait(()=>watcher.r?.finished);
+        assert.equal(watcher.r.me,"spectator");
+        assert.equal(h.r.finals.length,1);
+        for(const p of [...group,watcher]){
+          assert.deepEqual(h.r.result,p.r.result);
+          assert.deepEqual(h.r.finals,p.r.finals);
+        }
+        await ok(h,"auctionSync");
         await ok(h, "again", { match: h.r.game.match });
         await wait(() =>
           group.every((p) => p.r.brief?.again && !p.r.brief.ready.length),
         );
       });
+      for(const group of rooms){
+        for(const p of group){
+          assert(!p.r.result);
+          assert.equal(p.r.finals.length,1);
+        }
+      }
+      for(const w of watchers.values())peers.splice(peers.indexOf(w),1)[0].s.disconnect();
       const after = await metrics();
       const distribution = (a) =>
         [50, 95, 99].map(

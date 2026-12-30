@@ -125,6 +125,18 @@ function advance(g, now) {
       if (!--p.lives) p.out = g.round;
     }
   }
+  (g.review ??= []).push({
+    round: g.round,
+    key: g.key,
+    rate: g.rate,
+    direction: g.direction,
+    names: g.pair.map((p) => p.name),
+    values: g.values,
+    gap: g.gap,
+    correct: g.correct,
+    answers: alive.map(({ id }) => ({ id, pick: g.answers[id]?.x ?? null })),
+  });
+  if (g.review.length > 60) g.review.shift();
   g.phase = "reveal";
   g.deadline = now + 4500;
   return true;

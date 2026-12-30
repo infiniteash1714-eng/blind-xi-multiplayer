@@ -45,7 +45,7 @@ function sample(pool, count, weight, rng) {
     .slice(0, count)
     .map((x) => x.p);
 }
-function selectBand(list, slot, n, o, rng, recent) {
+function selectBand(list, slot, n, o, rng, recent, weighting) {
   const points = (p) => p.rating - fit(p, slot);
   const sorted = list.sort((a, b) => points(b) - points(a));
   const penalties = o.penalty === "Enabled",
@@ -69,6 +69,12 @@ function selectBand(list, slot, n, o, rng, recent) {
     count,
     (p) =>
       freshness(p) *
+      (weighting === 2 &&
+      o.era === "Current" &&
+      points(p) <= 83 &&
+      (n <= 3 || slot === "LB")
+        ? 0.45
+        : 1) *
       Math.exp((points(p) - points(sorted[0])) / temperature) *
       (p.confidence === "limited" ? 0.92 : 1),
     rng,
@@ -111,7 +117,7 @@ const fit = (p, slot) =>
       : 0
     : Infinity;
 // Partition before revealing any lot. Each group owns all its reserves exclusively.
-function inventory(o, n, rng, recent) {
+function inventory(o, n, rng, recent, weighting) {
   const full = o.squadFormat === "Full XI",
     slots = full ? roles : quick;
   const buckets = Object.fromEntries([...new Set(slots)].map((s) => [s, []]));
@@ -153,7 +159,7 @@ function inventory(o, n, rng, recent) {
   const groups = slots.map((slot, index) => {
     const list = index === 3 && full ? cb : buckets[slot];
     check(list.length >= 2 * n);
-    const band = selectBand(list, slot, n, o, rng, recent);
+    const band = selectBand(list, slot, n, o, rng, recent, weighting);
     const floor = Math.max(
       1,
       Math.round(
@@ -211,6 +217,7 @@ function start(
   token = randomUUID(),
   previous = null,
   seed = randomInt(4294967296),
+  weighting = 2,
 ) {
   const o = {};
   for (const [k, values] of Object.entries(choices)) {
@@ -229,7 +236,7 @@ function start(
   let groups,
     draws = 0;
   for (let attempt = 0; attempt < 10; attempt++) {
-    groups = inventory(o, n, rng, recent);
+    groups = inventory(o, n, rng, recent, weighting);
     draws++;
     if (
       !previous ||
@@ -256,6 +263,7 @@ function start(
   check(sum <= o.budget);
   return {
     scheduler: 3,
+    weighting,
     recent: [...recent],
     version: 4,
     seed,
@@ -480,6 +488,7 @@ function view(g) {
         ? {
             actions: g.actions,
             scheduler: g.scheduler,
+            weighting: g.weighting ?? 1,
             ...(g.scheduler === 3
               ? { recent: g.recent, inventory: g.groups }
               : {}),

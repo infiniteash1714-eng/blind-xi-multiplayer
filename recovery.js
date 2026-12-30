@@ -140,6 +140,34 @@ function validate(r) {
         : g.correct ===
             Number(values[1] > values[0] === (g.direction === "HIGHER")),
     );
+    // Optional round detail may be discarded without invalidating gameplay.
+    if (
+      g.review !== undefined &&
+      !(
+        Array.isArray(g.review) &&
+        g.review.length <= 60 &&
+        g.review.every(
+          (x) =>
+            int(x?.round, g.round) &&
+            [0, 1].includes(x.correct) &&
+            ["HIGHER", "LOWER"].includes(x.direction) &&
+            typeof x.key === "string" &&
+            Array.isArray(x.names) &&
+            x.names.length === 2 &&
+            x.names.every((n) => typeof n === "string") &&
+            Array.isArray(x.values) &&
+            x.values.length === 2 &&
+            x.values.every(Number.isFinite) &&
+            Number.isFinite(x.gap) &&
+            Array.isArray(x.answers) &&
+            x.answers.length <= 6 &&
+            x.answers.every(
+              (a) => typeof a?.id === "string" && [null, 0, 1].includes(a.pick),
+            ),
+        )
+      )
+    )
+      delete g.review;
     for (const [id, a] of Object.entries(g.answers))
       assert(
         ids.has(id) && [0, 1].includes(a.x) && int(a.time, o.seconds * 1000),
@@ -172,6 +200,23 @@ function validate(r) {
       const limit = g.round - Number(g.phase === "play");
       assert(Array.isArray(g.recap) && g.recap.length <= limit);
       for (const [i, x] of g.recap.entries()) {
+        if (!Array.isArray(x.clues) || x.clues.length > 5) delete x.clues;
+        if (
+          !Array.isArray(x.answers) ||
+          x.answers.length > 6 ||
+          !x.answers.every(
+            (a) =>
+              typeof a?.id === "string" &&
+              int(a.tier, 5) &&
+              int(a.points, 550) &&
+              (a.ms == null || int(a.ms)) &&
+              (a.tries == null ||
+                (Array.isArray(a.tries) &&
+                  a.tries.length <= 5 &&
+                  a.tries.every((t) => int(t, 5)))),
+          )
+        )
+          delete x.answers;
         assert(x.round === limit - g.recap.length + i + 1 && int(x.solved, 6));
         assert(
           typeof x.name === "string" &&
@@ -184,6 +229,15 @@ function validate(r) {
         .pool(o.min)
         .some((p) => isDeepStrictEqual(p, g.player)),
     );
+    for (const p of g.board) {
+      if (
+        !Array.isArray(p.tries) ||
+        p.tries.length > 5 ||
+        !p.tries.every((t) => int(t, 5))
+      )
+        delete p.tries;
+      if (!int(p.elapsed)) delete p.elapsed;
+    }
     for (const p of g.board)
       assert(
         int(p.total, g.round * 550) &&
