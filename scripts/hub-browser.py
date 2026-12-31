@@ -71,6 +71,10 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
    if i==2:
     a.locator('select:has(option[value="5"])').first.select_option('5')
     wait(c,"room.options.rounds===5")
+   a.click(".help-trigger")
+   assert a.text_content(".book-copy p")==a.evaluate("playbook[room.options.mode][0]")
+   a.keyboard.press("Escape")
+   a.wait_for_selector(".playbook",state="detached")
    c.click('.ready');a.click('.start-v2')
    for p in (a,c):wait(p,"room.status!=='lobby'")
    a.get_by_text('Pause ·',exact=False).first.click()
@@ -78,6 +82,13 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
    assert not a.locator('.stat-card:enabled,.versus:enabled,#guess:enabled').count()
    a.get_by_role('button',name='Resume',exact=True).click()
    wait(a,'!room.pause')
+   state="[room.status,room.index,room.game?.round,room.game?.deadline,room.round?.picks,room.game?.locked]"
+   before=a.evaluate(state)
+   a.click(".help-trigger")
+   a.keyboard.press("1")
+   a.keyboard.press("Escape")
+   a.wait_for_selector(".playbook",state="detached")
+   assert a.evaluate(state)==before
    snap(a,key,sizes)
    if i==0:
     for n in range(11):
@@ -95,6 +106,12 @@ with tempfile.TemporaryDirectory() as data,sync_playwright() as pw:
      for p in [a,c]:
       p.fill('#guess',name);p.press('#guess','Enter')
    wait(a,"room.status==='finished'")
+   if i==0:
+    a.click("#fr-compare summary")
+    a.locator(".xi-player").first.click()
+    assert "Position fit" in a.text_content(".xi-detail")
+    a.keyboard.press("Escape")
+    a.click("#fr-compare summary")
    from result_qa import verify
    verify(a,os.getenv("HUB_ENGINE","chromium"))
    snap(a,key+'-result',sizes)

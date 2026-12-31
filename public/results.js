@@ -57,6 +57,7 @@ const finalsUI = (() => {
   }
   function formation(row) {
     if (!row.picks) return "";
+    if (room.options.mode === "xi") return xiUI.pitch(row.id,row.picks);
     return `<div class="fr-grass">${join(
       layouts[row.picks.length],
       (line) =>
@@ -74,7 +75,7 @@ const finalsUI = (() => {
     by("#fr-share").textContent = "Share · " + row.name;
     const data = by("#fr-team");
     data.innerHTML = `<h2>${esc(row.name)} · ${esc(row.score)}</h2>${formation(row)}
- <p>${r.mode === "xi" ? "Rating above · minutes-adjusted quality below. ✓ Full fit." : r.mode === "auction" ? "OVR above · price below. ✓ Full fit or −2 secondary. Line averages include fit." : ""}</p>
+ <p>${r.mode === "xi" ? "Rating · ✓ full fit or 75% fit. Q = minutes-adjusted quality. Select a player for details." : r.mode === "auction" ? "OVR above · price below. ✓ Full fit or −2 secondary. Line averages include fit." : ""}</p>
  ${
    r.mode === "higher"
      ? `<div class="fr-run" aria-label="Answers in order">${join(

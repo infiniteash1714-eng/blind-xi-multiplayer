@@ -17,19 +17,6 @@ const safeSession = safeStore("sessionStorage"),
   safeLocal = safeStore("localStorage");
 const socket = io({ autoConnect: false }),
   roles = ["GK", "RB", "CB", "CB", "LB", "DM", "CM", "AM", "RW", "LW", "ST"],
-  coords = [
-    [50, 91],
-    [85, 73],
-    [61, 73],
-    [39, 73],
-    [15, 73],
-    [50, 55],
-    [31, 42],
-    [69, 40],
-    [85, 17],
-    [15, 17],
-    [50, 13],
-  ],
   letters = "ABCDEF";
 let session = null,
   room = null,
@@ -102,15 +89,7 @@ function request(event, payload = {}, done) {
   });
 }
 function pitch(id) {
-  let team = room.teams.find((t) => t.id === id)?.picks || [],
-    selected = new Map(team.map((x) => [x.slot, x.player]));
-  return `<div class="pitch pitch-main"><div class="penbox topbox"></div><div class="pitch-mid"></div><div class="penbox bottombox"></div>${join(
-    roles,
-    (role, k) => {
-      let p = selected.get(k);
-      return `<div class="slot ${p ? "filled" : ""}" style="left:${coords[k][0]}%;top:${coords[k][1]}%"><span class="slot-shape">${p ? "●" : "+"}</span><span class="slot-name" title="${p ? esc(p.name) : role}">${p ? esc(role + " · " + p.name.split(" ").slice(-1)[0]) : role}</span></div>`;
-    },
-  )}</div>`;
+  return xiUI.pitch(id);
 }
 function stats(p, pos) {
   let config =
@@ -180,6 +159,12 @@ function render() {
   try {
     renderContent();
     finalsUI.render();
+    if (room?.status === "draft") xiUI.sync();
+    if (room && !room.brief && room.status !== "lobby") {
+      const target = document.querySelector(".fr-actions, .topbar, .gridgame > .gridrow");
+      if (target && !target.querySelector(".help-trigger"))
+        target.insertAdjacentHTML("beforeend", guideButton());
+    }
   } finally {
     controls();
   }
@@ -214,7 +199,7 @@ function renderContent() {
       : room.me;
   let squad = room.teams.find((t) => t.id === activeTab)?.picks || [];
   document.querySelector("#app").innerHTML =
-    `<div class="topbar"><b>FOOTY RUMBLE <span class="you">MYSTERY XI</span></b><span>ROOM ${esc(room.code)} · ${room.players.filter((p) => p.online).length}/${n} online</span><button onclick="copyInvite()">Copy invite link</button>${host ? `<button class="host-manage-toggle" onclick="toggleHostTools()">Manage room</button>` : ""}</div>${
+    `<div class="topbar xi-bar"><b>FOOTY RUMBLE <span class="you">MYSTERY XI</span></b><span>ROOM ${esc(room.code)} · ${room.players.filter((p) => p.online).length}/${n} online</span><button onclick="copyInvite()">Copy invite link</button>${host ? `<button class="host-manage-toggle" onclick="toggleHostTools()">Manage room</button>` : ""}</div>${
       host
         ? `<div id="host-tools" class="host-tools" hidden><b>Host controls</b><span>Kick an AFK manager or end the room.</span>${join(
             room.players.filter((p) => p.id !== room.me),
@@ -222,9 +207,10 @@ function renderContent() {
               `<button class="kick-btn" onclick="kickManager('${p.id}')">Kick ${esc(p.name)}</button>`,
           )}<button class="end-room-btn" onclick="endRoom()">End room</button></div>`
         : ""
-    }<div class="game-grid"><aside class="team-panel"><div class="team-header"><div><small>Pick ${Math.min(n, r.picks.length + 1)} / ${n}</small><h2>${done ? "ROUND COMPLETE" : esc(nameOf(turn))}</h2></div><div class="team-count">${squad.length}/11</div></div><div class="team-tabs">${join(room.players, (p) => `<button onclick="activeTab='${p.id}';render()" class="${activeTab === p.id ? "selected" : ""}">${esc(p.name)}${p.id === room.me ? " (You)" : ""}</button>`)}</div>${pitch(activeTab)}<div class="team-panel-footer"><b>${esc(nameOf(activeTab))}</b><span>${squad.length} / 11 players</span></div></aside><div class="draft-panel"><div class="draft-hero"><div><div class="kicker">ROUND ${room.index + 1} OF 11 · 2025/26 · BIG FIVE</div><h1>${esc(r.title)}</h1><p>${done ? "All picks in" : r.order[r.picks.length + 1] ? "Up next · " + esc(nameOf(r.order[r.picks.length + 1])) : "Last pick"} · ${6 - r.picks.length} available</p></div><div class="top-info"><b>5 leagues</b><span>Shared live room</span></div></div><div class="pick-order">${join(r.order, (id, k) => `<span class="${!done && k === r.picks.length ? "now" : k < r.picks.length ? "completed" : ""}">${k + 1}. ${esc(nameOf(id))} ${k < r.picks.length ? "✓" : ""}</span>`)}</div><div class="draft-tools"><strong>${done ? "ALL SIX REVEALED · Unpicked players shown below" : turn === room.me ? "YOUR PICK" : esc(nameOf(turn)) + " IS PICKING"}</strong>${!done ? `<div class="timer-pill"><span>⏱ PICK TIMER</span><b id="pick-clock">${String(Math.floor((room.pickSeconds || 120) / 60)).padStart(2, "0")}:${String((room.pickSeconds || 120) % 60).padStart(2, "0")}</b><small>Auto-pick at zero</small></div>` : ""}<div class="rate-switch"><button class="${!per90 ? "on" : ""}" onclick="per90=false;render()">Totals</button><button class="${per90 ? "on" : ""}" onclick="per90=true;render()">Per 90</button></div></div><div class="draft-cards">${join(r.cards, (p, j) => card(p, j))}</div><div class="controls">${done && host ? `<button class="next-btn" onclick="request('next')">${room.index === 10 ? "See final teams" : "Next position"} →</button>` : done ? '<p class="draft-hint">Waiting for host to advance.</p>' : '<p class="draft-hint">Only the active manager can select. Revealed picks update for everyone.</p>'}</div><div class="footnote">Bars show each card's relative strength among these six options (0–100%). Green = high, amber = mid, red = low. They are not league-wide percentiles. Season dataset carried over from Big Five edition.</div></div></div>`;
+    }<div class="game-grid">${xiUI.panel(n, r, done, turn, squad)}<div class="draft-panel"><div class="draft-hero"><div><div class="kicker">ROUND ${room.index + 1} OF 11 · 2025/26 · BIG FIVE</div><h1>${esc(r.title)}</h1><p>${done ? "All picks in" : r.order[r.picks.length + 1] ? "Up next · " + esc(nameOf(r.order[r.picks.length + 1])) : "Last pick"} · ${6 - r.picks.length} available</p></div><div class="top-info"><b>5 leagues</b><span>Shared live room</span></div></div><div class="pick-order">${join(r.order, (id, k) => `<span class="${!done && k === r.picks.length ? "now" : k < r.picks.length ? "completed" : ""}">${k + 1}. ${esc(nameOf(id))} ${k < r.picks.length ? "✓" : ""}</span>`)}</div><div class="draft-tools"><strong>${done ? "ALL SIX REVEALED · Unpicked players shown below" : turn === room.me ? "YOUR PICK" : esc(nameOf(turn)) + " IS PICKING"}</strong>${!done ? `<div class="timer-pill"><span>⏱ PICK TIMER</span><b id="pick-clock">${String(Math.floor((room.pickSeconds || 120) / 60)).padStart(2, "0")}:${String((room.pickSeconds || 120) % 60).padStart(2, "0")}</b><small>Auto-pick at zero</small></div>` : ""}<div class="rate-switch"><button class="${!per90 ? "on" : ""}" onclick="per90=false;render()">Totals</button><button class="${per90 ? "on" : ""}" onclick="per90=true;render()">Per 90</button></div></div><div class="draft-cards">${join(r.cards, (p, j) => card(p, j))}</div><div class="controls">${done && host ? `<button class="next-btn" onclick="request('next')">${room.index === 10 ? "See final teams" : "Next position"} →</button>` : done ? '<p class="draft-hint">Waiting for host to advance.</p>' : '<p class="draft-hint">Only the active manager can select. Revealed picks update for everyone.</p>'}</div><div class="footnote">Bars show each card's relative strength among these six options (0–100%). Green = high, amber = mid, red = low. They are not league-wide percentiles. Season dataset carried over from Big Five edition.</div></div></div>`;
 }
 function landing() {
+  document.querySelector("dialog.xi-detail")?.close();
   document.querySelector("dialog.playbook")?.close();
   controls();
   const pre = new URLSearchParams(location.search).get("room") || "";
@@ -236,7 +222,7 @@ function lobby() {
     auction = room.options.mode === "auction",
     n = room.players.length;
   document.querySelector("#app").innerHTML =
-    `<div class="lobby-v2 ${auction ? "auction-setup" : ""}"><div class="squad-head"><div><small>PRIVATE ROOM &nbsp; / &nbsp; ${host ? "HOST" : "GUEST"}</small><h1>Match setup</h1></div><button onclick="learn('${room.options.mode}')">${auction ? "Quick rules" : "How to play"} &nbsp; ?</button></div><div class="lobby-body">${auction && n > 1 ? readyPanel(host) : ""}<section class="lobby-intro"><small class="setup-label">${host ? "Choose a game" : "Host’s selection"}</small>${selector(host)}${guide(host)}</section><section class="lobby-side"><div class="invite-box"><div class="invite-caption">INVITE CODE</div><div class="invite-code">${esc(room.code)}</div><button class="action invite-button" onclick="copyInvite()">⧉ Copy invitation link</button><small>Share the link or room code with your friends</small></div><div class="manager-box"><div class="manager-head"><h2>MANAGERS <span>${n}/6</span></h2><span class="ready-indicator">● ${room.players.filter((p) => p.online).length} online${auction ? "" : " · "+room.players.filter(p=>p.ready && p.id!==room.hostId).length+"/"+(n-1)+" guests ready"}</span></div><div class="manager-list">${join(room.players, (p, i) => `<div class="manager-entry ${p.online ? "" : "offline"}"><span class="manager-avatar">${esc(p.name.charAt(0).toUpperCase())}</span><div class="manager-meta"><b>${esc(p.name)}</b><small>${p.id === room.hostId ? "HOST" : `MANAGER ${i + 1}`}${p.id === room.me ? " · YOU" : ""}</small></div><span class="manager-status">${!p.online ? "Offline" : auction ? "Online" : p.id === room.hostId ? "Host" : p.ready ? "✓ Ready" : "Preparing"}</span>${host && p.id !== room.me ? `<button class="kick-btn" onclick="kickManager('${p.id}')" aria-label="Remove ${esc(p.name)} from room">${p.online ? "Kick" : "Remove"}</button>` : ""}</div>`)}</div><div class="waiting-spots">${join(Array.from({ length: Math.max(0, Math.min(1, 6 - n)) }), () => "<span>+ Waiting for manager</span>")}</div></div>${auction && n > 1 ? "" : readyPanel(host)}${host ? '<button class="end-room-btn" onclick="endRoom()">End room for everyone</button>' : ""}<p class="lobby-note">${host ? "Choose settings and start when guests are ready." : "Ready up, then wait for the host to start."}</p></section></div></div>`;
+    `<div class="lobby-v2 ${auction ? "auction-setup" : ""}"><div class="squad-head"><div><small>PRIVATE ROOM &nbsp; / &nbsp; ${host ? "HOST" : "GUEST"}</small><h1>Match setup</h1></div>${guideButton()}</div><div class="lobby-body">${auction && n > 1 ? readyPanel(host) : ""}<section class="lobby-intro"><small class="setup-label">${host ? "Choose a game" : "Host’s selection"}</small>${selector(host)}${guide(host)}</section><section class="lobby-side"><div class="invite-box"><div class="invite-caption">INVITE CODE</div><div class="invite-code">${esc(room.code)}</div><button class="action invite-button" onclick="copyInvite()">⧉ Copy invitation link</button><small>Share the link or room code with your friends</small></div><div class="manager-box"><div class="manager-head"><h2>MANAGERS <span>${n}/6</span></h2><span class="ready-indicator">● ${room.players.filter((p) => p.online).length} online${auction ? "" : " · "+room.players.filter(p=>p.ready && p.id!==room.hostId).length+"/"+(n-1)+" guests ready"}</span></div><div class="manager-list">${join(room.players, (p, i) => `<div class="manager-entry ${p.online ? "" : "offline"}"><span class="manager-avatar">${esc(p.name.charAt(0).toUpperCase())}</span><div class="manager-meta"><b>${esc(p.name)}</b><small>${p.id === room.hostId ? "HOST" : `MANAGER ${i + 1}`}${p.id === room.me ? " · YOU" : ""}</small></div><span class="manager-status">${!p.online ? "Offline" : auction ? "Online" : p.id === room.hostId ? "Host" : p.ready ? "✓ Ready" : "Preparing"}</span>${host && p.id !== room.me ? `<button class="kick-btn" onclick="kickManager('${p.id}')" aria-label="Remove ${esc(p.name)} from room">${p.online ? "Kick" : "Remove"}</button>` : ""}</div>`)}</div><div class="waiting-spots">${join(Array.from({ length: Math.max(0, Math.min(1, 6 - n)) }), () => "<span>+ Waiting for manager</span>")}</div></div>${auction && n > 1 ? "" : readyPanel(host)}${host ? '<button class="end-room-btn" onclick="endRoom()">End room for everyone</button>' : ""}<p class="lobby-note">${host ? "Choose settings and start when guests are ready." : "Ready up, then wait for the host to start."}</p></section></div></div>`;
 }
 function results() {
   let ranks = room.teams
@@ -302,8 +288,10 @@ socket.on("room", (r) => {
     (!room?.game || r.game.phase === "intro" || r.status !== room.status)
   )
     window.scrollTo(0, 0);
-  if (room?.options.mode !== r.options.mode || r.status !== "lobby")
+  if (room?.options.mode !== r.options.mode || room?.code !== r.code || room?.status !== r.status || !!room?.brief !== !!r.brief) {
     document.querySelector("dialog.playbook")?.close();
+    document.querySelector("dialog.xi-detail")?.close();
+  }
   finalsUI.transition(room, r);
   room = r;
   recordRound(r);
@@ -488,6 +476,7 @@ function comparison(g, me) {
 }
 document.addEventListener("keydown", (e) => {
   if (
+    document.querySelector("dialog[open]") ||
     e.repeat ||
     room?.options.mode !== "higher" ||
     room.game?.phase !== "play" ||

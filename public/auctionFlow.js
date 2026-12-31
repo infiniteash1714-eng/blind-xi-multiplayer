@@ -104,6 +104,7 @@ function walkthrough() {
  ${host ? `<footer><button onclick="review('edit')">Edit settings · reset ready</button><button onclick="endRoom()">End room</button></footer>` : ""}`
  }</section></div>`;
   const dialog = document.querySelector(".ra-dialog");
+  if (!b.launch) dialog.querySelector(".ra-row").insertAdjacentHTML("beforeend", guideButton());
   const target = same && focus && document.getElementById(focus);
   (target && !target.disabled ? target : dialog).focus({ preventScroll: true });
   dialog.scrollTop = same ? scroll : 0;

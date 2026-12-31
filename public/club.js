@@ -1,36 +1,62 @@
-// Local guides. Server options always take precedence.
+// Shared, read-only playbook. The auction ready-up flow stays server controlled.
+const sections = [
+  "Quick start",
+  "Step by step",
+  "Scoring",
+  "How to win",
+  "Advanced rules",
+  "Tips",
+];
 const playbook = {
   xi: [
-    "Draft",
-    "Read the stats. Draft a hidden XI.",
-    "Choose one of six anonymous players at each position. The order reverses for the next pick.",
-    "Build for quality (80%), positional fit (15%) and balance (5%). A timeout makes a random available pick.",
+    "Build a team of 11. When it’s your turn, pick one of six anonymous cards for the position on screen.",
+    "Read the numbers, then select an available card. Its player is revealed immediately. The host advances once everyone has picked. The positions come in random order.",
+    "Up to 80 points come from player quality, 15 from positional fit and 5 from squad balance. Ratings from fewer minutes move closer to 6.5. Defensive actions, progression and attacking output contribute to balance.",
+    "The highest XI score out of 100 wins after all 11 positions. Equal totals share a place.",
+    "Each pair of rounds starts with a shuffle. The second round reverses that order. A timeout picks a random available card. Both centre-back slots must be filled.",
+    "Compare minutes alongside per-90 numbers. The bars compare these six cards only. Switch managers to inspect squads and tap any revealed player on the pitch.",
   ],
   higher: [
-    "Survival",
-    "Pick the right stat. Keep your lives.",
-    "Choose the player who matches Higher or Lower for the stat on screen. Per 90 adjusts for playing time.",
-    "A wrong answer or timeout costs one life. Last survivor wins. If the last survivors go out together, they draw.",
+    "Read HIGHER or LOWER above the pair. Pick the footballer with the requested value for the displayed statistic.",
+    "Choose the left or right card before time expires. Your first answer locks. Both values appear when everyone answers or the clock expires.",
+    "A correct answer keeps your lives and extends your streak. A miss or timeout costs one life and breaks the streak. Streaks award no extra lives or points.",
+    "Be the last manager with a life left. If the final survivors go out together, the game is a draw. Managers eliminated in the same round share rank.",
+    "Per 90 scales a total to 90 minutes of play. Percentages and average distances use their displayed units. Out of lives? You can watch the remaining rounds.",
+    "Check the direction every round. More minutes can help with totals, but a per-90 figure measures a rate. Use 1 or ← for left and 2 or → for right.",
   ],
   who: [
-    "Trivia",
-    "Solve a player in five clues.",
-    "Guess once per clue as nation, league, role, stats and club appear.",
-    "Earlier solves earn more. Up to 50 speed points apply on the first four clues. The club clue pays 100. Highest total wins.",
+    "Identify the mystery footballer from up to five clues. Type a name and choose a suggestion or submit the full name.",
+    "The clues reveal nation, league, age and role, standout statistics, then club. You get one guess per clue. A correct answer locks you in for the round.",
+    "Clues 1–5 pay 500, 400, 300, 200 and 100 points. The first four also award up to 50 points for time remaining on that clue. The club clue always pays 100.",
+    "Finish the configured rounds with the most points. Equal totals share rank. Speed already counts in your points.",
+    "After a wrong guess, wait for the next clue. Each clue has its own timer. The reveal starts when everyone solves or the last clue expires. Unsolved rounds score zero.",
+    "Use the league to narrow your choices. Check the age and role before guessing. A wrong guess blocks another try on the same clue.",
   ],
   ttt: [
-    "Head to head",
-    "Link two categories. Claim three in a row.",
-    "Pick a square and name an unused player who matches both headers. A wrong answer or timeout passes the turn.",
-    "Three in a row wins. A full board or 12 consecutive misses goes to the most squares. Equal counts draw.",
+    "Pick an open square. Find one unused footballer who matches both the row and column. Two managers play while others wait in the queue.",
+    "Search for a player, select the right identity and confirm. A valid answer claims the square. Turns alternate, and the starting manager alternates for a returning pair.",
+    "Each claimed square counts once. An incorrect player, a repeat or a timeout passes the turn without a claim. A player can be used only once per board.",
+    "Three in a row horizontally, vertically or diagonally wins immediately. When no legal squares remain or after 12 consecutive misses, most squares wins. Equal counts draw.",
+    "Casual favours familiar links. Standard mixes easier and harder links. Expert tests deeper knowledge. Blitz gives 10 seconds. Best of 3 and 5 need two and three wins respectively. Draws do not add a win.",
+    "Block two in a row. Save versatile players for difficult links. Club links use senior appearances including loans. A country means a senior international appearance.",
   ],
   auction: [
-    "Live bidding",
-    "Build a squad as prices fall.",
-    "The first valid claim to reach the server wins. Your maximum bid protects funds for the remaining slots.",
-    "With penalties on, miss the group and take a fallback. Otherwise open slots fill at full time. Highest squad rating wins. Cash breaks ties.",
+    "Build a Full XI or Quick 5. Watch one footballer at a time as the price falls. Claim before another manager does.",
+    "Finish the room tutorial and mark ready. The host launches. The first valid claim received by the server wins the player. Each manager can fill each slot once. The floor lasts 0.9 seconds.",
+    "The score uses 70% average adjusted rating, 15% weakest positional line and 15% lowest player. A secondary Full XI role costs two rating points. Tier labels describe rating bands and add no bonus.",
+    "Highest squad score wins. More remaining cash breaks a score tie. Equal scores and equal cash share rank.",
+    "Future minimum costs stay reserved. With penalties on, Competitive offers one fewer player than managers and Casual offers one per manager. Miss a group and get a fallback at the floor. With penalties off, two extra offers are scheduled and empty slots fill at the floor at full time.",
+    "Check your maximum bid before claiming. Compare the rating with your weakest line. Strong starts at 82, Elite at 86, World-class at 90 and Generational at 94. Waiting saves cash but risks losing the player.",
   ],
 };
+const taglines = {
+  xi: "Read the stats. Draft a hidden XI.",
+  higher: "Pick the right stat. Keep your lives.",
+  who: "Solve a player in five clues.",
+  ttt: "Link two categories. Claim three in a row.",
+  auction: "Build a squad as prices fall.",
+};
+
 const crests = {
   xi: '<path d="M9 19 23 10q9 10 18 0l14 9-7 12-6-3v25H22V28l-6 3Z"/><path d="M26 29l3-2v14m3-12 3-2v14"/>',
   higher: '<path d="M19 51V11L7 24m12-13 12 13m14-13v40L33 38m12 13 12-13"/>',
@@ -47,25 +73,71 @@ function emblem(k) {
   );
 }
 let preferredMode;
-function learn(k) {
-  const [type, , one, two] = playbook[k];
+function learn(k, trigger = document.activeElement) {
+  if (!Object.hasOwn(playbook, k) || document.querySelector("dialog[open]"))
+    return;
   const d = document.createElement("dialog");
   d.className = "playbook";
   d.setAttribute("aria-labelledby", "rules-title");
-  d.innerHTML = `<div class="guide-art" data-mode="${k}">${emblem(k)}<button aria-label="Close" onclick="this.closest('dialog').close()">×</button></div><div><small>${type} · 2–6 managers</small><h2 id="rules-title">${modes[k]}</h2><p>${one}</p><p>${two}</p><button class="action">${room ? "Got it" : "Set up " + modes[k]} →</button></div>`;
-  d.querySelector(".action").onclick = () => {
+  d.innerHTML = `<div class="book-head"><strong>${emblem(k)} HOW TO PLAY</strong><button aria-label="Close" autofocus>×</button></div>
+ <section><h2 id="rules-title">${esc(modes[k])}</h2>
+ <div class="ra-steps" role="progressbar" aria-label="Guide section" aria-valuemin="1" aria-valuemax="6"></div>
+ <div class="book-copy" aria-live="polite" aria-atomic="true"></div>
+ <label>Jump to <select aria-label="Guide section">${join(sections, (s, i) => `<option value="${i}">${s}</option>`)}</select></label>
+ </section><footer><button id="guide-back">Back</button><button class="action" id="guide-next">Next →</button></footer>`;
+  const q = (s) => d.querySelector(s),
+    next = q("#guide-next"),
+    back = q("#guide-back"),
+    menu = q("select"),
+    bar = q(".ra-steps");
+  let step = 0;
+  function show(i) {
+    step = i;
+    menu.selectedIndex = i;
+    bar.setAttribute("aria-valuenow", i + 1);
+    bar.innerHTML = join(
+      sections,
+      (_, j) => `<i class="${j <= i ? "done" : ""}"></i>`,
+    );
+    q(".book-copy").innerHTML =
+      `<small>${i + 1} / 6</small><h3>${sections[i]}</h3><p>${playbook[k][i]}</p>${room && ["draft", "playing"].includes(room.status) ? "<aside>Live game · The timer keeps running.</aside>" : ""}`;
+    back.disabled = !i;
+    next.textContent = i === 5 ? (room ? "Got it" : "Set up game") : "Next →";
+    q("section").scrollTop = 0;
+  }
+  menu.onchange = () => show(menu.selectedIndex);
+  back.onclick = () => {
+    show(step - 1);
+    if (!step) next.focus();
+  };
+  let setup = false;
+  next.onclick = () => {
+    if (step < 5) return show(step + 1);
+    setup = !room;
     d.close();
-    if (!room) {
+  };
+  q(".book-head button").onclick = () => d.close();
+  d.onclose = () => {
+    d.remove();
+    if (setup && !room && document.querySelector("#hostName")) {
       preferredMode = k;
       document.querySelector("#hostLabel").textContent =
         modes[k] + " · Your name";
       document.querySelector("#hostName").focus();
-    }
+    } else
+      (trigger?.isConnected
+        ? trigger
+        : document.querySelector(".help-trigger")
+      )?.focus({ preventScroll: true });
   };
-  d.onclose = () => d.remove();
+  show(0);
   document.body.append(d);
   d.showModal();
 }
+function guideButton() {
+  return '<button class="help-trigger" aria-haspopup="dialog" onclick="learn(room.options.mode,this)"><span aria-hidden="true">?</span> How to Play</button>';
+}
+
 function club(pre) {
   return `<main class="club">
  <section class="marquee"><div class="poster" aria-hidden="true"></div>
@@ -76,7 +148,7 @@ function club(pre) {
  <form class="entry" onsubmit="event.preventDefault();enterClub(this,'create')"><label><span id="hostLabel">${preferredMode ? modes[preferredMode] + " · Your name" : "Your manager name"}</span><input id="hostName" autocomplete="nickname" placeholder="Enter your name" maxlength="28"></label><button class="action">Create private room →</button></form>
  <form class="entry" onsubmit="event.preventDefault();enterClub(this,'join')"><label>Joining friends?<input id="joinName" autocomplete="nickname" placeholder="Your name" maxlength="28"></label><label>Room code<input id="joinCode" autocapitalize="characters" maxlength="6" value="${esc(pre)}" placeholder="ABC123"></label><button>Join room →</button></form></div>
  <div class="lineup"><h2>The line-up</h2><button onclick="spectate()">◉ &nbsp; Watch live auction</button></div>
- <div class="fixtures">${join(Object.keys(modes), (k, i) => `<button data-mode="${k}" onclick="learn('${k}')"><span class="poster-icon"><small>0${i + 1}</small>${emblem(k)}<span>↗</span></span><b>${modes[k]}</b><span>${playbook[k][1]}<span class="fixture-meta">${k === "ttt" ? "2 play · up to 6 rotate" : k === "auction" ? "2–6 or solo practice" : "2–6 managers"} · Rules ↗</span></span></button>`)}</div>
+ <div class="fixtures">${join(Object.keys(modes), (k, i) => `<button data-mode="${k}" onclick="learn('${k}',this)"><span class="poster-icon"><small>0${i + 1}</small>${emblem(k)}<span>↗</span></span><b>${modes[k]}</b><span>${taglines[k]}<span class="fixture-meta">${k === "ttt" ? "2 play · up to 6 rotate" : k === "auction" ? "2–6 or solo practice" : "2–6 managers"} · Rules ↗</span></span></button>`)}</div>
  </main>`;
 }
 function enterClub(form, action) {

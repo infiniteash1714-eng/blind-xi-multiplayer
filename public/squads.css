@@ -1,0 +1,557 @@
+/* Real rows let longer labels grow without moving into another position. */
+body .game-grid {
+  grid-template-columns: clamp(320px, 28vw, 408px) minmax(0, 1fr);
+}
+body .xi-panel {
+  display: block;
+  min-width: 0;
+  border: 1px solid var(--edge);
+  border-radius: 16px;
+  background: var(--surface);
+}
+.xi-turn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  padding: 9px 14px;
+  background: var(--gold);
+  color: var(--ink);
+}
+.xi-turn div:last-child {
+  text-align: right;
+  flex: none;
+}
+.xi-turn strong,
+.xi-turn b {
+  display: block;
+  font: 22px/1.08 var(--display);
+  overflow-wrap: anywhere;
+}
+.xi-turn small,
+.xi-profile small {
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  font-weight: 850;
+}
+.xi-selector {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  align-items: center;
+  padding: 6px 0;
+}
+.xi-selector button,
+.playbook button,
+.xi-detail button,
+body button.help-trigger {
+  min-width: 44px;
+  min-height: 44px;
+  border: 1px solid var(--edge);
+  border-radius: 10px;
+  background: var(--raised);
+  font: 700 14px/1.3 system-ui;
+  color: var(--type);
+  padding: 8px 11px;
+}
+.xi-selector > button {
+  font: 26px/1 system-ui;
+  color: var(--mint);
+  border: none;
+  background: transparent;
+  padding: 0;
+}
+.xi-tabs {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  scroll-snap-type: x proximity;
+}
+.xi-tabs::-webkit-scrollbar {
+  display: none;
+}
+.xi-tabs button {
+  flex: none;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  scroll-snap-align: center;
+  white-space: normal;
+}
+.xi-tabs [aria-pressed="true"] {
+  background: var(--mint);
+  color: var(--ink);
+  border-color: var(--mint);
+}
+.xi-caption {
+  padding: 10px 8px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.xi-pitch {
+  isolation: isolate;
+  position: relative;
+  display: grid;
+  gap: 12px;
+  max-width: 620px;
+  margin: 0 auto;
+  border: 1px solid #408875;
+  border-radius: 12px;
+  padding: 14px 4px;
+  background: repeating-linear-gradient(#104637 0 10%, #12503f 10% 20%);
+  container-type: inline-size;
+}
+.xi-panel .xi-pitch {
+  margin: 0 6px;
+}
+.xi-pitch:before,
+.xi-pitch:after,
+.xi-mark,
+.xi-mark:after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid #a9e0c34a;
+}
+.xi-pitch:before,
+.xi-pitch:after {
+  left: 27%;
+  width: 46%;
+  height: 12%;
+}
+.xi-pitch:before {
+  top: 0;
+  border-top: 0;
+}
+.xi-pitch:after {
+  bottom: 0;
+  border-bottom: 0;
+}
+.xi-mark {
+  top: 50%;
+  width: 100%;
+  border-width: 1px 0 0;
+}
+.xi-mark:after {
+  width: 24%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+.xi-line {
+  display: flex;
+  align-items: start;
+  justify-content: space-evenly;
+  gap: 3px;
+  min-width: 0;
+}
+.xi-line:nth-of-type(2) > :nth-child(2) {
+  margin-top: 19px;
+}
+.xi-line:nth-of-type(2) > :last-child {
+  margin-top: -5px;
+}
+.xi-line:nth-of-type(1) > :not(:nth-child(2)) {
+  margin-top: 10px;
+}
+.xi-line:nth-of-type(3) > :is(:nth-child(2), :nth-child(3)) {
+  margin-top: 9px;
+}
+.xi-line > .xi-player,
+.xi-line > .xi-empty {
+  display: flex;
+  flex: 0 1 32%;
+  max-width: 152px;
+  min-width: 0;
+  min-height: 88px;
+  align-items: center;
+  justify-content: start;
+  flex-direction: column;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+  color: white;
+  white-space: normal;
+  letter-spacing: normal;
+  text-transform: none;
+  padding: 0;
+  gap: 5px;
+  font: 700 13px/1.18 system-ui;
+}
+.xi-kit,
+.xi-empty span {
+  display: grid;
+  place-items: center;
+  position: relative;
+  padding-bottom: 9px;
+}
+.xi-kit {
+  width: 100%;
+}
+.xi-pitch .xi-kit .hub-face,
+.xi-empty span,
+.xi-detail .hub-face {
+  display: grid;
+  place-items: center;
+  width: clamp(44px, 14cqw, 60px);
+  height: clamp(44px, 14cqw, 60px);
+  border: 2px solid #abe3c8;
+  background: var(--surface);
+  color: var(--mint);
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  font: 800 16px system-ui;
+}
+.xi-pitch .hub-face img,
+.xi-detail .hub-face img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 24%;
+}
+.xi-empty span {
+  border: 1px dashed #96d1bd;
+  background: #082e295e;
+  color: #b0d3c5;
+  font-size: 21px;
+  padding: 0;
+}
+.xi-empty b {
+  color: #d7f2e7;
+  letter-spacing: 1px;
+}
+.xi-kit b {
+  position: absolute;
+  bottom: 0;
+  border-radius: 6px;
+  padding: 2px 6px;
+  background: var(--gold);
+  color: var(--ink);
+  font: 900 11px/1.15 system-ui;
+  box-shadow: 0 1px 4px #001b19aa;
+}
+.xi-name {
+  display: block;
+  width: 100%;
+  border-radius: 6px;
+  padding: 4px 2px;
+  background: #081c29e0;
+  font-size: clamp(13px, 3.7cqw, 16px);
+  text-align: center;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+.xi-player:hover .xi-name,
+.xi-player:focus-visible .xi-name {
+  background: var(--mint);
+  color: var(--ink);
+}
+.xi-selector button:focus-visible,
+.xi-player:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -3px;
+  border-radius: 9px;
+}
+.xi-detail,
+dialog.playbook {
+  background: var(--surface);
+  color: var(--type);
+  border: 1px solid var(--edge);
+  box-shadow: var(--lift);
+  padding: 0;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+}
+.xi-detail {
+  width: min(410px, 94vw);
+  padding: 16px 20px;
+}
+.xi-detail::backdrop {
+  background: #020e1bd9;
+  backdrop-filter: blur(4px);
+}
+.xi-detail .hub-face {
+  margin: auto;
+  width: 92px;
+  height: 92px;
+  font-size: 30px;
+}
+.xi-detail h2 {
+  text-align: center;
+  font: 700 25px/1.15 system-ui;
+  margin: 12px 0 18px;
+}
+.xi-detail dl > div,
+.xi-profile,
+.book-head,
+.playbook footer,
+.playbook label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.xi-detail dl > div {
+  border-top: 1px solid var(--edge);
+  padding: 10px 0;
+}
+.xi-detail dt {
+  color: var(--muted);
+}
+.xi-detail dd {
+  margin: 0;
+  font-weight: 750;
+  text-align: right;
+}
+.xi-profile small,
+.book-head strong {
+  color: var(--mint);
+}
+.xi-profile button,
+.book-head button {
+  font-size: 21px;
+}
+body:has(dialog[open]:is(.playbook, .xi-detail)) {
+  overflow: hidden;
+}
+body button.help-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--type);
+  width: auto;
+  max-width: 100%;
+  flex: none;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.help-trigger span {
+  display: inline-grid;
+  place-items: center;
+  color: var(--mint);
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
+  width: 19px;
+  height: 19px;
+}
+body button.help-trigger:hover {
+  border-color: var(--mint);
+}
+.topbar,
+.gridgame > .gridrow,
+.ra-head {
+  flex-wrap: wrap;
+}
+dialog.playbook[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  width: min(530px, 94vw);
+  max-height: 92dvh;
+  margin: auto;
+}
+.book-head,
+.playbook footer {
+  padding: 14px 22px;
+}
+.book-head {
+  border-bottom: 1px solid var(--edge);
+}
+.book-head strong {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 850 13px system-ui;
+  letter-spacing: 1.4px;
+}
+.book-head svg {
+  width: 32px;
+  height: 32px;
+}
+.playbook section {
+  padding: 18px 22px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.playbook section h2 {
+  font: normal clamp(30px, 5vw, 42px)/1 var(--display);
+  margin: 0 0 14px;
+  color: var(--gold);
+}
+.playbook .ra-steps {
+  margin: 0 0 14px;
+}
+.playbook .book-copy small {
+  color: var(--mint);
+  font-weight: 800;
+}
+.book-copy h3 {
+  margin: 3px 0;
+  font: 750 22px/1.2 system-ui;
+}
+.playbook .book-copy p {
+  font-size: 16px;
+  margin: 8px 0 16px;
+  min-height: 5lh;
+}
+.playbook aside {
+  border-radius: 10px;
+  background: #183b40;
+  padding: 11px;
+  color: #a8ffe0;
+  margin-bottom: 14px;
+}
+.playbook label {
+  font-size: 14px;
+  color: var(--muted);
+}
+.playbook label select {
+  min-width: 0;
+  max-width: 72%;
+  min-height: 44px;
+  background: var(--raised);
+  border-radius: 8px;
+  color: var(--type);
+  padding: 7px;
+  border: 1px solid #698194;
+  font: 650 15px system-ui;
+}
+.playbook footer {
+  border-top: 1px solid var(--edge);
+}
+.playbook footer button {
+  flex: 1;
+}
+.playbook footer button:disabled {
+  opacity: 0.55;
+}
+.playbook footer .action {
+  background: var(--gold);
+  color: var(--ink);
+  width: auto;
+}
+@media (min-width: 761px) and (max-width: 1080px) {
+  body .game-grid {
+    grid-template-columns: 300px minmax(0, 1fr);
+  }
+  body .draft-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 900px) {
+  body .game-grid {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .game-grid .xi-panel {
+    position: static;
+    order: 2;
+  }
+  .game-grid .draft-panel {
+    order: 1;
+  }
+  .topbar button {
+    width: auto;
+  }
+  .game-grid .xi-panel {
+    width: 100% !important;
+    max-width: 620px !important;
+    margin: auto;
+  }
+  .xi-turn {
+    padding: 7px 12px;
+  }
+  .xi-turn strong {
+    font-size: 20px;
+  }
+}
+@media (max-height: 680px) {
+  .game-grid .xi-panel {
+    position: static;
+  }
+  .book-head,
+  .playbook footer {
+    padding: 6px 14px;
+  }
+}
+@media (max-width: 600px) {
+  dialog.playbook[open],
+  dialog.xi-detail {
+    margin: auto 0 0;
+    width: 100%;
+    max-width: none;
+    border-radius: 20px 20px 0 0;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .playbook section {
+    padding: 16px;
+  }
+  .book-head,
+  .playbook footer {
+    padding: 10px 16px;
+  }
+  .xi-detail {
+    padding-bottom: max(10px, env(safe-area-inset-bottom));
+  }
+}
+
+body .xi-turn small {
+  color: #192638;
+}
+@media (max-width: 740px) {
+  body .ra .ra-head {
+    flex-wrap: nowrap;
+  }
+  .ra .ra-head > b {
+    display: none;
+  }
+  body .ra .ra-head button.help-trigger {
+    margin: 0;
+    padding: 4px 6px;
+    font-size: 12px;
+    gap: 4px;
+  }
+}
+.xi-stats {
+  display: block;
+  font: 700 13px/1.3 system-ui;
+  color: white;
+  background: #082a36;
+  border-radius: 6px;
+  padding: 3px;
+  width: 100%;
+  overflow-wrap: anywhere;
+}
+body .ra .ra-head {
+  padding: 1px 0;
+}
+body .ra .ra-head .help-trigger {
+  margin-left: 0;
+}
+@media (max-width: 740px) {
+  body .xi-bar.topbar > button {
+    flex: 1 1 29%;
+    font-size: 12px;
+    min-width: 0;
+    padding: 4px;
+    line-height: 1.25;
+    min-height: 44px;
+    white-space: normal;
+  }
+  body .xi-bar.topbar > .help-trigger {
+    gap: 4px;
+  }
+  .xi-bar .help-trigger span {
+    flex: none;
+  }
+}

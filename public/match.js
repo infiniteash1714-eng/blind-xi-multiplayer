@@ -161,7 +161,7 @@ function guide(host) {
     : who
       ? "Nation → league → age and role → stats → club. One full-name guess per clue. First four clues pay 500 / 400 / 300 / 200 plus up to 50 for speed. Club pays exactly 100. Highest total wins, ties share rank."
       : "Choose the higher or lower displayed metric. Per 90 adjusts for minutes played. A miss or timeout costs a life. Last survivor wins. Simultaneous final eliminations draw.";
-  return `<section class="guide">${host ? join(["Quick", "Standard", "Relaxed"], (v, i) => `<button aria-pressed="${o[key] === times[i]}" onclick="request('settings',{key:'${key}',value:${times[i]}})">${v} · ${times[i]}s</button>`) : ""}<p>${estimate}</p><details><summary>How to play</summary><p>${rules}</p><p>Two 30-second host pauses per game. At least two managers must be online. Offline managers remain in the game.</p></details></section>`;
+  return `<section class="guide">${host ? join(["Quick", "Standard", "Relaxed"], (v, i) => `<button aria-pressed="${o[key] === times[i]}" onclick="request('settings',{key:'${key}',value:${times[i]}})">${v} · ${times[i]}s</button>`) : ""}<p>${estimate}</p><details><summary>Quick rules &amp; pauses</summary><p>${rules}</p><p>Two 30-second host pauses per game. At least two managers must be online. Offline managers remain in the game.</p></details></section>`;
 }
 function sendMove(event, data) {
   if (!socket.connected || room.pause || pending) return;

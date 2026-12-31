@@ -372,7 +372,7 @@ function renderAuction() {
   const restoreFocus = priorInput && document.activeElement === priorInput;
   const picks = g.board.flatMap((b) => b.picks).sort((a, b) => b.lot - a.lot);
   document.querySelector("#app").innerHTML = `<div class="ra">
- <div class="ra-head"><b>${room.players.some((x) => x.ai) ? "PRACTICE" : "REVERSE AUCTION"}</b><span>${o.era} / ${o.squadFormat}</span><span>${room.code} ${me ? "" : ' · Spectating <a href="/">Exit</a>'} ${room.hostId === room.me ? '<button onclick="endRoom()">End room</button>' : ""}</span></div>
+ <div class="ra-head">${guideButton()}<b>${room.players.some((x) => x.ai) ? "PRACTICE" : "REVERSE AUCTION"}</b><span>${o.era} / ${o.squadFormat}</span><span>${room.code} ${me ? "" : ' · Spectating <a href="/">Exit</a>'} ${room.hostId === room.me ? '<button onclick="endRoom()">End room</button>' : ""}</span></div>
  ${auctionPanel(g)}<div class="ra-grid"><section class="ra-managers"><h3>${end ? "Standings" : "Managers"}</h3>${buttons}<h3>Sales log</h3>${join(picks.slice(0, 5), (x) => `<div class="ra-row">${face(x.p)}<span>${esc(x.p.name)}<small>${esc(nameOf(x.owner))} · ${x.kind}</small></span><b>${money(x.cost)}</b></div>`) || "No signings yet"}</section>
  <section class="ra-stage">${stage}</section>
  <section class="ra-squad"><h3>${esc(nameOf(team.id))} · Squad</h3>${ledger(g, team, slots, end)}${field(team, slots)}
